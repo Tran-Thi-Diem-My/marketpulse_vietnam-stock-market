@@ -1,0 +1,27 @@
+﻿{
+    "TaskName":  "MarketPulse-StockPilot-WebSocket",
+    "State":  "Ready",
+    "LastTaskResult":  0,
+    "LastRunTime":  "2026-11-18T21:58:25.0000000+07:00",
+    "NextRunTime":  "2026-11-19T08:55:00.0000000+07:00",
+    "Action":  {
+                   "Execute":  "powershell.exe",
+                   "Arguments":  "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\scripts\\run_stock_pilot.ps1\"",
+                   "WorkingDirectory":  "D:\\CKy GPM1\\marketpulse_vietnam-stock-market"
+               },
+    "Triggers":  [
+                     {
+                         "Enabled":  true,
+                         "StartBoundary":  "2026-11-18T08:55:00+07:00",
+                         "Type":  "MSFT_TaskDailyTrigger"
+                     },
+                     {
+                         "Enabled":  true,
+                         "StartBoundary":  null,
+                         "Type":  "MSFT_TaskLogonTrigger"
+                     }
+                 ],
+    "StartWhenAvailable":  true,
+    "MultipleInstances":  "IgnoreNew",
+    "BatteryAllowed":  true
+}

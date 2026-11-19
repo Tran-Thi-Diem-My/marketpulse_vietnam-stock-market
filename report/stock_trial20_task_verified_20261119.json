@@ -1,0 +1,31 @@
+﻿{
+    "verified_at":  "2026-11-19T17:29:37.3965935+07:00",
+    "twenty_stock_task_verified":  true,
+    "outside_session_run":  {
+                                "state":  "SKIPPED_OUTSIDE_SESSION",
+                                "exit_code":  0
+                            },
+    "vnindex_task_unchanged":  true,
+    "vnindex_task_sha256":  "6F8F03745C2A71C713649C667898D5962E5551ED5A0735FFC67D27F8FC7A16CA",
+    "legacy_five_stock_schedule":  "DISABLED_AFTER_NEW_TASK_VERIFIED",
+    "tasks":  [
+                  {
+                      "TaskName":  "MarketPulse-StockBreadth20-WebSocket",
+                      "State":  "Ready",
+                      "NextRunTime":  "2026-11-20T08:55:00.0000000+07:00",
+                      "LastTaskResult":  0
+                  },
+                  {
+                      "TaskName":  "MarketPulse-StockPilot-WebSocket",
+                      "State":  "Disabled",
+                      "NextRunTime":  "2026-11-20T08:55:00.0000000+07:00",
+                      "LastTaskResult":  0
+                  },
+                  {
+                      "TaskName":  "MarketPulse-VNINDEX-WebSocket",
+                      "State":  "Ready",
+                      "NextRunTime":  "2026-11-20T08:55:00.0000000+07:00",
+                      "LastTaskResult":  0
+                  }
+              ]
+}

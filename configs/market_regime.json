@@ -1,0 +1,13 @@
+{
+  "history_window": 20,
+  "min_history": 20,
+  "low_quantile": 0.25,
+  "high_quantile": 0.75,
+  "min_coverage_pct": 95.0,
+  "min_valid_stocks": 2,
+  "neutral_breadth_pct": 5.0,
+  "neutral_ew_return_pct": 0.1,
+  "neutral_median_return_pct": 0.1,
+  "low_liquidity_ratio": 0.8,
+  "min_sign_changes_5": 2
+}

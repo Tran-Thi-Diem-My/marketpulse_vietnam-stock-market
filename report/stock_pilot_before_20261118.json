@@ -1,0 +1,11 @@
+{
+  "src/intraday/collector.py": "5a40424be61cde6dbe80a0e59e4334b9edd1714348e9e7d862f32bd443921065",
+  "src/intraday/protocol.py": "d7eae9f6eab8af111d4d361f7126c6e5bd06fa164c5ddb444cedc7c718b892fe",
+  "src/intraday/storage.py": "07bd24e4a36383c271901c55e691701cf62fe4d3e4205f147f0ff271f46b7dd7",
+  "src/intraday/operations.py": "8802c1abfd8d2072364700ced81228ddc59287f6760fb63a7cabed0b2960cb1b",
+  "scripts/collect_vnindex_websocket.py": "437be01e1066288e47ad4f8e80076c67deefd9e08427a997da83d2fd5c468e33",
+  "scripts/register_vnindex_task.ps1": "d2d15aca8891cbb64f4a4b327e282d9ec34d8a788f110f60b3e023370987c534",
+  "scripts/run_vnindex_collector.ps1": "5b4643bc7dd6057d63bfa883d3eaa65b02b0c7d3a861e6c09bff832056ff6bae",
+  "configs/vnindex_websocket.json": "12d1e43ce88d747e6a3f296fcc269cdd0ae052ae7d59f69a53dd5f294429cd5f",
+  "configs/hose_collection_calendar.json": "b7940c1ab6f43a6a6ca0fc80cf3c69d709d79c0f4fb0b89561e8f170a83b2fa0"
+}

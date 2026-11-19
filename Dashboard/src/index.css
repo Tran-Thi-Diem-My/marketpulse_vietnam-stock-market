@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cream-canvas: #FBF8F4;
+  --color-cream-surface: #FFFFFF;
+  --color-cream-muted: #F6EFE7;
+  --color-cream-border: #EAE0D5;
+  --color-crimson-deep: #8F1519;
+  --color-crimson-brand: #B9262A;
+  --color-crimson-pastel: #E57F78;
+  --color-crimson-tint: #FDF1F0;
+  --color-gold-flag: #F6D365;
+  --color-gold-warm: #D99B16;
+  --color-ink-primary: #2A1817;
+  --color-ink-secondary: #6B5653;
+  --color-ink-muted: #9A8581;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars for dense tables & lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DFD2C5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C7B4A3;
+}
+
+@keyframes vp-flag-wave-back {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewY(0deg) scaleY(1);
+  }
+  50% {
+    transform: translate3d(-4px, -3px, 0) skewY(-1.4deg) scaleY(1.03);
+  }
+}
+
+@keyframes vp-flag-wave-front {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewY(0deg) scaleX(1);
+  }
+  35% {
+    transform: translate3d(3px, -2.5px, 0) skewY(1.2deg) scaleX(1.015);
+  }
+  70% {
+    transform: translate3d(-3px, 2px, 0) skewY(-1.1deg) scaleX(0.99);
+  }
+}
+
+@keyframes vp-flag-sheen {
+  0%, 100% {
+    transform: translate3d(-10px, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(14px, -3px, 0);
+    opacity: 0.42;
+  }
+}
+
+@keyframes vp-star-flutter {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg) scale(1);
+  }
+  40% {
+    transform: translate3d(2px, -3.5px, 0) rotate(2.5deg) scale(1.025);
+  }
+  75% {
+    transform: translate3d(-1.5px, 1.5px, 0) rotate(-1.5deg) scale(0.985);
+  }
+}
+
+@keyframes vp-watermark-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(2deg);
+  }
+}
+
+.vp-flag-wave-back {
+  transform-origin: left bottom;
+  animation: vp-flag-wave-back 6.5s ease-in-out infinite;
+}
+
+.vp-flag-wave-front {
+  transform-origin: left bottom;
+  animation: vp-flag-wave-front 5.2s ease-in-out infinite;
+}
+
+.vp-flag-sheen {
+  animation: vp-flag-sheen 5.2s ease-in-out infinite;
+}
+
+.vp-star-flutter {
+  transform-origin: 122px 104px;
+  animation: vp-star-flutter 5.2s ease-in-out infinite;
+}
+
+.vp-watermark-breathe {
+  transform-origin: center;
+  animation: vp-watermark-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

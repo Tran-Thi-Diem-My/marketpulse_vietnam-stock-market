@@ -1,0 +1,24 @@
+{
+  "implementation": "PASS",
+  "source": "data\\processed\\market_ohlcv_full.csv",
+  "source_sha256": "4229ba445a42bb74647e500c3adb2fe7c69f3fd6e645437e3753bc45db3e6d91",
+  "rows": 229914,
+  "unique_symbols": 1461,
+  "board_symbol_pairs": 1481,
+  "first_date": "2025-11-14",
+  "last_date": "2026-11-17",
+  "price_basis": "SSI_DAILY_OHLCV_ADJUSTMENT_UNVERIFIED",
+  "tests": {
+    "python": 8,
+    "dashboard_unit": 21,
+    "browser": 2,
+    "typescript": "PASS",
+    "production_build": "PASS"
+  },
+  "screenshots": [
+    "Dashboard/test-results/technical-fpt-desktop.png",
+    "Dashboard/test-results/technical-mobile.png"
+  ],
+  "source_data_changed": false,
+  "documentation": "docs/stock_technical_charts.md"
+}

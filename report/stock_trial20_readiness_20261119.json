@@ -1,0 +1,109 @@
+{
+  "verified_at": "2026-11-19T17:34:09.691765+07:00",
+  "scope": "PILOT_20_STOCKS_ONLY",
+  "readiness": "PASS",
+  "checks": {
+    "five_stock_gate_8_of_8": true,
+    "twenty_verified_ssi_symbols": true,
+    "real_ssi_sixty_topics": true,
+    "real_ssi_twenty_references": true,
+    "outside_session_does_not_invent_prices": true,
+    "tests_pass": true,
+    "legacy_real_replay_identical": true,
+    "protected_data_and_modules_unchanged": true,
+    "new_task_verified": true,
+    "old_schedule_disabled": true,
+    "vnindex_task_unchanged": true,
+    "next_session_prepared_empty": true
+  },
+  "full_session_acceptance": "PENDING_REAL_20_STOCK_SESSION",
+  "eligible_to_expand_to_50": false,
+  "symbols": [
+    "FPT",
+    "HPG",
+    "SSI",
+    "TCB",
+    "VNM",
+    "ACB",
+    "BID",
+    "CTG",
+    "MBB",
+    "VPB",
+    "VCB",
+    "VHM",
+    "VIC",
+    "MWG",
+    "MSN",
+    "HDB",
+    "STB",
+    "VRE",
+    "GAS",
+    "PLX"
+  ],
+  "requested_topic_count": 60,
+  "tests_run": 93,
+  "protected_file_count": 48,
+  "changed_protected_files": [],
+  "next_run": "2026-11-20T08:55:00.0000000+07:00",
+  "real_probe": "data\\intraday\\stock_trial_20\\probes\\eac96c2ca6c846e9bfb4f73a3e77d11f\\2026-11-19\\report.json",
+  "probe_counts": {
+    "trade": 0,
+    "market": 0,
+    "quote": 0
+  },
+  "probe_breadth": {
+    "N": 20,
+    "A": 0,
+    "D": 0,
+    "U": 0,
+    "UNKNOWN": 20
+  },
+  "task_evidence": {
+    "verified_at": "2026-11-19T17:29:37.3965935+07:00",
+    "twenty_stock_task_verified": true,
+    "outside_session_run": {
+      "state": "SKIPPED_OUTSIDE_SESSION",
+      "exit_code": 0
+    },
+    "vnindex_task_unchanged": true,
+    "vnindex_task_sha256": "6F8F03745C2A71C713649C667898D5962E5551ED5A0735FFC67D27F8FC7A16CA",
+    "legacy_five_stock_schedule": "DISABLED_AFTER_NEW_TASK_VERIFIED",
+    "tasks": [
+      {
+        "TaskName": "MarketPulse-StockBreadth20-WebSocket",
+        "State": "Ready",
+        "NextRunTime": "2026-11-20T08:55:00.0000000+07:00",
+        "LastTaskResult": 0
+      },
+      {
+        "TaskName": "MarketPulse-StockPilot-WebSocket",
+        "State": "Disabled",
+        "NextRunTime": "2026-11-20T08:55:00.0000000+07:00",
+        "LastTaskResult": 0
+      },
+      {
+        "TaskName": "MarketPulse-VNINDEX-WebSocket",
+        "State": "Ready",
+        "NextRunTime": "2026-11-20T08:55:00.0000000+07:00",
+        "LastTaskResult": 0
+      }
+    ]
+  },
+  "evidence_sha256": {
+    "configs/stock_breadth_trial.json": "b7f41b29658e51b2f79f598de8c5ac80169825f1da133a847b37573e1883adda",
+    "configs/stock_breadth_trial_universe.json": "b30de2ae59d6bd946643bd6047ef0c12ed0f7c3ac5c9d8db03cce2f4df42ac95",
+    "report/stock_trial20_tests_20261119.json": "b72ec149df4f1612c96e72aa2fd84e85b506a6faad9e49d89f6b2575dae489ed",
+    "report/stock_trial20_tests_20261119.txt": "0b91560bb47e03f295048e41caa6388faf43ba7ae47fe2ee1d8dc4b471dfbabf",
+    "report/stock_trial20_legacy_replay_20261119.json": "eab95ab44db34cd2c607157e5a1aa6aac069cd93b092514865ff7f06e4713db9",
+    "report/stock_trial20_task_verified_20261119.json": "bb31a16b5dffd20cd58ca252cc875e8bc88ee2256a457148e3b5b0526a83b341",
+    "data/intraday/stock_trial_20/probes/eac96c2ca6c846e9bfb4f73a3e77d11f/2026-11-19/report.json": "409b9d4cf20df20185f17c778641f4f890ded7fdc33b198e98cb425cf6cdb043"
+  },
+  "implementation_sha256": {
+    "src/intraday/stock_breadth_protocol.py": "b3178b935d7c1b414f338f7782c9fe4cdff5924546a5c5112505e5b80c8ddbb5",
+    "src/intraday/stock_breadth_engine.py": "2024ae1bcbff1915238627c9e065f93811505693ec59b8d85c278772e5c1191c",
+    "src/intraday/stock_breadth_replay.py": "460dc28b45c2d5928cf74193bd5da0c01db1a4bbc2c3161caa57af743e51ed7b",
+    "src/intraday/stock_pilot_collector.py": "73267d19971f03a14b2d5a14340d3022272d54ded9d2b4565ee4a29ff969aa7d",
+    "src/intraday/stock_pilot_storage.py": "2bd9e731a4e2aaff252470b5dc87db1a72eb6971baef4e698860df0565a4858d",
+    "src/intraday/stock_trial.py": "52312e3463e65aca2037b61dd244e7597a1bbf1bf345c5cd46aec240b7a9fa76"
+  }
+}

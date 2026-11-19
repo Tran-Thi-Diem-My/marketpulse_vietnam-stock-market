@@ -1,0 +1,7 @@
+{
+  "legacy_checkpoint_version_compatible": true,
+  "all_370_snapshots_identical": true,
+  "final_identical": true,
+  "parsed_trades": 49774,
+  "prefix_recompute_mismatches": 0
+}

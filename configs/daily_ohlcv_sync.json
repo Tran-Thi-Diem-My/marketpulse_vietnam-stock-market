@@ -1,0 +1,11 @@
+{
+  "requests_per_second": 4,
+  "workers": 4,
+  "scheduled_time_vietnam": "16:30",
+  "retry_minutes": 30,
+  "retry_count": 4,
+  "calendar": "configs/hose_collection_calendar.json",
+  "empty_response_policy": "PARTIAL_UNRESOLVED_UNLESS_EXPLICIT_ZERO_TRADE",
+  "publish_policy": "ALL_EXPECTED_STOCK_DAYS_ACCOUNTED_AND_VALID",
+  "note": "A successful HTTP response or observed-record count does not establish exchange completeness. Unknown calendar coverage fails closed."
+}

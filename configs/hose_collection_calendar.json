@@ -1,0 +1,12 @@
+{
+  "valid_from": "2026-11-16",
+  "valid_through": "2026-11-30",
+  "verified_at": "2026-11-16",
+  "trading_dates": ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30"],
+  "closed_dates": ["2026-11-24"],
+  "sources": [
+    "https://www.hsx.vn/vi/tin-tuc/hose-thong-bao-lich-nghi-giao-dich-nam-2026/2437411",
+    "https://hnx.vn/vi-vn/chi-tiet-lich-nghi-gd-60023839.html?_page=1"
+  ],
+  "notes": "Bounded November collection plan. Skip weekends and the supplementary 24 November market closure. Unknown dates fail closed; extend only after checking exchange announcements. Emergency closures may require updating this file."
+}

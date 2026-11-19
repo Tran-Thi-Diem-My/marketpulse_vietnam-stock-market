@@ -1,0 +1,44 @@
+{
+  "research_date": "2026-11-18",
+  "taxonomy": "ICB11",
+  "taxonomy_url": "https://www.lseg.com/en/ftse-russell/industry-classification-benchmark-icb",
+  "sources": [
+    {
+      "source_id": "SSI_REST_V3",
+      "status": "LEGACY_ONLY_IN_CURRENT_SNAPSHOT",
+      "evidence_url": "https://developers.ssi.com.vn/en/docs/api-reference/data-securitiesByBoard",
+      "finding": "All 1517 collected symbols have legacy four-digit icbCode. No documented ICB11 industry-list filter in this endpoint. This does not prove all SSI services lack ICB11."
+    },
+    {
+      "source_id": "SSI_MCP",
+      "status": "ACCESS_UNAVAILABLE_TAXONOMY_UNVERIFIED",
+      "endpoint": "https://mcp.ssi.com.vn/mcp",
+      "probe": {"method": "POST initialize", "http_status": 403, "credentials_sent": false},
+      "evidence_url": "https://mcp.ssi.com.vn/docs/huong-dan-tool/",
+      "access_url": "https://mcp.ssi.com.vn/docs/ket-noi/",
+      "terms_url": "https://mcp.ssi.com.vn/docs/dieu-khoan-su-dung/",
+      "finding": "marketdata_list_sectors_data(level) documents sectors and member companies. OAuth SSI login is documented. Actual industry count and member data were not retrieved; do not assume ICB11. Existing REST credentials are not an OAuth grant."
+    },
+    {
+      "source_id": "LSEG_ICB",
+      "status": "CANDIDATE_REQUIRES_ENTITLEMENT_AND_DATA",
+      "evidence_url": "https://www.lseg.com/en/ftse-russell/industry-classification-benchmark-icb",
+      "finding": "Official 11-industry taxonomy and a sales/client access route. A licensed company classification export covering Vietnam could be used after checking internal analytics rights; public taxonomy is not a free company-membership dataset. No entitlement available in this project."
+    },
+    {
+      "source_id": "FIREANT",
+      "status": "CANDIDATE_REQUIRES_PERMISSION_AND_DATA",
+      "evidence_url": "https://fireant.vn/huong-dan/thi-truong/nganh.html",
+      "terms_url": "https://accounts.fireant.vn/termsofuse",
+      "finding": "Provider documents 11 ICB industries and company lookup. Public display does not grant bulk extraction/reuse. Use only a provider-authorized export/API with documented local analytics rights; none available. No scraping or private token reuse performed."
+    },
+    {
+      "source_id": "FIINGROUP",
+      "status": "CURRENT_TAXONOMY_UNVERIFIED",
+      "evidence_url": "https://datafeed.fiingroup.vn/api-datafeed-en/api-corporate/business-profile/business-profile/overview-of-organization",
+      "finding": "Documented IcbCode example is legacy 3573. Require explicit confirmation of current ICB11 and a valid data license before considering this source."
+    }
+  ],
+  "user_entitlement_confirmed": false,
+  "verified_company_classification_source": null
+}

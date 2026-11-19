@@ -1,0 +1,99 @@
+{
+  "verified_at": "2026-11-19T18:01:25.115432+07:00",
+  "implementation_status": "PASS",
+  "intraday_live_trade_load_acceptance": "PENDING_TRADING_SESSION",
+  "checks": {
+    "ssi_changes_21_19_20": true,
+    "ssi_exact_topic_sets": true,
+    "one_connection_zero_reconnect": true,
+    "all_membership_invariants": true,
+    "restart_final_identical": true,
+    "restart_minutes_identical": true,
+    "source_probe_unchanged": true,
+    "protected_files_unchanged": true,
+    "legacy_five_stock_replay_identical": true,
+    "tests_pass": true
+  },
+  "real_probe": "data\\intraday\\stock_trial_20\\probes\\4fc5ec2ef0b147b1a34183396b869796\\2026-11-19",
+  "raw_sha256": "91ece293c2b867540272d69140fc8c993f3991debe76a424a22696e80de18ca6",
+  "real_ssi_membership_commits": [
+    {
+      "revision": 1,
+      "request_id": "a189661675164444aa51b8baa3d223f6",
+      "N": 21,
+      "A": 0,
+      "D": 0,
+      "U": 0,
+      "UNKNOWN": 21,
+      "net_breadth": 0,
+      "invariant_pass": true,
+      "exact_ssi_topic_set": true,
+      "topic_count": 63,
+      "raw_commit_line": 15,
+      "raw_confirmation_line": 14,
+      "connection_id": "4b8e560e59984af89cc0b16af71a82b7"
+    },
+    {
+      "revision": 2,
+      "request_id": "321fed5e76784cfe97d99429b96e3c22",
+      "N": 19,
+      "A": 0,
+      "D": 0,
+      "U": 0,
+      "UNKNOWN": 19,
+      "net_breadth": 0,
+      "invariant_pass": true,
+      "exact_ssi_topic_set": true,
+      "topic_count": 57,
+      "raw_commit_line": 26,
+      "raw_confirmation_line": 25,
+      "connection_id": "4b8e560e59984af89cc0b16af71a82b7"
+    },
+    {
+      "revision": 3,
+      "request_id": "f16d4583663f44dd9d5c0f4bd0fe182b",
+      "N": 20,
+      "A": 0,
+      "D": 0,
+      "U": 0,
+      "UNKNOWN": 20,
+      "net_breadth": 0,
+      "invariant_pass": true,
+      "exact_ssi_topic_set": true,
+      "topic_count": 60,
+      "raw_commit_line": 38,
+      "raw_confirmation_line": 37,
+      "connection_id": "4b8e560e59984af89cc0b16af71a82b7"
+    }
+  ],
+  "recovery": {
+    "final_identical": true,
+    "minute_snapshots_identical": true,
+    "recovered_revision": 3
+  },
+  "legacy_replay": {
+    "all_370_snapshots_identical": true,
+    "final_identical": true
+  },
+  "tests_run": 108,
+  "changed_protected_files": [],
+  "source_hashes": {
+    "breadth_latest.json": "9b0d6c2bc0343354750b9ddaed3db9a4bc8da0406b8d3695b5835909d54dd02f",
+    "breadth_minutes.json": "3289fd716d773380d1f9878fecc1fa62114efdaa6dca19e23269503ab41b748e",
+    "connection_events.jsonl": "4666aeb092b5387f15da4750e9091b322392e63288597298e5ea8ef348099e4b",
+    "latest_observed_payloads.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "membership_initial.json": "5d27852b45e2144b13ec66daa196992a8d850e55d736e4cc64659533381f82b4",
+    "references.json": "01eae0a9067caf993002645605c716f29a5b3078daa9fdf806ca7a916ffd2902",
+    "report.json": "501228a54807d6aace85b50fda01b3d8a2198b25dbc9504681f6c6d8c0ff53c5",
+    "subscriptions.json": "3d979ffb3c6f3a09a01bcb52f74a3c24c5e83d9b078e7d45da2ae4a36c1ea71a",
+    "universe.json": "42d825da0237095e9fd68a1cf69a54a187f94fa011f24bed55816c436affa5d5",
+    "websocket_raw.jsonl": "91ece293c2b867540272d69140fc8c993f3991debe76a424a22696e80de18ca6"
+  },
+  "scope": "DYNAMIC_1_TO_50_STOCK_PILOT_ONLY",
+  "limitations": [
+    "Real SSI probe was outside trading hours: no new trade data or full-session latency acceptance.",
+    "Universe sizes change N; compare snapshots with their symbols/revision, not as a fixed market index.",
+    "Changes persist within a session and restart; a new trading day starts from configured baseline twenty.",
+    "If rollback cannot be confirmed, subscription_consistent=false until recovery; no success is fabricated."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "websocket_url": "wss://stream.ssi.com.vn/ws/v3",
+  "topic": "trade.index.VNINDEX",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "data_dir": "data/intraday",
+  "logs_dir": "logs",
+  "calendar_file": "configs/hose_collection_calendar.json",
+  "start_time": "08:55",
+  "stop_time": "15:05",
+  "market_windows": [["09:00", "11:30"], ["13:00", "15:00"]],
+  "heartbeat_interval_seconds": 20,
+  "heartbeat_timeout_seconds": 70,
+  "subscription_timeout_seconds": 30,
+  "reconnect_delays_seconds": [5, 10, 20, 40, 60],
+  "report_interval_seconds": 15
+}

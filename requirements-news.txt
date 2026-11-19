@@ -1,0 +1,2 @@
+# Image metadata validation; no image binaries are stored.
+Pillow>=13.0.0

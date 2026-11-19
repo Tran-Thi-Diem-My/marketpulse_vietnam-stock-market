@@ -1,0 +1,207 @@
+{
+  "status": "MERGED_AND_CLEANED",
+  "archive": "report/dashboard_merge_backup_20261118_162142.zip",
+  "files": [
+    {
+      "path": "Dashboard/.aistudio/artifacts/brain/b31c7edf-a0b2-4f3e-a848-e7343e4ca3e7/implementation_plan.md",
+      "sha256": "1cd0df9e44edc1822df70cc95a4ae7db81f1de37cfb78bd69614409f79f81403"
+    },
+    {
+      "path": "Dashboard/.aistudio/artifacts/brain/b31c7edf-a0b2-4f3e-a848-e7343e4ca3e7/implementation_plan.md.metadata.json",
+      "sha256": "0228842eaea916e0f89d17a1d39bdc5f84818e7d3c6482431d8e9689b514e005"
+    },
+    {
+      "path": "Dashboard/metadata.json",
+      "sha256": "94109931b0422e462dede3732304357275e68e6ed409237383c701dda43f1f2b"
+    },
+    {
+      "path": "Dashboard/public/assets/aistudio/B_ng__i_u_khi_n_th__tr__ng_VietPulse_Vi_t_Nam_b10c4eec.png",
+      "sha256": "b10c4eeca48b8865c638537b8eba4e000a13f75f716d40e1f55f540da153be32"
+    },
+    {
+      "path": "dashboard_added _function/.aistudio/artifacts/brain/b31c7edf-a0b2-4f3e-a848-e7343e4ca3e7/implementation_plan.md",
+      "sha256": "1cd0df9e44edc1822df70cc95a4ae7db81f1de37cfb78bd69614409f79f81403"
+    },
+    {
+      "path": "dashboard_added _function/.aistudio/artifacts/brain/b31c7edf-a0b2-4f3e-a848-e7343e4ca3e7/implementation_plan.md.metadata.json",
+      "sha256": "0228842eaea916e0f89d17a1d39bdc5f84818e7d3c6482431d8e9689b514e005"
+    },
+    {
+      "path": "dashboard_added _function/.env.example",
+      "sha256": "9de58d9b2687df68dd89e0ab4f2d1ee29b0081cda7d5565eb705c4a67d1d170f"
+    },
+    {
+      "path": "dashboard_added _function/.gitignore",
+      "sha256": "db691f14fcf678985362a42c6aedb581e42cd6bb99962ce1b44aea460fb2a4df"
+    },
+    {
+      "path": "dashboard_added _function/index.html",
+      "sha256": "072d91c703048e93730519350cdab6e2910d6562be5b5367d141428474369e49"
+    },
+    {
+      "path": "dashboard_added _function/metadata.json",
+      "sha256": "94109931b0422e462dede3732304357275e68e6ed409237383c701dda43f1f2b"
+    },
+    {
+      "path": "dashboard_added _function/package.json",
+      "sha256": "794e2cb9de163f1b5bcb9140d764cdf78c70b560413827074509e63bc439389f"
+    },
+    {
+      "path": "dashboard_added _function/public/assets/aistudio/B_ng__i_u_khi_n_th__tr__ng_VietPulse_Vi_t_Nam_b10c4eec.png",
+      "sha256": "b10c4eeca48b8865c638537b8eba4e000a13f75f716d40e1f55f540da153be32"
+    },
+    {
+      "path": "dashboard_added _function/public/assets/aistudio/Ph__ng_ph_p_ph_n_t_ch_VietPulse_e9db05ab.png",
+      "sha256": "e9db05ab9e28e147d70fb1b13542bb5fd8c41b1e3e0db66eb9098652e1a95b77"
+    },
+    {
+      "path": "dashboard_added _function/README.md",
+      "sha256": "7ea47b84a32ccda08802feb89383f6d103f7f01240dd7e63e6183f6dcd42b43c"
+    },
+    {
+      "path": "dashboard_added _function/server.ts",
+      "sha256": "9d4c7ae33929ad285948afd72f9ccf41d11a67011274b60f9166fd0415fcea40"
+    },
+    {
+      "path": "dashboard_added _function/src/App.tsx",
+      "sha256": "cbb47d416d0788d5b7d50037acc3aa12070da22950c03733c0b3cb99c332ba22"
+    },
+    {
+      "path": "dashboard_added _function/src/components/charts/InteractiveCharts.tsx",
+      "sha256": "e58efd886126e9e94d1d9ab8299e8c59c5e3da9fa6fe7badcd2970b0104b87e2"
+    },
+    {
+      "path": "dashboard_added _function/src/components/HeaderBar.tsx",
+      "sha256": "9dbe672aadb48a5c44e6e54d6fd32acdf7de08a5c4195b2db2c1a1ec4b2d3f55"
+    },
+    {
+      "path": "dashboard_added _function/src/components/HeatmapCard.tsx",
+      "sha256": "dbd328c4b1f50fe95b0e27e9034f01b14d14d968943375165075cf142301aafd"
+    },
+    {
+      "path": "dashboard_added _function/src/components/MoversAndNews.tsx",
+      "sha256": "eaa9a1f1159c1c82a5f0eee5a63d601f8636973662864749b392f50f90f01a6c"
+    },
+    {
+      "path": "dashboard_added _function/src/components/Sidebar.tsx",
+      "sha256": "6ac15d2ce9c1a8121195bb906a6672fe777b6fa51ac15fdfc63e9f399d49312d"
+    },
+    {
+      "path": "dashboard_added _function/src/components/StockDetailDrawer.tsx",
+      "sha256": "136b6d73fd7f55298f48e6aca8e1ed8cedd4014eb1a8133b6bf1d8e4bbfbde15"
+    },
+    {
+      "path": "dashboard_added _function/src/components/TopMetricsRow.tsx",
+      "sha256": "2d7b77dedf185715ce9fc63deb0034d9de8736eb53b8313e94e722861639ab8e"
+    },
+    {
+      "path": "dashboard_added _function/src/components/ui/CardShell.tsx",
+      "sha256": "e4b3f65d38d018b63f7f51373da7ee614b13987559c3471faf4c598d79eee2c3"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/MarketAnalysisView.tsx",
+      "sha256": "c460e76df67c7479f842470ccd4490d8162747bea19be1963cec6cf127a9048a"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/MarketOverviewView.tsx",
+      "sha256": "7305e6deca99793ccac6596aedfbb81e0139960ef1f54b3b53f7e3c8c9758317"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/MethodologyView.tsx",
+      "sha256": "fe98be194e296d763bf1035c203562dc9a2cfee3df48322c4da31045ed4b43d0"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/NewsView.tsx",
+      "sha256": "71be42d5dde2f0b7542d7fff154f3985333f886326b87668830604e7cfe15612"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/SectorsFlowView.tsx",
+      "sha256": "623a548204d8fad37d5741b7d508104a33ceb8bbfd9219e58f8869b8cf09a4db"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/StocksView.tsx",
+      "sha256": "64d8bcfa06cb3cfbc6efd6c400859c101c716e57448df823ffec52c7db308030"
+    },
+    {
+      "path": "dashboard_added _function/src/components/views/ToolsView.tsx",
+      "sha256": "eb053c6edb9dd051b2d750fdcf580e59ebccf0cf990a716c01eef95717983a0e"
+    },
+    {
+      "path": "dashboard_added _function/src/hooks/useMarketData.ts",
+      "sha256": "4230952ab554d4a27ff4d9129e6b5f24a6c475c925d73de9523a9723cbb7745c"
+    },
+    {
+      "path": "dashboard_added _function/src/index.css",
+      "sha256": "9f818125a3f205a7a4b27a6f569f82a16a316417cd9ff216e0f6ad96aef2fd07"
+    },
+    {
+      "path": "dashboard_added _function/src/lib/financialLogic.ts",
+      "sha256": "8c1ed6cac2aaeccf950256d4b49356e5efdf1520206b0af7f9900761a62edb6d"
+    },
+    {
+      "path": "dashboard_added _function/src/main.tsx",
+      "sha256": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3"
+    },
+    {
+      "path": "dashboard_added _function/src/types/market.ts",
+      "sha256": "be1ba9971a4efb1353ff95d97996382d5904f75cac7d1e733230335d8247c293"
+    },
+    {
+      "path": "dashboard_added _function/tsconfig.json",
+      "sha256": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a"
+    },
+    {
+      "path": "dashboard_added _function/vite.config.ts",
+      "sha256": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d"
+    },
+    {
+      "path": "Dashboard/src/components/Sidebar.tsx",
+      "sha256": "924973d64aa11d43ba369ba675f6e3ae49055a7241d56c735e95e635790b3025"
+    },
+    {
+      "path": "Dashboard/src/index.css",
+      "sha256": "7379f7d5b70edcfaf7011daae66558897769cba62b140f2d104bdbc03b195525"
+    }
+  ],
+  "merged_visual_changes": [
+    "New methodology page layout",
+    "Updated Sidebar artwork and reduced-motion-aware CSS animations"
+  ],
+  "deleted_export_paths": [
+    "dashboard_added _function",
+    "Dashboard/.aistudio",
+    "Dashboard/metadata.json",
+    "Dashboard/public/assets/aistudio"
+  ],
+  "retained_runtime_paths": [
+    "Dashboard/src",
+    "Dashboard/server.ts",
+    "Dashboard/localData.ts",
+    "Dashboard/node_modules",
+    "Dashboard/package-lock.json",
+    "Dashboard/dist",
+    "Dashboard/tests"
+  ],
+  "verification": {
+    "typescript": "PASS",
+    "node_tests": 8,
+    "python_tests": 109,
+    "browser_tests": 3,
+    "runtime_bundle_unchanged_after_cleanup": true,
+    "protected_files_unchanged": 89
+  },
+  "archive_sha256": "a08a23c713569ec7948713344f8403e7bd3626f7f8c26b705a4ca8faebaef352",
+  "review_screenshot": "report/dashboard_methodology_mobile_20261118.png",
+  "runtime_bundle_hashes": {
+    "index.html": "33884fb1d3a429ebe6243ad930a49d5553a410d84e4b826d5b47d4390a456162",
+    "assets/index-B42FWOzd.css": "76add9c28aae1adb6c30e669b91a07b6ae0f9893267fed68d151cb2d2499489e",
+    "assets/index-BuxKugSx.js": "79766d63da5c7493ab5c490b49ca34c334c1c6a9c8a2432ec45bd6f88cb5a64b"
+  },
+  "deleted_generated_paths": [
+    "Dashboard/test-results"
+  ],
+  "removed_empty_directories": [
+    "Dashboard/public/assets",
+    "Dashboard/public"
+  ]
+}

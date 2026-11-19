@@ -1,0 +1,18 @@
+{
+  "websocket_url": "wss://stream.ssi.com.vn/ws/v3",
+  "symbols": ["FPT", "HPG", "SSI", "TCB", "VNM"],
+  "board": "HOSE",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "data_dir": "data/intraday/stock_pilot",
+  "calendar_file": "configs/hose_collection_calendar.json",
+  "start_time": "08:55",
+  "stop_time": "15:05",
+  "heartbeat_interval_seconds": 20,
+  "heartbeat_timeout_seconds": 70,
+  "subscription_timeout_seconds": 30,
+  "checkpoint_seconds": 15,
+  "reconnect_delays_seconds": [5, 10, 20, 40, 60],
+  "reference_retry_seconds": 300,
+  "rest_timeout_seconds": 15,
+  "max_reference_pages": 10
+}

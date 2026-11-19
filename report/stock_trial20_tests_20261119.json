@@ -1,0 +1,17 @@
+{
+  "successful": true,
+  "tests_run": 93,
+  "modules": [
+    "tests.test_stock_trial",
+    "tests.test_stock_breadth_engine",
+    "tests.test_stock_breadth_replay",
+    "tests.test_stock_pilot_collector",
+    "tests.test_stock_pilot_audit",
+    "tests.test_vnindex_websocket",
+    "tests.test_market_breadth",
+    "tests.test_market_regime"
+  ],
+  "errors": [],
+  "failures": [],
+  "skipped": []
+}

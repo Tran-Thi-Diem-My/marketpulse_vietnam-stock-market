@@ -1,0 +1,24 @@
+{
+  "interval_seconds": 900,
+  "timeout_seconds": 15,
+  "max_feed_bytes": 2097152,
+  "excerpt_words": 30,
+  "ranking_version": "rss_rules_v1_experimental",
+  "weights": {"relevance": 0.35, "importance": 0.30, "freshness": 0.20, "corroboration": 0.15},
+  "freshness_half_life_hours": 8,
+  "images": {
+    "article_hosts": ["cafef.vn", "www.cafef.vn", "vietstock.vn", "www.vietstock.vn"],
+    "image_hosts": ["cafefcdn.com", "image.vietstock.vn"],
+    "timeout_seconds": 6, "article_seconds": 15,
+    "max_image_bytes": 2097152, "max_html_bytes": 1048576,
+    "min_width": 320, "min_height": 180,
+    "max_attempts": 3, "retry_hours": 6, "valid_cache_hours": 168, "batch_size": 10, "batch_seconds": 45,
+    "usage": "Local RSS reader: direct publisher image links with attribution. No image files saved, no proxy, no access-control bypass. Public redistribution rights not established."
+  },
+  "independent_corroboration_policy": "C=0 until editorial/source independence is verified; publisher overlap is reported separately and never counted as independent evidence.",
+  "sources": [
+    {"id": "cafef_market", "publisher": "CafeF", "attribution": "Theo cafef", "url": "https://cafef.vn/thi-truong-chung-khoan.rss", "domain": "cafef.vn", "policy_url": "https://cafef.vn/index.rss", "usage": "Local RSS reader; title, up to 30 words supplied in RSS, time and original link; no full articles or saved image files; validated publisher image URLs may be embedded in the local reader."},
+    {"id": "vietstock_market", "publisher": "Vietstock", "attribution": "Vietstock", "url": "https://vietstock.vn/144/chung-khoan.rss", "domain": "vietstock.vn", "policy_url": "https://vietstock.vn/rss", "usage": "Local RSS reader; feed metadata and short RSS excerpt only. Public/commercial redistribution rights not inferred."},
+    {"id": "vietstock_stocks", "publisher": "Vietstock", "attribution": "Vietstock", "url": "https://vietstock.vn/830/chung-khoan/co-phieu.rss", "domain": "vietstock.vn", "policy_url": "https://vietstock.vn/rss", "usage": "Same publisher as vietstock_market, not an independent source."}
+  ]
+}

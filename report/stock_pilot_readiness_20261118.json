@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-18T22:04:08.220479+07:00",
+  "readiness_only_not_price_acceptance": true,
+  "conditions": {
+    "mock_reconnect_tests": "PASS",
+    "installed_schedule_and_python": "PASS",
+    "independent_vnindex": "PASS",
+    "storage_and_reports": "PASS"
+  },
+  "python_test_total": 165,
+  "new_stock_collector_tests": 14,
+  "python_test_result": "PASS",
+  "task_next_run": "2026-11-19T08:55:00.0000000+07:00",
+  "python_executable": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\.venv\\Scripts\\python.exe",
+  "prepared_directory": "data\\intraday\\stock_pilot\\2026-11-19",
+  "prepared_state": "PREPARED_NOT_STARTED",
+  "live_price_validation": "PENDING_2026_11_19_SESSION",
+  "net_breadth": "NOT_IMPLEMENTED_PILOT_ONLY",
+  "stock_symbols": [
+    "FPT",
+    "HPG",
+    "SSI",
+    "TCB",
+    "VNM"
+  ],
+  "requested_topics": 15,
+  "real_parallel_connection_test": {
+    "checked_at": "2026-11-18T22:01:07.020926+07:00",
+    "test_mode": "TWO_SIMULTANEOUS_REAL_CONNECTIONS_ISOLATED_DATA",
+    "index_exit_code": 0,
+    "index_ever_connected": true,
+    "index_ever_subscribed": true,
+    "index_reconnects": 0,
+    "stock_exit_code": 0,
+    "stock_confirmed_topic_max": 15,
+    "stock_reconnects": 0,
+    "stock_report": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\data\\intraday\\stock_pilot\\probes\\d46d863985604ec6be0bab7794eb9d37\\2026-11-18\\report.json",
+    "index_data_dir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\data\\intraday\\stock_pilot\\compatibility\\20261118T220031\\isolated_vnindex",
+    "main_index_data_was_not_used": true
+  }
+}
