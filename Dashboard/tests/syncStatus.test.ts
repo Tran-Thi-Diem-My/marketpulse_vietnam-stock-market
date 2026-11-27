@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { syncStatus } from '../syncStatus.ts';
+import { signature } from '../localData.ts';
 
 function setup(run: (root: string) => void) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'eod-sync-'));
@@ -34,4 +35,42 @@ test('expired synchronization and unknown calendar are observable', () => setup(
   assert.equal(syncStatus(root, new Date('2026-11-19T10:00:00Z')).status, 'ERROR');
   const result = syncStatus(root, new Date('2026-12-01T10:00:00Z'));
   assert.equal(result.calendar_health, 'COVERAGE_UNKNOWN'); assert.equal(result.latest_expected_trading_date, null);
+}));
+
+test('dual publication channels expose separate historical and provisional release IDs and invalidate provisional cache signature on release change', () => setup(root => {
+  fs.writeFileSync(path.join(root, 'data/eod_sync/active.json'), JSON.stringify({
+    release: 'data/eod_sync/releases/all_vnindex_confirmed_ea470857f4',
+    latest_synced_trading_date: '2026-11-17',
+  }));
+  fs.writeFileSync(path.join(root, 'data/eod_sync/provisional_active.json'), JSON.stringify({
+    channel: 'PROVISIONAL',
+    release_id: 'prov_rel_v1',
+    release: 'data/eod_sync/provisional/releases/prov_rel_v1',
+    publication_status: 'PROVISIONAL',
+    policy_version: 'EOD_QUALITY_1C_V1',
+    latest_provisional_trading_date: '2026-11-23',
+    provisional_sessions: ['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23'],
+  }));
+  const sig1 = signature('provisional', undefined, root);
+  const st1 = syncStatus(root, new Date('2026-11-23T10:00:00Z'));
+  assert.equal(st1.historical_release_id, 'all_vnindex_confirmed_ea470857f4');
+  assert.equal(st1.provisional_release_id, 'prov_rel_v1');
+  assert.equal(st1.provisional_publication_status, 'PUBLISHED');
+  assert.equal(st1.historical_publication_status, 'PUBLISHED');
+  assert.equal(st1.latest_provisional_trading_date, '2026-11-23');
+  assert.deepEqual(st1.provisional_sessions, ['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23']);
+
+  // Switching provisional_active.json to a new release ID immediately changes cache signature while historical remains untouched
+  fs.writeFileSync(path.join(root, 'data/eod_sync/provisional_active.json'), JSON.stringify({
+    channel: 'PROVISIONAL',
+    release_id: 'prov_rel_v2',
+    release: 'data/eod_sync/provisional/releases/prov_rel_v2',
+    publication_status: 'PROVISIONAL',
+    policy_version: 'EOD_QUALITY_1C_V1',
+    latest_provisional_trading_date: '2026-11-25',
+    provisional_sessions: ['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23', '2026-11-25'],
+  }));
+  const sig2 = signature('provisional', undefined, root);
+  assert.notEqual(sig1, sig2);
+  assert.match(sig2, /^provisional:prov_rel_v2:/);
 }));

@@ -188,7 +188,8 @@ def process(root, universe, dates, index_records, master):
     csv(master, root / "raw/masterdata.csv")
     # Retain methodology details from the current pipeline, update current-dataset counters.
     for name in ("market_indicator_methodology.json", "market_regime_methodology.json"):
-        metadata = json.loads((ROOT / "data/processed" / name).read_text(encoding="utf-8"))
+        meta_path = ROOT / "data/processed" / name
+        metadata = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
         if name == "market_indicator_methodology.json":
             metadata.update(rows=len(panel), unknown_rows=int(panel.return_pct.isna().sum()))
         else:

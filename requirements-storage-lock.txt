@@ -1,0 +1,9 @@
+# Optional private-object-storage SDK, validated separately from the existing EOD environment.
+-r requirements-eod-lock.txt
+boto3==1.44.11
+botocore==1.44.11
+s3transfer==0.19.3
+jmespath==1.1.0
+python-dateutil==2.9.0.post0
+six==1.17.0
+urllib3==2.8.0

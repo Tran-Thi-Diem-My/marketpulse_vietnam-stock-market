@@ -4,13 +4,16 @@
 
 ## Cấu trúc và phạm vi
 
-- `src/eod_sync/core.py`: lịch phiên có phạm vi, khóa OS, chuẩn hóa, validation và upsert.
+- `src/eod_sync/core.py`: lịch phiên có phạm vi (`validate_calendar`, `calendar_day_status`, `expected_sessions_in_range`, `latest_expected`), tách biệt thời điểm kích hoạt scheduler và cutoff phiên (`resolve_eod_timing`), sổ cái trạng thái từng phiên/sàn (`build_session_ledger`), kế hoạch auto-backfill (`build_update_plan`), chuẩn hóa đường dẫn POSIX / tương thích manifest Windows legacy (`posix_relpath`, `resolve_manifest_path`, `normalize_manifest_dict`), khóa OS, chuẩn hóa, validation và upsert.
 - `src/eod_sync/client.py`: SSI chính thức, giới hạn tốc độ, checkpoint, retry có giới hạn và log HTTP không chứa token.
 - `src/eod_sync/collect.py`: catalog loại chứng khoán, MasterData theo ngày, thu OHLC và Summary từng mã.
-- `src/eod_sync/pipeline.py`: kiểm tra dữ liệu, tính lại toàn bộ lịch sử bằng hàm có sẵn, lưu candidate và công bố phiên bản.
-- `src/eod_active.py`: đọc một phiên bản đã công bố hoặc dữ liệu gốc khi chưa có phiên bản đủ điều kiện.
-- `scripts/sync_daily_ohlcv.py`: CLI chạy tay, scheduler, backfill và replay.
-- `configs/daily_ohlcv_sync.json`: tốc độ, lịch chạy và chính sách nghiệm thu.
+- `src/eod_sync/pipeline.py`: kiểm tra dữ liệu, tính lại toàn bộ lịch sử bằng hàm có sẵn, tự động tạo phân loại khả dụng (`stock_day_resolution.csv`), Coverage Sidecar (`coverage_sidecar.csv`), Scoped Quality Gate (`scoped_readiness.csv`), Quarantine Registry (`quarantine_registry.json`), Indicator Dependency Map (`indicator_dependency_map.json`), lưu candidate, cập nhật `data/eod_sync/session_ledger.json` (schema v2 hỗ trợ hai kênh `historical_verified` và `provisional` kèm chính sách bounded retry) và công bố phiên bản với manifest chuẩn POSIX.
+- `src/eod_sync/scoped_quality.py`: Availability Classification (7 trạng thái), Coverage Sidecar, Indicator Dependency Map, Quarantine Registry và Scoped Quality Gate (`VERIFIED`, `PROVISIONAL`, `BLOCKED`) theo chính sách `EOD_QUALITY_1C_V1`.
+- `src/eod_sync/bounded_fallback.py`: truy vấn bổ sung theo giả thuyết hữu hạn với negative checkpoint bền vững và điều kiện retry theo cooldown/bằng chứng mới/force.
+- `src/eod_active.py`: đọc một phiên bản đã công bố (hỗ trợ cả đường dẫn POSIX mới lẫn manifest Windows legacy dùng `\\`) hoặc dữ liệu gốc khi chưa có phiên bản đủ điều kiện.
+- `scripts/sync_daily_ohlcv.py`: CLI chạy tay, scheduler (hỗ trợ chạy bù lúc 07:30 hoặc bất kỳ thời điểm nào cho các phiên đã đóng), auto-backfill lỗ giữa chuỗi và replay.
+- `configs/daily_ohlcv_sync.json`: tốc độ, cutoff phiên `15:05`, mốc sẵn sàng EOD `16:30`, múi giờ `Asia/Ho_Chi_Minh` và chính sách nghiệm thu.
+- `configs/hose_collection_calendar.json`: lịch giao dịch có nguồn xác minh bao phủ `2025-11-14` đến `2027-01-03` (gồm 250 phiên lịch sử, lịch tháng 11–12/2026, ngày nghỉ lễ `2026-11-24` theo Nghị quyết 28/2026/QH16 & thông báo HOSE/HNX/VSDC, và Tết Dương lịch `2027-01-01`).
 
 Không sửa `src/market_indicators.py`, `src/market_regime_classifier.py`, cấu hình quy tắc Regime hoặc các bộ thu WebSocket. Tái sử dụng cả **9** chỉ báo hiện có, bao gồm Return Dispersion. MA5 và A/D được tính từ toàn bộ lịch sử; không nối một đoạn cumsum bắt đầu lại từ 0.
 
@@ -73,7 +76,7 @@ Dashboard đọc `/api/market/sync-status` mỗi 15 giây, hiển thị trạng 
 
 Tải lại Dashboard tại `http://127.0.0.1:3000`. Trong ô **Dữ liệu**, chọn **Xem trước 18–19/11 · Chưa xác nhận**, rồi chọn **Phiên** 18/11 hoặc 19/11. Áp dụng cho tổng quan, cổ phiếu, phân tích ngành và biểu đồ kỹ thuật. Chế độ mặc định **Đã xác nhận** tiếp tục đọc phiên 17/11; việc xem trước không công bố candidate hoặc thay đổi lịch đồng bộ.
 
-Khung cảnh báo màu vàng ghi rõ số mã có giá hợp lệ/universe và số UNKNOWN của phiên/sàn đang chọn. Mở **Danh sách mã UNKNOWN** để tìm mã, sàn, phiên và giá trống. Các mã này không được đưa vào heatmap như thể có giá hiện tại. Số tổng hợp chỉ mô tả các mã đã nhận dữ liệu, không phải kết quả toàn sàn đã xác nhận. Market Regime của phiên sau mốc xác nhận hiển thị UNCLASSIFIED trong bản xem trước; không sửa quy tắc hoặc file kết quả gốc.
+Khung cảnh báo màu vàng ghi rõ số mã có giá hợp lệ/universe và số UNKNOWN của phiên/sàn đang chọn. Mở **Danh sách mã UNKNOWN** để tìm mã, sàn, phiên và giá trống. Các mã này không được đưa vào heatmap như thể có giá hiện tại. Số tổng hợp chỉ mô tả các mã đã nhận dữ liệu, không phải kết quả toàn sàn đã xác nhận. Timeline Market Regime của phiên sau mốc xác nhận hiển thị UNCLASSIFIED trong bản xem trước; riêng ô **Trạng thái thị trường** luôn lấy bản ghi mới nhất đã xác nhận của phạm vi đang chọn, ghi rõ ngày và lý do nếu chưa phân loại. Không lùi về một ngày cũ chỉ để có nhãn khác UNCLASSIFIED; không sửa quy tắc hoặc file kết quả gốc. Xem [kiểm tra nguyên nhân UNCLASSIFIED](../report/market_regime_unclassified_20261119.md).
 
 Trong **Biểu đồ kỹ thuật**, lựa chọn nguồn được giữ nguyên. FPT có thể xem giá đóng cửa 19/11 là 45.700đ; ABR trả rỗng nên nến 18–19/11 là UNKNOWN, giá/volume/chỉ báo để null. Không nối chỉ báo qua nến thiếu, không dùng close phiên cũ để thay thế. Chọn ngày 18/11 sẽ không lấy nến ngày 19/11. Chuyển lại **Đã xác nhận** trả biểu đồ về bộ dữ liệu đã công bố.
 
