@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
+import hashlib
 from pathlib import Path
 import pandas as pd
 from src.eod_history import normalize_dates, response_records
@@ -9,8 +10,12 @@ from src.eod_sync.core import BOARDS, KEYS, atomic_json, normalize
 
 
 def collect(client, root: Path, run: Path, start: str, end: str, workers: int = 4) -> list[dict]:
+    from src.eod_active import processed_dir
     raw = run / 'raw'
-    old_universe = pd.read_csv(root / 'data/processed/stock_universe.csv', dtype=str)
+    uni_path = processed_dir(root) / 'stock_universe.csv'
+    if not uni_path.exists():
+        uni_path = root / 'data/processed/stock_universe.csv'
+    old_universe = pd.read_csv(uni_path, dtype=str)
     catalogs = []
     for board in BOARDS:
         rows = client.pages('/api/v3/data/securitiesByBoard', {'board': board}, raw / 'catalog', board)
@@ -88,4 +93,36 @@ def read_pages(folder: Path, symbol: str) -> list[dict] | None:
         if envelope['params'].get('symbol') != symbol:
             raise ValueError('Checkpoint symbol mismatch')
         records.extend(response_records(envelope['response']))
+    supplement_path = folder / (symbol + '_supplements.json')
+    if supplement_path.exists():
+        supplemental = json.loads(supplement_path.read_text(encoding='utf-8'))
+        if supplemental.get('schema_version') != 1 or supplemental.get('symbol') != symbol:
+            raise ValueError('Invalid supplemental checkpoint manifest')
+        expected_endpoint = {'ohlcv':'/api/v3/data/ohlc', 'summary':'/api/v3/data/securitiesSummary'}.get(folder.name)
+        if expected_endpoint is None:
+            raise ValueError('Unsupported supplemental source type')
+        seen_paths = set()
+        for source in supplemental['sources']:
+            path = (folder / source['path']).resolve()
+            if not path.is_relative_to(folder.resolve()) or str(path) in seen_paths:
+                raise ValueError('Unsafe or duplicate supplemental path')
+            seen_paths.add(str(path))
+            with path.open('rb') as stream:
+                actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if actual != source['sha256']:
+                raise ValueError('Supplemental raw checksum mismatch')
+            envelope = json.loads(path.read_text(encoding='utf-8'))
+            day = source['trading_date']
+            query = envelope['params']
+            if (envelope.get('endpoint') != expected_endpoint or query.get('symbol') != symbol
+                    or str(query.get('from','')).replace('/','-')[:10] != day
+                    or str(query.get('to','')).replace('/','-')[:10] != day
+                    or (folder.name == 'ohlcv' and query.get('timeFrame') != '1d')):
+                raise ValueError('Supplemental checkpoint query identity mismatch')
+            additions = response_records(envelope['response'])
+            if any(row.get('symbol') != symbol or str(row.get('tradingDate','')).replace('/','-')[:10] != day for row in additions):
+                raise ValueError('Supplemental payload identity mismatch')
+            # Native records only. Existing observations() rejects conflicts and handles
+            # exact duplicates; a successful/empty supplement never fabricates no-trade.
+            records.extend(additions)
     return records

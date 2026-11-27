@@ -1,0 +1,14 @@
+{
+  "backup_provider": "google_drive_desktop",
+  "backup_format": "versioned_zip64_with_per_file_sha256",
+  "primary_backup": true,
+  "drive_root": "G:\\Drive của tôi",
+  "backup_folder": "MarketPulseVietnam_Backup",
+  "declared_account_capacity_gb": 400,
+  "account_capacity_verified": false,
+  "delete_source": false,
+  "delete_old_backups": false,
+  "recommended_schedule_local_time": "19:00",
+  "schedule_installed": true,
+  "cloud_verified": false
+}

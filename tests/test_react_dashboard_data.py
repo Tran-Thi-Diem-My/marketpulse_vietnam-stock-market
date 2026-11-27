@@ -65,11 +65,42 @@ class ReactDashboardDataTests(unittest.TestCase):
         hose = self.payload()
         self.assertEqual(len(hose["sectors"]), 1)  # Legacy banks + property stay in Financials.
 
-    def test_all_market_never_invents_vnindex_benchmark(self):
+    def test_all_market_uses_real_vnindex_without_narrowing_indicator_scope(self):
+        table = self.tables['market_eod_dashboard.csv']
+        table.loc[table.board.eq('ALL'), ['net_breadth_pct', 'ew_return_pct']] = [77., -2.]
         payload = self.payload("ALL")
-        self.assertIsNone(payload["metadata"]["benchmarkLabel"])
-        self.assertEqual(payload["charts"]["indexVsBreadth"], [])
-        self.assertEqual(payload["charts"]["equalWeightVsIndex"], [])
+        self.assertEqual(payload['metadata']['benchmarkLabel'], 'VN-Index')
+        self.assertEqual(payload['metadata']['benchmarkBoard'], 'HOSE')
+        self.assertEqual(payload['metadata']['indicatorBoards'], ['HOSE', 'HNX', 'UPCOM'])
+        self.assertEqual(payload['charts']['indexVsBreadth'][-1], {'date': self.dates[-1], 'vnIndex': 120., 'netBreadth': 77.})
+        self.assertEqual(payload['charts']['equalWeightVsIndex'][-1], {'date': self.dates[-1], 'vnIndexReturnPct': 1., 'equalWeightReturnPct': -2.})
+        self.assertEqual({row['exchange'] for row in payload['stocks']}, {'HSX', 'HNX', 'UPCOM'})
+        self.assertTrue(table.loc[table.board.eq('ALL'), 'index_points'].isna().all())
+        self.assertEqual(payload['marketStatus']['regime'], 'Unclassified')
+
+    def test_all_comparisons_skip_missing_same_day_benchmark_and_respect_cutoff(self):
+        table = self.tables['market_eod_dashboard.csv']
+        missing = self.dates[1]
+        self.tables['market_eod_dashboard.csv'] = table[~(table.board.eq('HOSE') & table.tradingDate.eq(missing))]
+        payload = self.payload('ALL', self.dates[2])
+        for name in ['indexVsBreadth', 'equalWeightVsIndex']:
+            self.assertEqual([row['date'] for row in payload['charts'][name]], [self.dates[0], self.dates[2]])
+        self.assertEqual(len(payload['charts']['cumulativeAdLine']), 3)
+
+    def test_current_status_uses_latest_confirmed_session_for_every_scope_despite_chart_cutoff(self):
+        for board in ['HOSE', 'HNX', 'UPCOM', 'ALL']:
+            payload = self.payload(board, self.dates[0])
+            self.assertEqual(payload['lastUpdated'], self.dates[0])
+            self.assertEqual(payload['marketStatus']['tradingDate'], self.dates[-1])
+            self.assertEqual(payload['marketStatus']['board'], board)
+            self.assertEqual(payload['marketStatus']['confirmationStatus'], 'CONFIRMED')
+
+    def test_latest_unclassified_is_not_replaced_with_an_older_classified_session(self):
+        table = self.tables['market_eod_dashboard.csv']
+        mask = table.board.eq('HOSE') & table.tradingDate.eq(self.dates[-1])
+        table.loc[mask, 'regime'] = 'UNCLASSIFIED'
+        self.assertEqual(self.payload()['marketStatus']['regime'], 'Unclassified')
+        self.assertEqual(self.payload()['marketStatus']['tradingDate'], self.dates[-1])
 
     def test_official_regimes_reasons_and_cumulative_line_preserved(self):
         payload = self.payload()

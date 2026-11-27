@@ -33,8 +33,12 @@ def candidate_preview(root: Path | str) -> Preview:
         if not base.is_relative_to(candidates.resolve()):
             continue
         manifest = json.loads(path.read_text(encoding='utf-8'))
-        run = (root / manifest.get('input_run', '')).resolve()
-        if (manifest.get('status') not in ('PARTIAL', 'PASS') or not run.is_relative_to((root / 'data/eod_sync/runs').resolve())
+        from src.eod_sync.core import resolve_manifest_path
+        try:
+            run = resolve_manifest_path(root, manifest.get('input_run', ''), root / 'data/eod_sync/runs')
+        except ValueError:
+            continue
+        if (manifest.get('status') not in ('PARTIAL', 'PASS')
                 or not (run / 'stock_day_audit.csv').is_file()
                 or not (base / 'processed/market_eod_dashboard.csv').is_file()):
             continue

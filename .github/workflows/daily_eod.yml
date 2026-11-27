@@ -1,0 +1,170 @@
+name: Daily EOD Market Analytics Pipeline
+
+on:
+  push:
+    branches:
+      - stage-d/github-actions-linux
+  schedule:
+    # 17:30 Vietnam Time (UTC+7) -> 10:30 UTC
+    - cron: '30 10 * * 1-5'
+    # 20:30 Vietnam Time (UTC+7) -> 13:30 UTC
+    - cron: '30 13 * * 1-5'
+    # 07:30 Vietnam Time (UTC+7) -> 00:30 UTC (Morning backfill for prior closed sessions)
+    - cron: '30 0 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Execution mode: auto (cloud storage if configured, else Linux acceptance), cloud-run, or linux-acceptance'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - cloud-run
+          - linux-acceptance
+      live_ssi_smoke_date:
+        description: 'Trading date (YYYY-MM-DD) for live authenticated SSI verification during linux-acceptance'
+        required: false
+        default: '2026-11-25'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketpulse-daily-eod-production
+  cancel-in-progress: false
+
+jobs:
+  daily-eod:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout controlled repository source (Step 1)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12 (Step 2a)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements-eod-lock.txt
+
+      - name: Install locked EOD dependencies & verify timezone (Step 2b)
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-eod-lock.txt
+          python -m pip install -r requirements-storage-lock.txt
+          python -m pip install -r requirements-websocket.txt
+          python -m pip install plotly==7.1.0
+          python - <<'PY'
+          from datetime import datetime
+          import platform
+          from zoneinfo import ZoneInfo
+          import numpy as np
+          import pandas as pd
+          import requests
+
+          vn = ZoneInfo('Asia/Ho_Chi_Minh')
+          now_vn = datetime.now(vn)
+          assert now_vn.utcoffset().total_seconds() == 7 * 3600, f"Unexpected offset: {now_vn.utcoffset()}"
+          print(f"Runner OS: {platform.system()} ({platform.platform()})")
+          print(f"Python: {platform.python_version()} | pandas: {pd.__version__} | numpy: {np.__version__} | requests: {requests.__version__}")
+          print(f"Vietnam Timezone verified: {now_vn.isoformat()}")
+          PY
+
+      - name: Run Regression & Windows-Linux Compatibility Suite (TASK-D01)
+        shell: bash
+        run: |
+          python -m unittest \
+            tests.test_daily_ohlcv_sync \
+            tests.test_eod_recovery \
+            tests.test_eod_quality_audit \
+            tests.test_scoped_quality \
+            tests.test_eod_preview \
+            tests.test_eod_history \
+            tests.test_market_regime \
+            tests.test_dashboard_data \
+            tests.test_react_dashboard_data \
+            tests.test_vnindex_websocket \
+            tests.test_eod_object_storage \
+            tests.test_drive_backup \
+            tests.test_drive_archive_backup -v
+
+      - name: Execute 20-step EOD Cloud Pipeline & Linux Acceptance (Steps 3-20)
+        env:
+          SSI_API_KEY: ${{ secrets.SSI_API_KEY }}
+          SSI_API_SECRET: ${{ secrets.SSI_API_SECRET }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          INPUT_MODE: ${{ inputs.mode || 'auto' }}
+          LIVE_SSI_DATE: ${{ inputs.live_ssi_smoke_date || '2026-11-25' }}
+        shell: bash
+        run: |
+          mkdir -p .tmp/stage_d_cloud_runner
+          HAS_GDRIVE="false"
+          if [ -n "${GDRIVE_FOLDER_ID:-}" ] && { [ -n "${GDRIVE_REFRESH_TOKEN:-}" ] || [ -n "${GDRIVE_SERVICE_ACCOUNT_JSON:-}" ]; }; then
+            HAS_GDRIVE="true"
+          fi
+
+          MODE="${INPUT_MODE}"
+          if [ "${MODE}" = "auto" ]; then
+            if [ "${HAS_GDRIVE}" = "true" ]; then
+              MODE="cloud-run"
+            else
+              MODE="linux-acceptance"
+            fi
+          fi
+          echo "Selected execution mode: ${MODE} (Google Drive configured: ${HAS_GDRIVE})"
+
+          if [ "${MODE}" = "cloud-run" ]; then
+            cat > .tmp/stage_d_cloud_runner/cloud_storage_config.json <<EOF
+          {
+            "backend": "google_drive_api",
+            "prefix": "marketpulse",
+            "account_configuration_approved": true,
+            "remote_writes_enabled": true,
+            "ssi_storage_authorized": true
+          }
+          EOF
+            python scripts/cloud_eod_runner.py cloud-run \
+              --config .tmp/stage_d_cloud_runner/cloud_storage_config.json \
+              --work-dir .tmp/stage_d_cloud_runner \
+              --output .tmp/stage_d_cloud_runner/cloud_execution_evidence.json \
+              --scheduled \
+              --allow-live-ssi
+          else
+            python scripts/cloud_eod_runner.py linux-acceptance \
+              --work-dir .tmp/stage_d_cloud_runner \
+              --output .tmp/stage_d_cloud_runner/cloud_execution_evidence.json \
+              --live-ssi-smoke-date "${LIVE_SSI_DATE}"
+          fi
+
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          ev = json.loads(Path('.tmp/stage_d_cloud_runner/cloud_execution_evidence.json').read_text(encoding='utf-8'))
+          summary_path = os.getenv('GITHUB_STEP_SUMMARY')
+          if summary_path:
+              with open(summary_path, 'a', encoding='utf-8') as f:
+                  f.write('## Market Pulse Vietnam — Daily EOD Pipeline Summary\n\n')
+                  f.write('```json\n' + json.dumps(ev, indent=2, ensure_ascii=False) + '\n```\n')
+          PY
+
+      - name: Upload execution evidence receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eod-execution-evidence-${{ github.run_id }}
+          path: .tmp/stage_d_cloud_runner/cloud_execution_evidence.json
+          retention-days: 30

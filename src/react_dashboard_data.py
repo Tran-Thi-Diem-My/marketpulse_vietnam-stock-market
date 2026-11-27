@@ -13,8 +13,9 @@ from src.intraday.dashboard import intraday_snapshot
 from src.intraday.protocol import now_vn
 from src.money_flow import attach_legacy_icb_level1
 from src.vn30_reference import load_vn30_reference
-from src.eod_active import active_base
+from src.eod_active import active_base, provisional_base
 from src.eod_preview import preview_metadata
+from src.eod_preview import preview_source
 
 INDEX = {"HOSE": ("VNINDEX", "VN-Index"), "HNX": ("HNX", "HNX-Index"), "UPCOM": ("UPCOM", "UPCOM-Index")}
 REGIMES = {"BROAD_RALLY": "Broad Rally", "NARROW_RALLY": "Narrow Rally", "BROAD_SELL_OFF": "Broad Selloff",
@@ -104,6 +105,32 @@ def sector_history(panel, universe, stored_sectors, board, day):
             "observedForeignNetBillion": rounded(flow.observed_foreign_net_value, 1e9) if flow is not None else None,
             "foreignCoveragePct": rounded(flow.foreign_value_coverage_pct) if flow is not None else None})
     return result
+
+
+def latest_confirmed_market_status(root, board):
+    """Current status card is independent of chart cutoff and candidate preview."""
+    with preview_source(root, False):
+        confirmed = read_daily(active_base(root) / 'processed/market_eod_dashboard.csv')
+    scope = confirmed[confirmed.board.eq(board)].sort_values('tradingDate')
+    if scope.empty:
+        return None
+    row = scope.iloc[-1]
+    try:
+        from src.regime_explainability import explain_regime
+        from src.market_regime_classifier import RegimeConfig
+        with preview_source(root, False): methodology_path=active_base(root)/'processed/market_regime_methodology.json'
+        published_config=json.loads(methodology_path.read_text(encoding='utf-8')).get('config',{}) if methodology_path.exists() else {}
+        explanation=explain_regime(row.to_dict(),RegimeConfig(**published_config))
+        short_summary = explanation['shortSummary']
+    except ImportError:
+        short_summary = str(row.regime_explanation)
+    regime = REGIMES.get(row.regime, 'Unclassified')
+    tone = 'positive' if regime in ('Broad Rally', 'Narrow Rally') else 'negative' if regime == 'Broad Selloff' else 'unknown' if regime == 'Unclassified' else 'neutral'
+    return {'sentimentLabel': 'UNCLASSIFIED' if regime == 'Unclassified' else regime,
+        'tone': tone, 'regime': regime, 'summaryText': str(row.regime_explanation), 'explanationSummary': short_summary,
+        'tradingDate': row.tradingDate, 'board': board, 'confirmationStatus': 'CONFIRMED',
+        'classificationReason': str(row.classification_reason),
+        'contradictingSignals': str(row.get('contradicting_signals', '')).split(';') if pd.notna(row.get('contradicting_signals')) and row.get('contradicting_signals') else []}
 
 
 def eod_payload(root, board="HOSE", trading_date=None):
@@ -216,14 +243,19 @@ def eod_payload(root, board="HOSE", trading_date=None):
     methodology_path = processed / "market_regime_methodology.json"
     methodology = json.loads(methodology_path.read_text(encoding="utf-8")) if methodology_path.exists() else {}
     evidence_history = []
+    # Display comparison only: ALL indicators retain all three boards. The benchmark
+    # is actual HOSE VNINDEX on the same date; never fill a missing benchmark session.
+    benchmark_board = 'HOSE' if board == 'ALL' else board
+    benchmark_rows = history[history.board.eq(benchmark_board)].set_index('tradingDate').to_dict('index')
     indicator_keys = ("net_breadth_pct", "median_return_pct", "ew_return_pct", "ad_ratio", "avg_absolute_return_pct",
                       "return_dispersion_pct", "up_down_value_ratio", "net_breadth_ma5", "ad_line")
     for i, (_, row) in enumerate(scope.iterrows()):
         date = row.tradingDate
-        if number(row.index_points) is not None and number(row.net_breadth_pct) is not None:
-            charts["indexVsBreadth"].append({"date": date, "vnIndex": number(row.index_points), "netBreadth": number(row.net_breadth_pct)})
-        if number(row.index_return_pct) is not None and number(row.ew_return_pct) is not None:
-            charts["equalWeightVsIndex"].append({"date": date, "vnIndexReturnPct": number(row.index_return_pct), "equalWeightReturnPct": number(row.ew_return_pct)})
+        benchmark = benchmark_rows.get(date, {})
+        if number(benchmark.get('index_points')) is not None and number(row.net_breadth_pct) is not None:
+            charts["indexVsBreadth"].append({"date": date, "vnIndex": number(benchmark['index_points']), "netBreadth": number(row.net_breadth_pct)})
+        if number(benchmark.get('index_return_pct')) is not None and number(row.ew_return_pct) is not None:
+            charts["equalWeightVsIndex"].append({"date": date, "vnIndexReturnPct": number(benchmark['index_return_pct']), "equalWeightReturnPct": number(row.ew_return_pct)})
         if number(row.ad_line) is not None:
             charts["cumulativeAdLine"].append({"date": date, "cumulativeAd": number(row.ad_line)})
         if number(row.up_value) is not None and number(row.down_value) is not None:
@@ -241,12 +273,13 @@ def eod_payload(root, board="HOSE", trading_date=None):
             "thresholds": {key: number(row.get(key)) for key in ("breadth_q25", "breadth_q75", "dispersion_q25", "dispersion_q75",
                 "aar_q25", "aar_q75", "liquidity_ma20_previous", "liquidity_ratio_20", "breadth_history_count",
                 "dispersion_history_count", "aar_history_count")}})
-    regime = REGIMES.get(latest.regime, "Unclassified")
-    tone = "positive" if regime in ("Broad Rally", "Narrow Rally") else "negative" if regime == "Broad Selloff" else "unknown" if regime == "Unclassified" else "neutral"
     latest_foreign = [row for row in stocks if row.get("foreignNetBillion") is not None]
+    pointer_path = Path(root) / "data/eod_sync/active.json"
+    pointer_info = json.loads(pointer_path.read_text(encoding="utf-8")) if pointer_path.is_file() else {}
+    status_path = Path(root) / "data/eod_sync/status.json"
+    status_info = json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else {}
     return {"lastUpdated": day, "sessionStatus": ("XEM TRƯỚC · EOD · " if preview['isPreview'] else "EOD · ") + day, "indices": indices,
-        "marketStatus": {"sentimentLabel": "UNCLASSIFIED" if regime == "Unclassified" else regime, "tone": tone,
-            "regime": regime, "summaryText": str(latest.regime_explanation)},
+        "marketStatus": latest_confirmed_market_status(root, board),
         "liquidity": {"totalValueBillionVnd": number(latest.total_trading_value, 1e9),
             "totalValueChangePercent": change_pct(number(latest.total_trading_value), previous_value),
             "totalVolumeMillionShares": number(total_volume, 1e6),
@@ -257,8 +290,18 @@ def eod_payload(root, board="HOSE", trading_date=None):
         "commentary": str(latest.regime_explanation),
         "methodology": {"returnMethod": "current_reference_fallback", "regimeConfig": methodology.get("config", {}),
             "priority": methodology.get("priority", []), "history": evidence_history},
-        "metadata": {**preview, "mode": "EOD", "board": board, "tradingDate": day, "availableDates": dates,
-            "benchmarkLabel": INDEX[board][1] if board in INDEX else None,
+        "metadata": {**preview, "mode": "EOD",
+            "channel": "PREVIEW" if preview['isPreview'] else "HISTORICAL_VERIFIED",
+            "releaseId": str(pointer_info.get("release", "data/processed")).replace("\\", "/").split("/")[-1],
+            "releasePath": str(pointer_info.get("release", "data/processed")).replace("\\", "/"),
+            "confirmedHistoricalThrough": str(pointer_info.get("latest_synced_trading_date") or dates[-1]),
+            "expectedEodTradingDate": status_info.get("latest_expected_trading_date"),
+            "lastSuccessfulUpdate": pointer_info.get("committed_at"),
+            "lastChecked": status_info.get("finished_at") or status_info.get("started_at"),
+            "board": board, "tradingDate": day, "availableDates": dates,
+            "benchmarkLabel": INDEX[benchmark_board][1], "benchmarkBoard": benchmark_board,
+            "indicatorBoards": list(INDEX) if board == 'ALL' else [board],
+            "comparisonScopeNote": 'Benchmark: VN-Index (HOSE). Chỉ báo: HOSE + HNX + UPCOM; so sánh cùng phiên, hai phạm vi khác nhau.' if board == 'ALL' else None,
             "industrySchema": "ICB cũ của SSI — 10 ngành", "returnCoveragePct": number(latest.coverage_pct),
             "nUnknownReturns": int(latest.n_total - latest.n_valid), "nStocks": int(latest.n_total),
             "foreignCoveragePct": len(latest_foreign) / len(stocks) * 100 if stocks else 0,
@@ -270,6 +313,173 @@ def eod_payload(root, board="HOSE", trading_date=None):
                 "Chưa có vốn hóa. VN30 nếu có dùng danh sách quan sát có ngày riêng, không phải thành phần lịch sử. Tin RSS bổ trợ dùng nguồn và ngày riêng."],
             "indicators": {key: number(latest[key]) for key in ("net_breadth_pct", "median_return_pct", "ew_return_pct",
                 "ad_ratio", "avg_absolute_return_pct", "return_dispersion_pct", "up_down_value_ratio", "net_breadth_ma5", "ad_line")}}}
+
+
+PROVISIONAL_INDICATOR_META = [
+    ("net_breadth_pct", "Net Breadth", "%", "Current session"),
+    ("median_return_pct", "Median Return", "%", "Current session"),
+    ("ew_return_pct", "Equal-Weighted Return", "%", "Current session"),
+    ("ad_ratio", "Advance/Decline Ratio", "×", "Current session"),
+    ("avg_absolute_return_pct", "Average Absolute Return", "%", "Current session"),
+    ("up_down_value_ratio", "Up/Down Matched Trading Value Ratio", "×", "Current session"),
+    ("return_dispersion_pct", "Return Dispersion", "%", "Current session"),
+    ("net_breadth_ma5", "Net Breadth MA5", "%", "5-session rolling chain"),
+    ("ad_line", "Cumulative A/D Line", "mã", "Cumulative chain from origin"),
+]
+
+
+def provisional_payload(root, board="HOSE", trading_date=None):
+    """Read-only consumer for the independent Provisional publication channel (TASK-B03 & TASK-B04)."""
+    if board not in (*INDEX, "ALL"):
+        raise ValueError("Unsupported exchange")
+    root = Path(root).resolve()
+    base = provisional_base(root)
+    manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
+    available_dates = sorted(str(d)[:10] for d in manifest.get("provisional_sessions", []))
+    if not available_dates:
+        raise ValueError("Provisional release contains no provisional sessions")
+    if trading_date:
+        pd.to_datetime(trading_date, format="%Y-%m-%d", errors="raise")
+        if trading_date not in available_dates:
+            raise ValueError(f"Date {trading_date} is not in provisional sessions {available_dates}")
+        day = trading_date
+    else:
+        day = available_dates[-1]
+
+    daily = read_daily(base / "processed/market_indicators_daily.csv")
+    sidecar = read_daily(base / "coverage_sidecar.csv")
+    gates = read_daily(base / "scoped_readiness.csv")
+
+    d_rows = daily[daily.board.eq(board) & daily.tradingDate.eq(day)]
+    if d_rows.empty:
+        raise ValueError(f"No provisional indicator row for {board} on {day}")
+    ind_row = d_rows.iloc[0]
+
+    s_rows = sidecar[sidecar.board.eq(board) & sidecar.tradingDate.eq(day)]
+    if s_rows.empty:
+        raise ValueError(f"No coverage sidecar for {board} on {day}")
+    s_base = s_rows.iloc[0]
+    sidecar_by_ind = {str(r.indicator): r for r in s_rows.itertuples(index=False)}
+
+    g_rows = gates[gates.board.eq(board) & gates.tradingDate.eq(day)]
+    gate_by_ind = {str(r.indicator): r for r in g_rows.itertuples(index=False)}
+
+    status_path = root / "data/eod_sync/status.json"
+    status_info = json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else {}
+    cloud_status_path = root / "data/eod_sync/cloud_consumer_status.json"
+    cloud_info = json.loads(cloud_status_path.read_text(encoding="utf-8")) if cloud_status_path.is_file() else {}
+    ledger_path = root / "data/eod_sync/session_ledger.json"
+    ledger_info = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {}
+    sess_ledger = ledger_info.get("sessions", {}).get(day, {})
+
+    indicators_list = []
+    indicators_map: dict[str, float | None] = {}
+    special_values: dict[str, str] = {}
+
+    for key, label, unit, dep in PROVISIONAL_INDICATOR_META:
+        g = gate_by_ind.get(key)
+        s = sidecar_by_ind.get(key)
+        pub_st = str(g.publication_status) if g is not None else "BLOCKED"
+        reason = str(g.reason_code) if g is not None else "MISSING_GATE"
+        raw_val = ind_row.get(key)
+        if pub_st in ("PROVISIONAL", "VERIFIED"):
+            if raw_val is not None and pd.notna(raw_val) and np.isposinf(float(raw_val)):
+                val = None
+                special_values[key] = "INFINITY"
+            else:
+                val = number(raw_val)
+        else:
+            # Never replace blocked or missing values with 0
+            val = None
+        indicators_map[key] = val
+        indicators_list.append({
+            "key": key,
+            "label": label,
+            "unit": unit,
+            "value": val,
+            "specialValue": special_values.get(key),
+            "publicationStatus": pub_st,
+            "reasonCode": reason,
+            "historicalDependency": dep,
+            "validCount": int(s.indicator_valid_count) if s is not None else int(s_base.valid_count),
+            "expectedCount": int(s.expected_count) if s is not None else int(s_base.expected_count),
+            "coveragePct": round(float(s.indicator_specific_coverage) * 100, 2) if (s is not None and pd.notna(s.indicator_specific_coverage)) else None,
+        })
+
+    mr_gate = gate_by_ind.get("market_regime")
+    mr_pub = str(mr_gate.publication_status) if mr_gate is not None else "BLOCKED"
+    mr_res = str(mr_gate.result_status) if mr_gate is not None else "INDETERMINATE"
+    mr_reason = str(mr_gate.reason_code) if mr_gate is not None else "HISTORICAL_DEPENDENCY_BLOCKED"
+    mr_official = str(mr_gate.official_regime_label) if (mr_gate is not None and mr_pub == "VERIFIED" and pd.notna(mr_gate.official_regime_label) and mr_gate.official_regime_label) else None
+
+    obs_cov_pct = round(float(s_base.observed_coverage) * 100, 2) if pd.notna(s_base.observed_coverage) else None
+    eligible_cnt = int(s_base.eligible_count) if pd.notna(s_base.eligible_count) else None
+
+    return {
+        "channel": "PROVISIONAL",
+        "releaseId": manifest["release_id"],
+        "releasePath": manifest["release"],
+        "policyVersion": manifest.get("policy_version", "EOD_QUALITY_1C_V1"),
+        "publicationStatus": "PROVISIONAL",
+        "operationalStatus": status_info.get("status", "PARTIAL"),
+        "sessionLedgerStatus": sess_ledger.get("session_status", "COLLECTED"),
+        "provisionalLedgerStatus": sess_ledger.get("provisional_publication_status", "PUBLISHED"),
+        "historicalLedgerStatus": sess_ledger.get("historical_publication_status", "NOT_PUBLISHED"),
+        "dataSource": "SSI REST EOD · Kênh Sơ bộ (Provisional Channel)",
+        "disclosureText": manifest.get(
+            "disclosure_vi",
+            "Kết quả sơ bộ được tính trên tập cổ phiếu có dữ liệu hợp lệ, chưa xác nhận khả năng đại diện đầy đủ cho toàn thị trường.",
+        ),
+        "board": board,
+        "tradingDate": day,
+        "availableDates": available_dates,
+        "confirmedHistoricalThrough": manifest["confirmed_historical_through"],
+        "expectedEodTradingDate": status_info.get("latest_expected_trading_date") or ledger_info.get("evaluated_through") or available_dates[-1],
+        "lastSuccessfulUpdate": manifest.get("published_at"),
+        "lastChecked": status_info.get("finished_at") or status_info.get("started_at") or ledger_info.get("updated_at"),
+        "coverage": {
+            "expectedCount": int(s_base.expected_count),
+            "eligibleCount": eligible_cnt,
+            "validCount": int(s_base.valid_count),
+            "observedCount": int(s_base.observed_count),
+            "unresolvedCount": int(s_base.unresolved_count),
+            "verifiedNoTradeCount": int(s_base.verified_no_trade_count),
+            "invalidCount": int(s_base.invalid_count),
+            "quarantinedCount": int(s_base.quarantined_count),
+            "observedCoveragePct": obs_cov_pct,
+            "advancers": int(ind_row.n_up),
+            "decliners": int(ind_row.n_down),
+            "unchanged": int(ind_row.n_flat),
+            "denominatorNote": str(s_base.coverage_denominator_type),
+        },
+        "indicators": indicators_list,
+        "indicatorValues": indicators_map,
+        "indicatorSpecialValues": special_values,
+        "marketRegime": {
+            "officialLabel": mr_official,
+            "displayStatus": mr_res if mr_pub != "VERIFIED" else mr_official,
+            "publicationStatus": mr_pub,
+            "reasonCode": mr_reason,
+            "explanation": (
+                "Market Regime chưa đủ điều kiện readiness chính thức (Official label = null · trạng thái "
+                f"{mr_res}): phiên {day} ({board}) còn {int(s_base.unresolved_count)}/{int(s_base.expected_count)} mã EMPTY_UNRESOLVED "
+                "và các chỉ báo phụ thuộc chuỗi lịch sử (MA5, Cumulative A/D Line từ gốc, MA20 thanh khoản) đang ở trạng thái BLOCKED. "
+                "Không hiển thị nhãn nghiên cứu như kết luận chính thức."
+            ),
+        },
+        "bnwPolicy": manifest.get("bnw_policy", {}),
+        "cloudSync": {
+            "status": cloud_info.get("status", "NOT_CHECKED"),
+            "connected": bool(cloud_info.get("connected", False)),
+            "checkedAt": cloud_info.get("checked_at"),
+            "lastSyncedAt": cloud_info.get("last_successful_sync_at"),
+            "errorMessage": cloud_info.get("error_message"),
+            "hostingNote": cloud_info.get(
+                "hosting_note",
+                "EOD pipeline chạy tự động trên GitHub Actions độc lập với laptop; Dashboard local chạy trên laptop và tự động đồng bộ release mới từ Cloud khi mở máy.",
+            ),
+        },
+    }
 
 
 def intraday_payload(root, session_date=None):

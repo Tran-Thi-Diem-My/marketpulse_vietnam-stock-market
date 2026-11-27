@@ -68,6 +68,8 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(payload['lastUpdated'], self.day)
         self.assertTrue(payload['metadata']['isPreview'])
         self.assertEqual(payload['marketStatus']['regime'], 'Unclassified')
+        self.assertEqual(payload['marketStatus']['tradingDate'], self.confirmed)
+        self.assertEqual(payload['marketStatus']['confirmationStatus'], 'CONFIRMED')
         self.assertEqual(len(payload['stocks']), 2)
         self.assertNotIn('HOSE0', [r['symbol'] for r in payload['stocks']])
         self.assertTrue(all(row['date'] <= self.day for row in payload['charts']['indexVsBreadth']))

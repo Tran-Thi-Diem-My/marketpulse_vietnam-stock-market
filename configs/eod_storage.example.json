@@ -1,0 +1,16 @@
+{
+  "backend": "local",
+  "local_root": ".tmp/eod-object-store",
+  "supported_cloud_backends": ["google_drive_api", "aws_s3"],
+  "recommended_provider": "google_drive_api",
+  "drive_folder_id": "SET_VIA_GDRIVE_FOLDER_ID_SECRET_OR_CONFIG",
+  "bucket": "REQUIRES_USER_APPROVAL_IF_AWS_S3_SELECTED",
+  "region": "us-east-1",
+  "prefix": "marketpulse",
+  "account_configuration_approved": false,
+  "remote_writes_enabled": false,
+  "ssi_storage_authorized": false,
+  "versioning_required": true,
+  "public_access_block_required": true,
+  "credentials": "GitHub Secrets (GDRIVE_FOLDER_ID + GDRIVE_CLIENT_ID/GDRIVE_CLIENT_SECRET/GDRIVE_REFRESH_TOKEN or GDRIVE_SERVICE_ACCOUNT_JSON) / SDK default provider chain; never put secrets here"
+}

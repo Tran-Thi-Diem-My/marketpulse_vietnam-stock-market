@@ -1,11 +1,13 @@
 import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { localData, collectNewsIfDue } from './localData.ts';
+import { localData, collectNewsIfDue, syncCloudReleasesIfDue } from './localData.ts';
 import { technicalData, TechnicalInputError } from './technicalData.ts';
 import { syncStatus } from './syncStatus.ts';
+import { regimeExplainability, ExplainabilityInputError } from './regimeExplainability.ts';
 import {
   computeMovingAverage,
   createEmptyOverviewPayload,
@@ -179,8 +181,25 @@ async function startServer() {
     res.setHeader('Cache-Control', 'no-store');
     res.json(syncStatus(path.resolve(__dirname, '..')));
   });
+  app.post('/api/market/cloud-sync', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const syncRes = await syncCloudReleasesIfDue(true);
+    res.json({
+      cloudSync: syncRes,
+      syncStatus: syncStatus(path.resolve(__dirname, '..')),
+    });
+  });
   app.use(express.json({ limit: '5mb' }));
   app.use('/api', (_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
+  app.get('/api/market/regime/explain',async(req,res)=>{
+    try{res.json({status:'available',data:await regimeExplainability(req.query)});}
+    catch(error){res.status(error instanceof ExplainabilityInputError?400:503).json({status:'error',data:null,
+      message:error instanceof ExplainabilityInputError?error.message:'Không đọc được bằng chứng cho phiên xác nhận đã chọn. Ngày xem trước không có nhãn xác nhận.'});}
+  });
+  app.get('/api/market/regime/cases',async(_req,res)=>{
+    try{res.json({status:'available',data:await regimeExplainability({},true)});}
+    catch{res.status(503).json({status:'error',data:null,message:'Chưa xác minh được bộ trường hợp từ dữ liệu xác nhận hiện tại.'});}
+  });
 
   app.get('/api/market/preview', async (req, res) => {
     const board = req.query.board ?? 'HOSE';
@@ -195,6 +214,45 @@ async function startServer() {
         sourceLabel: 'XEM TRƯỚC · SSI EOD chưa xác nhận', lastFetchedAt: new Date().toISOString(), errorMessage: null } });
     } catch {
       res.status(503).json({ status: 'error', data: null, message: 'Chưa có bản xem trước hợp lệ. Dữ liệu đã xác nhận vẫn được giữ nguyên.' });
+    }
+  });
+
+  app.get('/api/market/provisional', async (req, res) => {
+    const board = req.query.board ?? 'HOSE';
+    const date = req.query.date;
+    if (typeof board !== 'string' || !['HOSE', 'HNX', 'UPCOM', 'ALL'].includes(board)
+      || (date !== undefined && (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)))) {
+      return res.status(400).json({ status: 'error', data: null, message: 'Sàn hoặc ngày dữ liệu sơ bộ không hợp lệ.' });
+    }
+    try {
+      if (req.query.refresh === 'true') {
+        await syncCloudReleasesIfDue(true);
+      }
+      const data = await localData('provisional', board, date as string | undefined, req.query.refresh === 'true');
+      res.json({
+        status: 'available',
+        data,
+        source: {
+          connected: true,
+          mode: 'local_repository',
+          sourceLabel: 'SƠ BỘ (PROVISIONAL) · SSI EOD tập quan sát hợp lệ',
+          lastFetchedAt: new Date().toISOString(),
+          errorMessage: data?.fallbackWarning || null,
+        },
+      });
+    } catch {
+      res.status(503).json({
+        status: 'unavailable',
+        data: null,
+        message: 'Chưa có bản công bố Sơ bộ (Provisional) hợp lệ. Kênh Lịch sử đã xác nhận vẫn giữ nguyên.',
+        source: {
+          connected: false,
+          mode: 'local_repository',
+          sourceLabel: 'Kênh Sơ bộ (Provisional)',
+          lastFetchedAt: null,
+          errorMessage: 'Chưa công bố hoặc không đọc được Provisional release.',
+        },
+      });
     }
   });
 
@@ -365,10 +423,15 @@ async function startServer() {
     });
   });
 
+  const server = http.createServer(app);
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: process.env.DISABLE_HMR === 'true' ? false : { server },
+      },
       appType: 'spa',
     });
     closeDevelopmentServer = () => vite.close();
@@ -386,13 +449,19 @@ async function startServer() {
     });
   }
 
-  const server = app.listen(PORT, '127.0.0.1', () => {
+  server.listen(PORT, '127.0.0.1', () => {
     console.log(`VietPulse server listening on http://127.0.0.1:${PORT}`);
     if (process.env.VIETPULSE_NEWS_AUTOCOLLECT !== 'false') {
       void collectNewsIfDue();
       const timer = setInterval(() => void collectNewsIfDue(), 15 * 60 * 1000);
       timer.unref();
       server.once('close', () => clearInterval(timer));
+    }
+    if (process.env.VIETPULSE_CLOUD_AUTOSYNC !== 'false') {
+      void syncCloudReleasesIfDue();
+      const cloudTimer = setInterval(() => void syncCloudReleasesIfDue(), 2 * 60 * 1000);
+      cloudTimer.unref();
+      server.once('close', () => clearInterval(cloudTimer));
     }
   });
   server.on('error', async (error: NodeJS.ErrnoException) => {

@@ -6,6 +6,7 @@ export type NavSectionId =
   | 'sectors'
   | 'news'
   | 'methodology'
+  | 'explainability'
   | 'tools';
 
 export type ExchangeCode = 'HSX' | 'HNX' | 'UPCOM';
@@ -31,6 +32,9 @@ export interface IndexMetric {
 }
 
 export interface MarketStatusSummary {
+  explanationSummary?: string;
+  tradingDate?: string; board?: string; confirmationStatus?: 'CONFIRMED'; classificationReason?: string;
+  contradictingSignals?: string[];
   sentimentLabel: string | null;
   tone: MarketSentimentTone;
   regime: MarketRegimeType | null;
@@ -224,10 +228,14 @@ export interface MarketOverviewPayload {
   };
   metadata?: {
     isPreview?: boolean; confirmationStatus?: string; confirmedThrough?: string;
+    channel?: string; releaseId?: string; releasePath?: string;
+    confirmedHistoricalThrough?: string; expectedEodTradingDate?: string | null;
+    lastSuccessfulUpdate?: string | null; lastChecked?: string | null;
     eligibleStocks?: number; validPriceStocks?: number; unknownStockCount?: number;
     unknownStocks?: Array<{ symbol: string; board: string; date: string; state: 'UNKNOWN'; price: null; reason: string }>;
     mode: 'EOD'; board: string; tradingDate: string; availableDates: string[];
     benchmarkLabel: string | null; industrySchema: string; returnCoveragePct: number | null;
+    benchmarkBoard?: string; indicatorBoards?: string[]; comparisonScopeNote?: string | null;
     nUnknownReturns: number; nStocks: number; foreignCoveragePct: number;
     observedForeignNetBillion: number | null; foreignNetBillion: number | null;
     warnings: string[]; indicators: Record<string, number | null>;
@@ -248,4 +256,82 @@ export interface MarketApiResponse<T> {
   source: DataSourceStatus;
   data: T | null;
   message?: string;
+}
+
+export interface ProvisionalIndicatorItem {
+  key: string;
+  label: string;
+  unit: string;
+  value: number | null;
+  specialValue?: string | null;
+  publicationStatus: 'PROVISIONAL' | 'VERIFIED' | 'BLOCKED';
+  reasonCode: string;
+  historicalDependency: string;
+  validCount: number;
+  expectedCount: number;
+  coveragePct: number | null;
+}
+
+export interface ProvisionalMarketPayload {
+  channel: 'PROVISIONAL';
+  releaseId: string;
+  releasePath: string;
+  policyVersion: string;
+  publicationStatus: 'PROVISIONAL';
+  operationalStatus: string;
+  sessionLedgerStatus: string;
+  provisionalLedgerStatus: string;
+  historicalLedgerStatus: string;
+  dataSource: string;
+  disclosureText: string;
+  board: string;
+  tradingDate: string;
+  availableDates: string[];
+  confirmedHistoricalThrough: string;
+  expectedEodTradingDate: string | null;
+  lastSuccessfulUpdate: string | null;
+  lastChecked: string | null;
+  fallbackUsed?: boolean;
+  fallbackWarning?: string;
+  coverage: {
+    expectedCount: number;
+    eligibleCount: number | null;
+    validCount: number;
+    observedCount: number;
+    unresolvedCount: number;
+    verifiedNoTradeCount: number;
+    invalidCount: number;
+    quarantinedCount: number;
+    observedCoveragePct: number | null;
+    advancers: number;
+    decliners: number;
+    unchanged: number;
+    denominatorNote: string;
+  };
+  indicators: ProvisionalIndicatorItem[];
+  indicatorValues: Record<string, number | null>;
+  indicatorSpecialValues: Record<string, string>;
+  marketRegime: {
+    officialLabel: string | null;
+    displayStatus: 'INDETERMINATE' | 'BLOCKED' | string;
+    publicationStatus: 'BLOCKED' | 'VERIFIED' | string;
+    reasonCode: string;
+    explanation: string;
+  };
+  bnwPolicy?: {
+    bnw_stock_day?: string;
+    detected_in_quarantine_registry?: boolean;
+    historical_quarantine_applied?: boolean;
+    blocks_historical_verified_channel?: boolean;
+    blocks_unrelated_single_day_provisional_indicators?: boolean;
+    reason?: string;
+  };
+  cloudSync?: {
+    status: string;
+    connected: boolean;
+    checkedAt?: string | null;
+    lastSyncedAt?: string | null;
+    errorMessage?: string | null;
+    hostingNote?: string;
+  };
 }

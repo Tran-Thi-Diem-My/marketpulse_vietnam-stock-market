@@ -1,7 +1,9 @@
 {
   "requests_per_second": 4,
   "workers": 4,
+  "session_cutoff_vietnam": "15:05",
   "scheduled_time_vietnam": "16:30",
+  "timezone": "Asia/Ho_Chi_Minh",
   "retry_minutes": 30,
   "retry_count": 4,
   "calendar": "configs/hose_collection_calendar.json",
