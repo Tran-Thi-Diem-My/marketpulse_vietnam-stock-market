@@ -1,0 +1,63 @@
+{
+  "status": "PROPOSED_OPERATIONAL_THRESHOLDS_NOT_FINANCIAL_RULES",
+  "poll_seconds": 15,
+  "metrics": {
+    "heartbeat_age_seconds": {
+      "warn_above": 45,
+      "stop_above": 70,
+      "only_when": "collector scheduled and connected"
+    },
+    "exact_topics": {
+      "control": 60,
+      "trial": 150,
+      "mismatch": "BLOCK_ACTIVATION_OR_ROLL_BACK_TRIAL"
+    },
+    "reference_coverage_pct": {
+      "required": 100,
+      "same_session": true
+    },
+    "valid_trade_coverage_pct": {
+      "activation_required": 100,
+      "no_filling": true,
+      "note": "During opening allow UNKNOWN until genuine trades; if missing, defer expansion."
+    },
+    "unknown_count": {
+      "activation_required": 0
+    },
+    "receive_lag_seconds": {
+      "warning_p95_above": 2,
+      "investigate_max_above": 10,
+      "note": "Provisional; report auction batch latency separately. No automatic acceptance from percentile alone."
+    },
+    "schema_errors": {
+      "activation_required": 0
+    },
+    "invariant_or_recompute_mismatches": {
+      "required": 0
+    },
+    "volume_discontinuities": {
+      "required_unresolved": 0,
+      "atc_candidates": "QUARANTINE_FOR_RECONCILIATION_NOT_SUPPRESS"
+    },
+    "disconnects": {
+      "action": "RECONNECT_RESUBSCRIBE_EXACT_AND_MARK_GAP",
+      "unreconciled_gaps_block_activation": true
+    },
+    "independent_price_mismatches": {
+      "required": 0,
+      "unit": "VND",
+      "reference_date_must_match": true
+    },
+    "checkpoint_age_seconds": {
+      "warn_above": 45,
+      "stop_above": 70
+    },
+    "resources": {
+      "cpu_warning_pct": 80,
+      "rss_warning_mb": 1024,
+      "free_disk_stop_below_gb": 5,
+      "note": "Provisional operator limits; live 50-stock measurements required."
+    }
+  },
+  "market_scope": "PILOT_ONLY_NOT_MARKET_WIDE"
+}

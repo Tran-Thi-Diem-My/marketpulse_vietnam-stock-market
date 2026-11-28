@@ -20,6 +20,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     as_of = args.as_of.isoformat() if args.as_of else None
     from src.eod_preview import preview_source
-    with preview_source(ROOT, args.preview):
+    with preview_source(ROOT, args.preview, as_of):
         result = stock_catalog(ROOT, as_of) if args.catalog else stock_history(ROOT, args.board, args.symbol, as_of, args.timeframe)
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))

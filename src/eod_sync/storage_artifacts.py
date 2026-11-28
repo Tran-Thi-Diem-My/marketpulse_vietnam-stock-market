@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import re
+import time
+import shutil
 from uuid import uuid4
 
 import io
@@ -224,7 +226,17 @@ def restore_bundle(store,ref,destination,progress=None):
             progress({'phase':'RESTORE_FILES','completed':count,'total':manifest['file_count']})
     # Failures preserve an isolated hidden staging directory for audit, never an active partial release.
     if destination.exists():raise FileExistsError('Destination appeared during restore')
-    os.rename(stage,destination)
+    # Windows scanners/indexers can transiently hold a directory handle after
+    # thousands of verified file writes. Retry only PermissionError, never
+    # overlay a destination that appeared, and keep the staging data on failure.
+    for attempt in range(6):
+        try:
+            os.rename(stage,destination)
+            break
+        except PermissionError:
+            if destination.exists():raise FileExistsError('Destination appeared during restore')
+            if attempt==5:raise
+            time.sleep(.2*(2**attempt))
     return {'files_restored':manifest['file_count'],'bytes_restored':manifest['logical_bytes'],
         'destination':str(destination),'manifest_sha256':ref['sha256'],'status':'PASS',
         'unique_objects_downloaded':len(restored),'object_bytes_downloaded':downloaded_bytes}
@@ -237,6 +249,15 @@ def validate_producer_release(store,ref,channel,legacy_historical=False):
     if 'manifest.json' not in entries:raise StorageIntegrityError('Producer release manifest missing')
     pack_blobs=_load_archive_pack(store,bundle['archive_pack']) if bundle.get('archive_pack') else None
     producer=json.loads(checked_blob(store,entries['manifest.json'],pack_blobs))
+    validate_producer_contract(bundle,producer,channel,legacy_historical)
+    return bundle,producer
+
+
+def validate_producer_contract(bundle,producer,channel,legacy_historical=False):
+    """Shared writer/consumer policy check; the caller verifies artifact bytes."""
+    channel=channel_name(channel)
+    if bundle['namespace']!=channel+'/releases':raise StorageIntegrityError('Channel/bundle namespace mismatch')
+    entries={e['path']:e for e in bundle['files']}
     if producer.get('environment')=='RESEARCH_ONLY' or producer.get('role')=='RESEARCH_ONLY':
         raise StorageIntegrityError('Research candidate is not a publication release')
     if channel=='provisional':
@@ -263,7 +284,59 @@ def validate_producer_release(store,ref,channel,legacy_historical=False):
     for name,expected in normalize_manifest_dict(required).items():
         if name not in entries or entries[name]['sha256']!=expected:
             raise StorageIntegrityError('Producer manifest dependency absent or conflicting')
-    return bundle,producer
+
+
+def complete_missing_bundle_files(store,ref,destination):
+    """Complete a fresh isolated bootstrap from its channel bundle; never overwrite."""
+    destination=Path(destination).resolve();bundle=read_bundle(store,ref);missing=[]
+    for entry in bundle['files']:
+        path=resolve_manifest_path(destination,entry['path'],destination)
+        if path.exists():
+            if not path.is_file() or path.stat().st_size!=entry['bytes'] or sha256(path.read_bytes())!=entry['sha256']:
+                raise StorageIntegrityError('Existing bootstrap file differs from channel bundle')
+        else:missing.append(entry)
+    pack=_load_archive_pack(store,bundle['archive_pack']) if missing and bundle.get('archive_pack') else None
+    for entry in missing:
+        body=checked_blob(store,entry,pack)
+        path=resolve_manifest_path(destination,entry['path'],destination)
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with path.open('xb') as out:
+            out.write(body);out.flush();os.fsync(out.fileno())
+    return [e['path'] for e in missing]
+
+
+def ensure_provenance_files(root,release_dir):
+    """Restore exact referenced bytes from verified producer outputs, not new prices."""
+    from src.eod_sync.core import digest,posix_relpath
+    root,release_dir=Path(root).resolve(),Path(release_dir).resolve()
+    registry_path=release_dir/'quarantine_registry.json'
+    if not registry_path.is_file():return {}
+    producer=json.loads((release_dir/'manifest.json').read_bytes())
+    registry=json.loads(registry_path.read_bytes())
+    sources={expected:resolve_manifest_path(release_dir,name,release_dir)
+             for name,expected in normalize_manifest_dict(producer.get('output_sha256',{})).items()}
+    restored={}
+    prefixes=('data/eod_sync/candidates/','data/eod_sync/research/','data/eod_sync/runs/',
+              'data/eod_sync/evidence/','data/eod_sync/releases/','data/eod_sync/provisional/releases/',
+              'data/eod_runs/','data/raw/','data/processed/','data/reference/')
+    for event in registry.get('events',[])+registry.get('whole_stock_day_events',[]):
+        ref,expected=event.get('evidence_reference'),event.get('source_sha256')
+        if not ref or not expected:continue
+        ref=normalize_posix_ref(ref);validate_files({ref:expected})
+        if not ref.startswith(prefixes):raise StorageIntegrityError('Unsafe provenance destination')
+        path=resolve_manifest_path(root,ref,root)
+        if path.is_file():
+            if digest(path)!=expected:raise StorageIntegrityError('Existing provenance checksum mismatch')
+        else:
+            source=sources.get(expected)
+            if source is None or not source.is_file() or digest(source)!=expected:
+                raise StorageIntegrityError('Referenced provenance is missing and has no identical producer output')
+            path.parent.mkdir(parents=True,exist_ok=True)
+            with source.open('rb') as src,path.open('xb') as out:
+                shutil.copyfileobj(src,out,1024*1024);out.flush();os.fsync(out.fileno())
+            if digest(path)!=expected:raise StorageIntegrityError('Provenance copy checksum mismatch')
+        restored[posix_relpath(path,root)]=expected
+    return restored
 
 
 def current_channel(store,channel):

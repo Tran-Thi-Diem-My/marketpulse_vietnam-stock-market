@@ -111,5 +111,36 @@ class PreviewTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             with self.assertRaises(ValueError): candidate_preview(folder)
 
+    def test_requested_session_survives_a_newer_single_day_candidate(self):
+        import os
+        newer = self.root / 'data/eod_sync/candidates/newer_one_day'
+        run = self.root / 'data/eod_sync/runs/newer_one_day'
+        newer.mkdir(exist_ok=True)
+        run.mkdir(exist_ok=True)
+        try:
+            (newer / 'processed').mkdir(exist_ok=True)
+            shutil.copyfile(self.base / 'processed/market_eod_dashboard.csv', newer / 'processed/market_eod_dashboard.csv')
+            manifest = json.loads((self.base / 'manifest.json').read_text(encoding='utf-8'))
+            manifest['input_run'] = run.relative_to(self.root).as_posix()
+            atomic_json(newer / 'manifest.json', manifest)
+            pd.DataFrame([{'tradingDate': '2099-01-05'}]).to_csv(run / 'stock_day_audit.csv', index=False)
+            os.utime(newer / 'manifest.json', ns=(2_000_000_000_000_000_000, 2_000_000_000_000_000_000))
+            self.assertEqual(candidate_preview(self.root).base, newer)
+            context = candidate_preview(self.root, self.day)
+            self.assertEqual(context.base, self.base)
+            self.assertIn('2099-01-05', context.available_dates)
+            with preview_source(self.root, True, self.day):
+                payload = eod_payload(self.root, 'HOSE', self.day)
+                self.assertEqual(payload['lastUpdated'], self.day)
+                self.assertEqual(payload['metadata']['validPriceStocks'], 2)
+                self.assertIn('2099-01-05', payload['metadata']['availableDates'])
+        finally:
+            shutil.rmtree(newer)
+            shutil.rmtree(run)
+
+    def test_unavailable_requested_preview_date_fails_closed(self):
+        with self.assertRaises(ValueError):
+            candidate_preview(self.root, '2099-01-05')
+
 
 if __name__ == '__main__': unittest.main()

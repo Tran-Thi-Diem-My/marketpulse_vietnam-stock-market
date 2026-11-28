@@ -105,6 +105,12 @@ export const TopMetricsRow: React.FC<TopMetricsRowProps> = ({
 
   const hasStatus = Boolean(marketStatus && marketStatus.sentimentLabel);
   const statusTone = marketStatus?.tone ?? 'unknown';
+  const statusReason = marketStatus?.regime === 'Unclassified' ? ({
+    NO_RULE_MATCH: 'Đủ dữ liệu nhưng chưa khớp 5 trạng thái.',
+    EARLIER_RULE_NOT_EVALUABLE: 'Một quy tắc ưu tiên chưa đủ dữ liệu để đánh giá.',
+    INSUFFICIENT_FEATURES_OR_HISTORY: 'Thiếu đầu vào hoặc ngưỡng lịch sử phân loại.',
+    DATA_QUALITY: 'Chưa đạt điều kiện chất lượng dữ liệu.',
+  } as Record<string, string>)[marketStatus.classificationReason ?? ''] : undefined;
 
   const toneBoxClass =
     statusTone === 'positive'
@@ -225,6 +231,7 @@ export const TopMetricsRow: React.FC<TopMetricsRowProps> = ({
             <span className="text-[13.5px] font-bold text-[#2A1817]">
               Trạng thái thị trường
             </span>
+            {marketStatus?.tradingDate && <p className="mt-1 text-xs text-[#6B5653]">Đã xác nhận mới nhất · {marketStatus.tradingDate} · {marketStatus.board}</p>}
 
             {isLoading ? (
               <div className="mt-3 h-10 rounded-xl bg-[#EFE6DC] animate-pulse" />
@@ -248,6 +255,9 @@ export const TopMetricsRow: React.FC<TopMetricsRowProps> = ({
             )}
           </div>
 
+          {!isLoading && statusReason && <p className="relative z-10 mt-2 text-xs text-[#6B5653]" title={marketStatus?.summaryText ?? undefined}>{statusReason}</p>}
+          {!isLoading && marketStatus?.explanationSummary && <p className="relative z-10 mt-2 text-xs text-[#6B5653]">{marketStatus.explanationSummary}</p>}
+          {!isLoading && !!marketStatus?.contradictingSignals?.length && <p className="relative z-10 mt-2 text-xs text-amber-800">Điều kiện chính khớp; có {marketStatus.contradictingSignals.length} tín hiệu xác nhận trái chiều.</p>}
           <button
             type="button"
             onClick={onOpenAnalysis}

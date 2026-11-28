@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 test('article images load with skeleton, fixed media, lazy loading and isolated 403 fallback', async ({ page, request }) => {
-  const real = await (await request.get('/api/market/news')).json();
+  const latest = await (await request.get('/api/market/news')).json();
+  const day = latest.metadata.availableDates[0];
+  expect(day).toBeTruthy();
+  const real = await (await request.get(`/api/market/news?date=${day}`)).json();
   const base = real.data[0];
   expect(base).toBeTruthy();
   const items = [

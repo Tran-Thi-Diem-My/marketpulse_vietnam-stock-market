@@ -45,7 +45,7 @@ export const MarketOverviewView: React.FC<MarketOverviewViewProps> = ({
         marketStatus={overview.marketStatus}
         liquidity={overview.liquidity}
         isLoading={isLoading}
-        onOpenAnalysis={() => onNavigate('analysis')}
+        onOpenAnalysis={() => onNavigate('explainability')}
       />
 
       {/* Tier 3: Main 12-column Analytics Grid (8 cols Left/Center + 4 cols Right) */}
@@ -56,9 +56,10 @@ export const MarketOverviewView: React.FC<MarketOverviewViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <CardShell
               title={`${overview.metadata?.benchmarkLabel || 'Chỉ số đại diện'} và Net Breadth`}
-              infoText="Chỉ số (điểm, trục trái) và Net Breadth = (số mã tăng − số mã giảm) / số mã có lợi suất hợp lệ × 100 (%, trục phải), cùng sàn và cùng phiên."
+              infoText="Chỉ số (điểm, trục trái) và Net Breadth = (số mã tăng − số mã giảm) / số mã có lợi suất hợp lệ × 100 (%, trục phải), cùng phiên. Với ALL: benchmark VN-Index của HOSE; chỉ báo gộp cả ba sàn."
             >
-              {!isLoading && overview.metadata?.board === 'ALL' && !overview.metadata.benchmarkLabel ? <BenchmarkUnavailable /> : <IndexVsBreadthChart
+              {overview.metadata?.comparisonScopeNote && <p className="mb-2 text-xs text-[#6B5653]">{overview.metadata.comparisonScopeNote}</p>}
+              {!isLoading && overview.metadata?.board === 'ALL' && overview.charts.indexVsBreadth.length === 0 ? <BenchmarkUnavailable /> : <IndexVsBreadthChart
                 indexLabel={overview.metadata?.benchmarkLabel || 'Chỉ số'}
                 data={overview.charts.indexVsBreadth}
                 isLoading={isLoading}
@@ -67,9 +68,10 @@ export const MarketOverviewView: React.FC<MarketOverviewViewProps> = ({
 
             <CardShell
               title={`Equal-Weighted Return vs. ${overview.metadata?.benchmarkLabel || 'Chỉ số đại diện'}`}
-              infoText="So sánh lợi suất bình quân gia quyền đều của cổ phiếu với biến động chỉ số cùng sàn. Phạm vi ALL chưa cấu hình chỉ số so sánh chung."
+              infoText="So sánh lợi suất bình quân gia quyền đều với chỉ số cùng phiên. Với ALL: lợi suất cổ phiếu cả HOSE, HNX và UPCOM đối chiếu VN-Index của HOSE."
             >
-              {!isLoading && overview.metadata?.board === 'ALL' && !overview.metadata.benchmarkLabel ? <BenchmarkUnavailable /> : <EqualWeightVsIndexChart
+              {overview.metadata?.comparisonScopeNote && <p className="mb-2 text-xs text-[#6B5653]">{overview.metadata.comparisonScopeNote}</p>}
+              {!isLoading && overview.metadata?.board === 'ALL' && overview.charts.equalWeightVsIndex.length === 0 ? <BenchmarkUnavailable /> : <EqualWeightVsIndexChart
                 indexLabel={overview.metadata?.benchmarkLabel || 'Chỉ số'}
                 data={overview.charts.equalWeightVsIndex}
                 isLoading={isLoading}

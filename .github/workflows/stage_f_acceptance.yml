@@ -1,0 +1,89 @@
+name: Stage F Linux Acceptance
+
+on:
+  push:
+    branches: [stage-f/linux-acceptance-20261128]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage-f-linux-acceptance
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      VIETPULSE_CLOUD_AUTOSYNC: 'false'
+      VIETPULSE_NEWS_AUTOCOLLECT: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install acceptance dependencies
+        run: |
+          python -m pip install -r requirements-eod-lock.txt -r requirements-storage-lock.txt -r requirements-websocket.txt -r requirements-news.txt
+          python -m pip install plotly==7.1.0
+      - name: Full regression with unique IDs and external-network guard
+        run: python scripts/run_stage_f_acceptance.py python
+      - name: Multi-cycle restore, publication, bounded NO_OP and SSI connection
+        env:
+          SSI_API_KEY: ${{ secrets.SSI_API_KEY }}
+          SSI_API_SECRET: ${{ secrets.SSI_API_SECRET }}
+        run: |
+          python scripts/cloud_eod_runner.py linux-acceptance --work-dir .tmp/stage_f_cycles --output report/eod_stageF_acceptance_20261127/linux_e2e_cycles.json --live-ssi-smoke-date 2026-11-27
+      - name: Real Google Drive restore, SHA256 and channel validation (read-only)
+        env:
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+        run: python scripts/verify_stage_f_real_data.py --cloud-readonly --cloud-only
+      - name: Bind receipt to this commit and run
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,platform
+          from pathlib import Path
+          out=Path('report/eod_stageF_acceptance_20261127')
+          regression=json.loads((out/'python.json').read_text())
+          cycles=json.loads((out/'linux_e2e_cycles.json').read_text())
+          real=json.loads((out/'real_data_evidence.json').read_text())
+          assert regression['status']=='PASS' and regression['unique_test_ids']==regression['tests_run']
+          assert cycles['status']=='PASS' and cycles['ac_l04_linux_full_pipeline_verified'] is True
+          assert cycles['live_ssi_authenticated_check']['http_requests']==3
+          assert real['cloud']['real_restored_data']['status']=='PASS'
+          assert real['cloud_data_writes']==real['production_pointer_updates']==0
+          files=['scripts/cloud_eod_runner.py','scripts/sync_cloud_to_dashboard.py','src/eod_sync/storage_artifacts.py','src/eod_preview.py','src/market_indicators.py','src/market_regime_classifier.py','src/intraday/collector.py']
+          result={'status':'PASS','commit_sha':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],
+                  'run_url':os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],
+                  'runner_os':platform.system(),'python_unique_tests':regression['unique_test_ids'],
+                  'source_sha256':{f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
+                  'fixture_e2e_status':cycles['status'],'live_ssi_requests':3,
+                  'live_cloud_restore':real['cloud']['real_restored_data']['status'],
+                  'production_cloud_writes':0,'physical_laptop_shutdown':'NOT_TESTED'}
+          (out/'linux_receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as stream:
+              stream.write('## Stage F Linux Acceptance\n\n```json\n'+json.dumps(result,indent=2)+'\n```\n')
+          PY
+      - name: Save technical acceptance evidence (no raw or credentials)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-f-linux-evidence-${{ github.run_id }}
+          path: |
+            report/eod_stageF_acceptance_20261127/python.json
+            report/eod_stageF_acceptance_20261127/python.log
+            report/eod_stageF_acceptance_20261127/linux_e2e_cycles.json
+            report/eod_stageF_acceptance_20261127/real_data_evidence.json
+            report/eod_stageF_acceptance_20261127/real_data_error.json
+            report/eod_stageF_acceptance_20261127/linux_receipt.json
+          retention-days: 30

@@ -49,6 +49,7 @@ from src.eod_sync.storage_artifacts import (
     current_channel,
     release_publisher_lease,
     restore_bundle,
+    ensure_provenance_files,
     upload_bundle,
     verify_bundle,
 )
@@ -184,6 +185,29 @@ def count_http_requests(runtime_root: Path) -> int:
     return total
 
 
+def collect_bootstrap_files(runtime_root: Path) -> dict:
+    """Preserve data, declared chart artifacts and exact provenance dependencies."""
+    files = {}
+    for folder_rel in ('configs','data/eod_sync/releases','data/eod_sync/provisional','data/eod_sync/runs'):
+        folder = runtime_root / folder_rel
+        if not folder.exists():continue
+        for path in sorted(folder.rglob('*')):
+            release = folder_rel in ('data/eod_sync/releases','data/eod_sync/provisional')
+            if path.is_file() and (path.suffix in {'.csv','.json','.jsonl','.parquet','.txt'}
+                    or release and path.suffix in {'.png','.svg','.html'}):
+                files[posix_relpath(path,runtime_root)] = digest(path)
+    for relative in ('data/eod_sync/releases','data/eod_sync/provisional/releases'):
+        parent = runtime_root / relative
+        for directory in parent.iterdir() if parent.is_dir() else []:
+            if directory.is_dir() and (directory/'manifest.json').is_file():
+                files.update(ensure_provenance_files(runtime_root,directory))
+    for name in ('data/eod_sync/active.json','data/eod_sync/provisional_active.json',
+                 'data/eod_sync/session_ledger.json','data/eod_sync/status.json'):
+        path = runtime_root / name
+        if path.is_file():files[name] = digest(path)
+    return files
+
+
 def run_cloud_workflow(
     store,
     runtime_root: Path,
@@ -224,7 +248,8 @@ def run_cloud_workflow(
 
     # Acquire distributed publisher lease (TASK-D04)
     publisher_id = holder_id or f"{os.getenv('GITHUB_RUN_ID', 'local')}-{uuid4().hex[:8]}"
-    lease_info = acquire_publisher_lease(store, publisher_id, ttl_seconds=1800)
+    # GitHub job timeout is 45 minutes; the lease must outlive a valid run.
+    lease_info = acquire_publisher_lease(store, publisher_id, ttl_seconds=3600)
     lease_etag = lease_info['etag']
 
     try:
@@ -238,6 +263,12 @@ def run_cloud_workflow(
         hist_etag = hist_active.etag if hist_active else None
         prov_active = current_channel(store, 'provisional')
         prov_etag = prov_active.etag if prov_active else None
+        # A bootstrap may be older than a committed channel, or a legacy data-only
+        # bootstrap may lack declared chart outputs. Hydrate only this fresh runtime.
+        from scripts.sync_cloud_to_dashboard import sync_cloud_to_dashboard
+        hydrated = sync_cloud_to_dashboard(runtime_root, store=store, repair_missing=True)
+        if hydrated.get('channel_errors'):
+            raise ValueError('Cloud channel hydration failed; no publication attempted')
         record_step(
             3,
             'restore_bootstrap',
@@ -429,17 +460,7 @@ def run_cloud_workflow(
         record_step(18, 'update_session_ledger', ledger_bundle=ledger_ref)
 
         # Also refresh bootstrap bundle in ObjectStore so the next clean runner restores the updated ledger/releases/checkpoints
-        updated_files = {}
-        for folder_rel in ('configs', 'data/eod_sync/releases', 'data/eod_sync/provisional', 'data/eod_sync/runs'):
-            f_dir = runtime_root / folder_rel
-            if f_dir.exists():
-                for p in sorted(f_dir.rglob('*')):
-                    if p.is_file() and p.suffix in {'.csv', '.json', '.jsonl', '.parquet', '.txt'}:
-                        updated_files[posix_relpath(p, runtime_root)] = digest(p)
-        for single_rel in ('data/eod_sync/active.json', 'data/eod_sync/provisional_active.json', 'data/eod_sync/session_ledger.json', 'data/eod_sync/status.json'):
-            p = runtime_root / single_rel
-            if p.is_file():
-                updated_files[single_rel] = digest(p)
+        updated_files = collect_bootstrap_files(runtime_root)
         next_boot_id = f"boot-{now_effective.strftime('%Y%m%dT%H%M%SZ')}-{uuid4().hex[:6]}"
         next_boot_ref = upload_bundle(store, 'bootstrap', next_boot_id, runtime_root, updated_files, pack_archive=use_pack)
         try:

@@ -84,6 +84,9 @@ class StockPilotCollector:
     def handle_control(self, message):
         return False
 
+    def record_received(self, message, text, decode_started_ns, decode_finished_ns):
+        self.store.record('RECEIVED', message, self.clock().isoformat(), self.run_id, self.run_state['connection_id'])
+
     def set_state(self, state):
         self.run_state['state'] = state
         self.event(state, connection_id=self.run_state.get('connection_id'))
@@ -232,11 +235,12 @@ class StockPilotCollector:
                 raise ConnectionError('Stock socket closed')
             last_server = time.monotonic()
             self.run_state['last_server_at'] = self.clock().isoformat()
+            decode_started_ns = time.perf_counter_ns()
             try:
                 message = json.loads(text)
             except (TypeError, ValueError, UnicodeDecodeError):
                 message = {'invalid_json': True, 'raw_sha256': hashlib.sha256(text.encode() if isinstance(text, str) else text).hexdigest()}
-            self.store.record('RECEIVED', message, self.clock().isoformat(), self.run_id, self.run_state['connection_id'])
+            self.record_received(message, text, decode_started_ns, time.perf_counter_ns())
             if not isinstance(message, dict):
                 continue
             if self.handle_control(message):

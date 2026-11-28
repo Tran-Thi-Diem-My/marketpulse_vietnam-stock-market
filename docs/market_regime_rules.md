@@ -38,7 +38,7 @@ Tên các cột `*_q25`/`*_q75` giữ để dễ nhận biết vai trò low/high
 - `index_ew_gap_pct = index_return_pct − ew_return_pct`.
 - Phân vị dùng các phiên trước đó (`shift(1)` trước rolling), riêng từng board. Phiên coverage thấp không dùng để đặt ngưỡng; phải đủ min_history quan sát hợp lệ trong history_window. Không sử dụng phân vị toàn bộ 32 phiên để gán nhãn ngược về quá khứ.
 
-ALL gộp totalMatchValue ba sàn nhưng **chưa có chỉ số đại diện được chọn**. Không tự gán VNINDEX làm chỉ số toàn thị trường. Nếu muốn đánh giá Narrow Rally ở ALL, cần cung cấp một hàng index input cho ALL theo benchmark do dự án lựa chọn rõ ràng.
+Theo lựa chọn benchmark đã xác nhận, ALL dùng **VNINDEX Return cùng phiên từ HOSE làm tham chiếu** trong pipeline tạo features và phân loại. Đây **không phải chỉ số tổng hợp HOSE + HNX + UPCOM**. Các chỉ báo ALL và totalMatchValue vẫn gộp ba sàn. Nguồn được ghi bằng `benchmark_board=HOSE`, `benchmark_scope=HOSE_REFERENCE_NOT_THREE_BOARD_INDEX`, `indicator_scope=HOSE+HNX+UPCOM`. Không điền benchmark thiếu từ phiên trước, không chấp nhận dòng ALL mâu thuẫn với VNINDEX cùng ngày. Ngưỡng, điều kiện và thứ tự ưu tiên năm quy tắc giữ nguyên. Xem [đánh giá bốn ưu tiên trên lịch sử](../report/market_regime_review_20261119.md).
 
 ## Điều kiện chính và thứ tự ưu tiên
 

@@ -23,7 +23,7 @@ Không đổi nhãn hoặc điều kiện phân loại. Dashboard giữ cả `re
 | --- | --- |
 | INSUFFICIENT_HISTORY | Chưa đủ lịch sử hợp lệ để hiệu chỉnh ngưỡng/MA20 cần thiết |
 | NO_RULE_MATCH | Các điều kiện đánh giá được nhưng không khớp bộ quy tắc |
-| MISSING_INDEX | Thiếu chỉ số hoặc chưa chọn benchmark, ví dụ ALL |
+| MISSING_INDEX | Thiếu đầu vào chỉ số trong bộ tính Market Regime; bộ lịch sử ALL hiện có vẫn giữ kết quả đã tính |
 | DATA_QUALITY | Không đạt kiểm tra chất lượng |
 | MISSING_FEATURES | Thiếu đặc trưng hoặc quy tắc ưu tiên chưa đánh giá được |
 | MISSING_CLASSIFICATION | Chưa có kết quả phân loại của phiên |
@@ -45,7 +45,7 @@ Không nối điểm intraday với Net Breadth EOD hoặc dùng ngày EOD gần
 
 Biểu đồ đầu có hai trục: **trái là điểm chỉ số**, **phải là Net Breadth (%)**, ghép đúng sàn/ngày. So sánh EW với chỉ số dùng hai tỷ lệ thay đổi giá theo phiên cùng đơn vị %, không đặt EW (%) cạnh điểm chỉ số như cùng thang đo và không diễn giải là total return.
 
-A/D Line giữ mốc tích lũy ban đầu ngay cả khi người dùng lọc khoảng ngày. Up/Down Trading Value là giá trị khớp lệnh, hiển thị tỷ đồng. Với ALL thiếu benchmark, dashboard ghi cảnh báo và không vẽ đường chỉ số thay thế.
+A/D Line giữ mốc tích lũy ban đầu ngay cả khi người dùng lọc khoảng ngày. Up/Down Trading Value là giá trị khớp lệnh, hiển thị tỷ đồng. ALL dùng **VN-Index (HOSE) làm benchmark tham chiếu**, còn Net Breadth, EW Return và các chỉ báo ALL vẫn gộp **HOSE + HNX + UPCOM**. Đây không phải chỉ số tổng hợp ba sàn. Cùng ánh xạ theo đúng ngày được dùng ở biểu đồ và pipeline phân loại; benchmark thiếu không được điền từ phiên trước. Kết quả phân loại được tính lại bằng nguyên ngưỡng và thứ tự quy tắc, lưu ở phiên bản dẫn xuất riêng; dữ liệu gốc được giữ nguyên. Ô trạng thái luôn lấy phiên xác nhận mới nhất của phạm vi đang chọn và hiển thị tín hiệu xác nhận trái chiều nếu có. Quiet mô tả biên độ/thanh khoản thấp tương đối, không đảm bảo hướng thị trường trung tính. Xem [báo cáo bốn ưu tiên](../report/market_regime_review_20261119.md).
 
 Intraday dùng trục thời gian **nhận** theo UTC+7, tooltip giữ riêng event time SSI; không tạo event time khi thiếu. Giá trị gần nhất luôn kèm timestamp/tuổi dữ liệu. Nếu không có dữ liệu thì hiển thị trạng thái trống; không thay bằng dữ liệu EOD, REST hoặc giá giả. Tuổi dữ liệu lớn không tự được coi là mất kết nối.
 

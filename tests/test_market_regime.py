@@ -138,6 +138,36 @@ class FeatureTests(unittest.TestCase):
         result = prepare_regime_features(daily, stock)
         self.assertTrue(pd.isna(result.loc[0, "total_trading_value"]))
 
+    def test_all_benchmark_is_same_day_hose_reference_and_keeps_all_indicators(self):
+        daily, stock = history()
+        extra = daily[daily.board.eq('HOSE')].copy()
+        extra['board'] = 'ALL'
+        extra['net_breadth_pct'] = -17.
+        combined = pd.concat([daily, extra], ignore_index=True)
+        dates = sorted(daily.tradingDate.unique())
+        index = pd.DataFrame({'board': 'HOSE', 'tradingDate': dates, 'index_symbol': 'VNINDEX',
+                              'index_return_pct': [float(i) for i in range(len(dates))]})
+        index = index[index.tradingDate.ne(dates[2])]
+        before = combined.copy(deep=True)
+        result = prepare_regime_features(combined, stock, index)
+        all_rows = result[result.board.eq('ALL')].sort_values('tradingDate')
+        self.assertTrue(all_rows.net_breadth_pct.eq(-17).all())
+        self.assertEqual(all_rows.iloc[-1].index_return_pct, 25.)
+        self.assertTrue(pd.isna(all_rows.iloc[2].index_return_pct))
+        self.assertTrue(all_rows.benchmark_board.eq('HOSE').all())
+        self.assertTrue(all_rows.indicator_scope.eq('HOSE+HNX+UPCOM').all())
+        pd.testing.assert_frame_equal(before, combined)
+
+    def test_conflicting_or_wrong_all_reference_is_rejected(self):
+        daily, stock = history()
+        extra = daily[daily.board.eq('HOSE')].assign(board='ALL')
+        daily = pd.concat([daily, extra], ignore_index=True)
+        index = pd.DataFrame([{'board': 'HOSE', 'tradingDate': daily.tradingDate.min(), 'index_symbol': 'VNINDEX', 'index_return_pct': 1.},
+                              {'board': 'ALL', 'tradingDate': daily.tradingDate.min(), 'index_symbol': 'VNINDEX', 'index_return_pct': 2.}])
+        with self.assertRaisesRegex(ValueError, 'Conflicting ALL'): prepare_regime_features(daily, stock, index)
+        index = index[index.board.eq('HOSE')].assign(index_symbol='HNXINDEX')
+        with self.assertRaisesRegex(ValueError, 'requires HOSE VNINDEX'): prepare_regime_features(daily, stock, index)
+
     def test_sign_reversals_five_observations(self):
         daily, stock = history()
         daily.loc[daily.board.eq("HOSE"), "net_breadth_pct"] = [-1, 1, -1, 0, 1] + [1] * 21

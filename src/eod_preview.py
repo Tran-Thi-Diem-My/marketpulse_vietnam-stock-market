@@ -13,6 +13,7 @@ class Preview:
     base: Path
     run: Path
     confirmed_date: str
+    available_dates: tuple[str, ...] = ()
 
 
 _preview: ContextVar[Preview | None] = ContextVar('eod_preview', default=None)
@@ -23,16 +24,26 @@ def current_preview(root: Path | str) -> Preview | None:
     return context if context and context.root == Path(root).resolve() else None
 
 
-def candidate_preview(root: Path | str) -> Preview:
+def candidate_preview(root: Path | str, trading_date: str | None = None) -> Preview:
     from src.eod_active import active_base
     root = Path(root).resolve()
     candidates = root / 'data/eod_sync/candidates'
     manifests = sorted(candidates.glob('*/manifest.json'), key=lambda p: p.stat().st_mtime_ns, reverse=True)
+    if not manifests:
+        raise ValueError('No validated candidate is available for preview')
+    confirmed = active_base(root)
+    dates = pd.read_csv(confirmed / 'processed/market_ohlcv_full.csv', usecols=['tradingDate'])
+    confirmed_date = str(dates.tradingDate.max())[:10]
+    selected = None
+    available_dates = set()
     for path in manifests:
         base = path.parent.resolve()
         if not base.is_relative_to(candidates.resolve()):
             continue
-        manifest = json.loads(path.read_text(encoding='utf-8'))
+        try:
+            manifest = json.loads(path.read_text(encoding='utf-8'))
+        except (ValueError, OSError):
+            continue
         from src.eod_sync.core import resolve_manifest_path
         try:
             run = resolve_manifest_path(root, manifest.get('input_run', ''), root / 'data/eod_sync/runs')
@@ -42,15 +53,18 @@ def candidate_preview(root: Path | str) -> Preview:
                 or not (run / 'stock_day_audit.csv').is_file()
                 or not (base / 'processed/market_eod_dashboard.csv').is_file()):
             continue
-        confirmed = active_base(root)
-        dates = pd.read_csv(confirmed / 'processed/market_ohlcv_full.csv', usecols=['tradingDate'])
-        return Preview(root, base, run, str(dates.tradingDate.max())[:10])
+        audit_dates = set(pd.read_csv(run / 'stock_day_audit.csv', usecols=['tradingDate']).tradingDate.astype(str))
+        available_dates.update(audit_dates)
+        if selected is None and (not trading_date or trading_date <= confirmed_date or trading_date in audit_dates):
+            selected = (base, run)
+    if selected:
+        return Preview(root, *selected, confirmed_date, tuple(sorted(available_dates)))
     raise ValueError('No validated candidate is available for preview')
 
 
 @contextmanager
-def preview_source(root: Path | str, enabled: bool = False):
-    token = _preview.set(candidate_preview(root) if enabled else None)
+def preview_source(root: Path | str, enabled: bool = False, trading_date: str | None = None):
+    token = _preview.set(candidate_preview(root, trading_date) if enabled else None)
     try:
         yield
     finally:
@@ -71,7 +85,7 @@ def preview_metadata(root: Path | str, board: str, day: str) -> dict:
     if board != 'ALL': selected = selected[selected.board.eq(board)]
     unknown = selected[~selected.result.eq('VALID')]
     return {'isPreview': True, 'confirmationStatus': 'PARTIAL', 'confirmedThrough': context.confirmed_date,
-        'availablePreviewDates': sorted(audit.tradingDate.unique().tolist()),
+        'availablePreviewDates': list(context.available_dates),
         'eligibleStocks': len(selected), 'validPriceStocks': int(selected.result.eq('VALID').sum()),
         'unknownStockCount': len(unknown),
         'unknownStocks': [{'symbol': r.symbol, 'board': r.board, 'date': r.tradingDate,

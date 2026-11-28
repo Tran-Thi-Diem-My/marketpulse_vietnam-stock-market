@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--seconds', type=int, default=35)
     parser.add_argument('--check-config', action='store_true')
     parser.add_argument('--prepare-date', type=date.fromisoformat)
+    parser.add_argument('--queued-ingress', action='store_true', help='Opt-in bounded reader queue and detailed stage timing; preserves per-frame raw fsync')
     args = parser.parse_args()
     if not 10 <= args.seconds <= 120:
         parser.error('--seconds must be 10..120')
@@ -39,6 +40,9 @@ def main():
                   'five_stock_acceptance_gate': 'PASS_8_OF_8',
                   'dynamic_subscription': {'enabled': True, 'min_symbols': 1, 'max_symbols': 50,
                                            'command': 'scripts/change_stock_subscriptions.py'}}
+        result['queued_ingress'] = {'enabled': args.queued_ingress, 'max_frames':4096,
+            'max_bytes':16*1024*1024, 'durability':'PER_FRAME_FSYNC_BEFORE_ENGINE',
+            'crash_policy':'UNCLEAN_RUN_REQUIRES_GAP_RECONCILIATION'}
         if args.prepare_date:
             calendar = json.loads(Path(config['calendar_file']).read_text(encoding='utf-8'))
             if not trading_date_allowed(args.prepare_date, calendar):
@@ -59,7 +63,11 @@ def main():
     for name in ('SIGINT', 'SIGTERM', 'SIGBREAK'):
         if hasattr(signal, name):
             signal.signal(getattr(signal, name), lambda *_: stop.set())
-    result = StockTrialCollector(config, stop=stop).run(args.seconds if args.probe else None, scheduled=args.scheduled)
+    collector_type = StockTrialCollector
+    if args.queued_ingress:
+        from src.intraday.timed_trial import TimedTrialCollector
+        collector_type = TimedTrialCollector
+    result = collector_type(config, stop=stop).run(args.seconds if args.probe else None, scheduled=args.scheduled)
     print(json.dumps(result, ensure_ascii=False))
     return result['exit_code']
 

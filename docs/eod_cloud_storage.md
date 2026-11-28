@@ -1,5 +1,7 @@
 # Giai đoạn C: private object storage
 
+> Cập nhật sau D/E/F: phương án được chọn là **Google Drive API với OAuth** trên tài khoản cá nhân, không phải S3. Cloud đã có lần công bố Provisional thực đến 27/11/2026. Nội dung và giá bên dưới là hồ sơ đánh giá phương án ở Giai đoạn C; không phải chỉ dẫn mua hay triển khai AWS hiện tại. Xem [vận hành hiện hành](eod_operations.md), [luồng dữ liệu](system_architecture.md) và [bằng chứng F](../report/eod_stageF_acceptance_20261127/report.md).
+
 Trạng thái triển khai: adapter local/AWS S3 và migration offline. Chưa tạo bucket,
 chưa upload dữ liệu SSI, chưa kích hoạt cloud publication. Kết quả thực nghiệm và
 ma trận AC-S01–08 nằm trong `report/eod_stageC_storage_20261125/`.

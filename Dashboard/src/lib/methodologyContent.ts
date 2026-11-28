@@ -57,7 +57,7 @@ export const INDICATORS: Indicator[] = [
   indicator('2.3', 'Equal-Weighted Return', 'Tỷ lệ thay đổi bình quân', 'EW = Σrᵢ / N',
     'Ví dụ minh họa: r = [−2%, 0%, 1%] → EW = −0,3333%.',
     ['Mỗi mã hợp lệ có trọng số 1/N, không dùng vốn hóa.',
-      'So sánh cùng sàn và ngày: HOSE/VN-Index, HNX/HNX-Index, UPCOM/UPCOM-Index; ALL chưa có benchmark.'], Scale),
+      'So sánh cùng ngày: HOSE/VN-Index, HNX/HNX-Index, UPCOM/UPCOM-Index. ALL dùng VN-Index (HOSE) làm benchmark; các chỉ báo vẫn tính trên cả ba sàn.'], Scale),
   indicator('2.4', 'A/D Ratio', 'Tỷ lệ số mã tăng/giảm', 'A/D Ratio = n_up / n_down, khi n_down > 0',
     'Ví dụ minh họa: 120 mã tăng / 60 mã giảm = 2.',
     ['Phản ánh số lượng cổ phiếu tăng so với giảm.', 'Pipeline hiện để thiếu khi không có mã giảm; không thay bằng một giá trị lớn tùy ý.'], ArrowRight),
@@ -122,10 +122,10 @@ function regime(key: MarketRegimeType, viTitle: string, keyIndicators: string[],
     borderAccent: 'border-[#E4C2BE]', icon };
 }
 export const REGIMES: Regime[] = [
-  regime('Narrow Rally', 'Tăng hẹp', ['Index Return', 'Net Breadth', 'Median Return'],
+  regime('Narrow Rally', 'Tăng phân hóa', ['Index Return', 'Net Breadth', 'Median Return'],
     ['Index > 0 AND (NB ≤ ngưỡng độ rộng yếu/trung tính OR Median ≤ 0).',
       'Quy tắc này không cần phân vị lịch sử, nên có thể khớp khi các ngưỡng rolling còn thiếu.',
-      'ALL chưa có benchmark; không tự gán VN-Index cho ALL.'], TrendingUp),
+      'ALL dùng VN-Index của HOSE làm tham chiếu cho chỉ báo gộp HOSE + HNX + UPCOM; hai phạm vi được ghi rõ. Return cùng phiên được ghép vào pipeline phân loại; không đổi ngưỡng hoặc thứ tự quy tắc.'], TrendingUp),
   regime('Broad Rally', 'Tăng lan tỏa', ['Net Breadth', 'Median Return', 'Equal-Weighted Return'],
     ['NB > Q_high(NB) AND NB > 0 AND Median > 0 AND EW > 0.',
       'A/D Ratio, thanh khoản theo hướng và tín hiệu thời gian là xác nhận bổ trợ.'], TrendingUp),
@@ -135,7 +135,7 @@ export const REGIMES: Regime[] = [
   regime('Choppy', 'Phân hóa, giằng co', ['Return Dispersion', 'Net Breadth', 'Median Return', 'Equal-Weighted Return'],
     ['Dispersion > Q_high(Dispersion) AND (NB gần trung tính OR các biến hướng mâu thuẫn).',
       'Số lần đổi dấu là xác nhận theo thời gian; không đồng nhất mọi phiên với Sideways.'], Activity),
-  regime('Quiet', 'Trầm lắng', ['Average Absolute Return', 'Return Dispersion', 'Liquidity Ratio 20'],
+  regime('Quiet', 'Biến động tương đối thấp và thanh khoản suy yếu', ['Average Absolute Return', 'Return Dispersion', 'Liquidity Ratio 20'],
     ['AAR < Q_low(AAR) AND Dispersion < Q_low(Dispersion) AND liquidity_ratio_20 < ngưỡng thấp.',
       'NB/EW/Median trung tính chỉ xác nhận, không phải điều kiện bắt buộc mới.'], Scale),
 ];

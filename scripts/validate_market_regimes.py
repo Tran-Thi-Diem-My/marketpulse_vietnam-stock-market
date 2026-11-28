@@ -1,5 +1,6 @@
 """Validate Layer 2 output and historical feature alignment on actual data."""
 from dataclasses import asdict
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -10,10 +11,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.market_regime_classifier import RegimeConfig, REGIMES, prepare_regime_features, classify_market_regimes
+from src.eod_active import processed_dir
+from src.eod_sync.core import digest
 
 
 def main():
-    folder = ROOT / "data/processed"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data-dir', type=Path)
+    parser.add_argument('--report', type=Path, default=ROOT / 'report/market_regime_validation_current.json')
+    args = parser.parse_args()
+    folder = args.data_dir or processed_dir(ROOT)
     metadata = json.loads((folder / "market_regime_methodology.json").read_text(encoding="utf-8"))
     cfg = RegimeConfig(**metadata["config"])
     daily = pd.read_csv(folder / "market_indicators_daily.csv", parse_dates=["tradingDate"])
@@ -36,6 +43,8 @@ def main():
     checked_prefixes = 0
     full = prepare_regime_features(daily, stock, index, cfg)
     full_labels = classify_market_regimes(full, cfg)
+    pd.testing.assert_frame_equal(result.sort_values(['board','tradingDate']).reset_index(drop=True)[full_labels.columns],
+                                  full_labels.replace('', np.nan), check_dtype=False, rtol=1e-10, atol=1e-10)
     all_dates = sorted(daily.tradingDate.unique())
     if len(all_dates) <= 60:
         prefix_dates = all_dates
@@ -65,11 +74,15 @@ def main():
             expected = prior20.mean() if len(prior20) == 20 and prior20.notna().all() else np.nan
             assert np.isclose(row.liquidity_ma20_previous, expected, equal_nan=True)
     report = {"rows": len(result), "historical_prefixes_checked": checked_prefixes,
+              "validated_data_dir": str(folder.resolve()),
+              "regimes_sha256": digest(folder / 'market_regimes_daily.csv'),
+              "features_sha256": digest(folder / 'market_regime_features.csv'),
               "total_sessions": len(all_dates), "prefix_check_mode": "all" if len(all_dates) <= 60 else "sampled warm-up/middle/end boundaries",
               "no_future_leakage": True, "priority_and_quality_checks": "passed",
               "independent_rolling_feature_checks": "passed", "config": asdict(cfg),
               "label_counts": result.regime.value_counts().to_dict()}
-    (folder / "market_regime_validation.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
