@@ -1,0 +1,37 @@
+{
+  "symbol": "BNW",
+  "day": "2026-04-14",
+  "native_identity": "BNW14-APR-26",
+  "native_timestamp": "2026-04-13 17:00:00",
+  "source_file": "data\\eod_sync\\evidence\\phase1_20261125\\BNW_daily_official.parquet",
+  "source_sha256": "4698d474ac76de3bb2f0bfcd4b87a17a890177da0a753f6f9a616fb9ba12151d",
+  "rest_adjusted": {
+    "open": "17295.6",
+    "high": "17089.862",
+    "low": "16705.82",
+    "close": "16897.841"
+  },
+  "file_adjusted": {
+    "open": "17295.6000",
+    "high": "17089.8619",
+    "low": "16705.8200",
+    "close": "16897.8410"
+  },
+  "matches_to_rest_at_rest_precision": {
+    "open": true,
+    "high": true,
+    "low": true,
+    "close": true
+  },
+  "file_unadjusted": {
+    "open": "17400.0000",
+    "high": "17800.0000",
+    "low": "16806.6600",
+    "close": "17800.0000"
+  },
+  "unadjusted_total_value": "3520000.0000",
+  "rest_value": "3379568.2",
+  "conclusion": "Provider adjusted-price fields reproduce the invalid candle; unadjusted data is a different price/value basis and was not substituted.",
+  "action": "Keep quality gate and retained-history blocker; supplier correction or explicitly approved uniform basis migration required.",
+  "date_caveat": "No automatic conversion/merge from timezone-naive native timestamp performed."
+}

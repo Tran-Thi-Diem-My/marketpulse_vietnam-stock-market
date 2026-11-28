@@ -1,0 +1,2 @@
+﻿board,symbol,tradingDate,result_before,ohlcv_raw_before,summary_raw_before,result_after,ohlcv_raw_after,summary_raw_after
+HNX,ALT,2026-11-25,EMPTY_UNRESOLVED,raw/ohlcv/ALT_page1.json,raw/summary/ALT_page1.json,VALID,raw/ohlcv/ALT_page1.json,raw/summary/ALT_page1.json

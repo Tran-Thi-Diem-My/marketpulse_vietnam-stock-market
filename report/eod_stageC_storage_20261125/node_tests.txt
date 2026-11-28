@@ -1,0 +1,38 @@
+﻿
+> react-example@0.0.0 test
+> tsx --test tests/financialLogic.test.ts tests/serverStartup.test.ts tests/methodology.test.ts tests/sectorAnalytics.test.ts tests/technicalChart.test.ts tests/syncStatus.test.ts tests/regimeExplainability.test.ts
+
+✔ UI never invents a regime from index/breadth thresholds (1.5095ms)
+✔ MA20 requires twenty complete observations (0.5899ms)
+✔ unknown returns never become top gainers or losers (0.9231ms)
+✔ methodology describes nine official indicators including population dispersion (0.919ms)
+✔ methodology uses project return policy and actual regime priority, never the imported prototype rules (0.8798ms)
+✔ regime evidence validates scope and exact session before starting Python (6.3948ms)
+✔ period return compounds daily EW returns and stays null on a gap (21.6322ms)
+✔ missing sector value removes complete totals and shares instead of zero-filling (2.3613ms)
+✔ consensus requires price, breadth and up-value share to agree (0.6711ms)
+✔ rankings only list positive leaders and negative laggards (1.6627ms)
+✔ cumulative series breaks on a missing session (0.8156ms)
+✔ market totals compare with the preceding equal window (1.001ms)
+✔ stock breakdown contribution uses valid returns only (0.5725ms)
+✔ narrative is descriptive and never claims net inflow (1.3044ms)
+✔ squarify preserves total area (1.2399ms)
+✔ occupied port in production exits cleanly and leaves its owner running (4699.1312ms)
+✔ occupied port in development exits cleanly and leaves its owner running (3030.9843ms)
+✔ invalid port fails before creating Vite or opening a listener (541.4598ms)
+✔ saved UP_TO_DATE becomes STALE after next session, and holiday does not invent a session (19.9493ms)
+✔ partial is visible while committed generation remains independent of available data (11.2055ms)
+✔ expired synchronization and unknown calendar are observable (13.3362ms)
+✔ dual publication channels expose separate historical and provisional release IDs and invalidate provisional cache signature on release change (16.9572ms)
+✔ indicator paths do not connect across missing prices (1.7636ms)
+✔ bounds remain finite for empty/constant data and include zero for MACD (1.6517ms)
+✔ calendar zoom keeps precomputed indicator values and export preserves unknowns (3.3838ms)
+✔ API validates paths, dates, timeframe, array parameters before spawning Python (1.0556ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8705.3039

@@ -1,0 +1,314 @@
+{
+  "preparation_status": "PASS_WITH_OPEN_ITEMS",
+  "live_activation_status": "HOLD",
+  "control_collector_modified": false,
+  "ssi_additional_30_verified": 30,
+  "ssi_total_verified": 49,
+  "ssi_exceptions": [
+    {
+      "symbol": "HPG",
+      "reasons": [
+        "SECURITY_IDENTITY"
+      ]
+    }
+  ],
+  "historical_indicators": {
+    "status": "PASS",
+    "data_dir": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4\\processed",
+    "rows": 1000,
+    "latest_confirmed_date": "2026-11-17",
+    "stock_rows": 229914,
+    "eight_indicators": [
+      "net_breadth_pct",
+      "ad_ratio",
+      "ew_return_pct",
+      "median_return_pct",
+      "avg_absolute_return_pct",
+      "up_down_value_ratio",
+      "net_breadth_ma5",
+      "ad_line"
+    ],
+    "additional_indicator": "return_dispersion_pct",
+    "checks": {
+      "net_breadth_pct": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "ad_ratio": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "ew_return_pct": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "median_return_pct": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "avg_absolute_return_pct": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "up_down_value_ratio": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "net_breadth_ma5": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 16
+      },
+      "ad_line": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      },
+      "return_dispersion_pct": {
+        "rows": 1000,
+        "mismatches": 0,
+        "missing_saved": 0
+      }
+    },
+    "notes": [
+      "Full stored panel recomputation using unchanged production formulas.",
+      "Not a claim that realtime 20/50 stocks supply market-wide indicators.",
+      "MA5 initial missing values are retained; no filling."
+    ],
+    "independent_q25_q75_checks": 6000,
+    "source_hashes": {
+      "market_stock_daily.csv": "1c4271453a8d6d269f799dda1f7517c2388d4aabdfc6a9a77c297c31d2982d10",
+      "market_indicators_daily.csv": "e3bdf82bb098f09b0c975129aba20484f494316db2e49a3086dea4ac381e9835"
+    }
+  },
+  "historical_regime": {
+    "rows": 1000,
+    "historical_prefixes_checked": 7,
+    "validated_data_dir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4\\processed",
+    "regimes_sha256": "042ea318ff65314eec3a5bde583b34bfec3ed4f5fbe552aa60acdf92fc4071f2",
+    "features_sha256": "8c2637af6c3fc2dc3b676dcadf1a22556eef37d862f11e2b5f3f6da08fe49879",
+    "total_sessions": 250,
+    "prefix_check_mode": "sampled warm-up/middle/end boundaries",
+    "no_future_leakage": true,
+    "priority_and_quality_checks": "passed",
+    "independent_rolling_feature_checks": "passed",
+    "config": {
+      "history_window": 20,
+      "min_history": 20,
+      "low_quantile": 0.25,
+      "high_quantile": 0.75,
+      "min_coverage_pct": 95.0,
+      "min_valid_stocks": 2,
+      "neutral_breadth_pct": 5.0,
+      "neutral_ew_return_pct": 0.1,
+      "neutral_median_return_pct": 0.1,
+      "low_liquidity_ratio": 0.8,
+      "min_sign_changes_5": 2
+    },
+    "label_counts": {
+      "NARROW_RALLY": 441,
+      "UNCLASSIFIED": 310,
+      "BROAD_SELL_OFF": 107,
+      "BROAD_RALLY": 81,
+      "QUIET": 33,
+      "CHOPPY": 28
+    }
+  },
+  "python_tests": {
+    "tests_run": 98,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS",
+    "modules": [
+      "tests.test_trial_readiness",
+      "tests.test_stock_trial",
+      "tests.test_dynamic_subscription",
+      "tests.test_stock_breadth_engine",
+      "tests.test_stock_breadth_replay",
+      "tests.test_market_regime",
+      "tests.test_regime_explainability",
+      "tests.test_stock_technical"
+    ]
+  },
+  "dashboard_checks": {
+    "unit_tests": {
+      "status": "PASS",
+      "passed": 25,
+      "failed": 0,
+      "command": "npm.cmd test"
+    },
+    "build": {
+      "status": "PASS",
+      "command": "npm.cmd run build"
+    },
+    "typescript": {
+      "status": "PASS",
+      "command": "npm.cmd run lint"
+    },
+    "note": "Command results recorded during preparation; browser initial full run and targeted rerun saved separately."
+  },
+  "offline_replay_summary": {
+    "status": "PASS",
+    "raw_lines": 394812,
+    "final_counts": {
+      "N": 50,
+      "A": 7,
+      "D": 9,
+      "U": 4,
+      "UNKNOWN": 30,
+      "net_breadth": -2
+    },
+    "state_dump_restore_match": true,
+    "volume_categories": {
+      "ATC_BATCH_CANDIDATE": 20
+    },
+    "trade_latency_seconds": {
+      "p50": 0.597675,
+      "p95": 13.360809,
+      "p99": 34.247794,
+      "max": 51.845752
+    }
+  },
+  "latency_by_phase": {
+    "source": "saved SSI receive-time minus source-time, seconds",
+    "phase_definition": "Diagnostic split at source 14:30; not a verified exchange session flag",
+    "phases": {
+      "CONTINUOUS_OBSERVED": {
+        "count": 123942,
+        "p50": 0.591724,
+        "p95": 1.965571,
+        "p99": 27.755783,
+        "max": 51.845752
+      },
+      "CLOSING_BATCH_OBSERVED": {
+        "count": 5584,
+        "p50": 24.683738,
+        "p95": 35.194782,
+        "p99": 36.961412,
+        "max": 37.116489
+      }
+    },
+    "note": "Record all phase latency; do not exempt closing batch from quality review."
+  },
+  "integrity": {
+    "protected_files": 25,
+    "changed": [],
+    "status": "PASS"
+  },
+  "open_items": [
+    "SSI securitiesByBoard omitted HPG on this retrieval; do not infer delisting. Recheck identity on 23 November.",
+    "Twenty unresolved ATC batch candidates remain quarantined; official docs describe q and v but do not resolve batch semantics.",
+    "24.23-second disconnect remains unreconciled at event level.",
+    "Continuous-source-time latency p99 is about 27.76 seconds and max about 51.85 seconds; investigate tail latency before expansion.",
+    "Fresh 23 November references, control opening data, independent comparison and live resource measurements required.",
+    "50-stock config remains disabled; no 50-stock task or live collector has been installed."
+  ],
+  "acceptance8": [
+    {
+      "id": "AC-01",
+      "criterion": "Schema, units, timestamps",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "ssi/ssi_verification.json",
+        "python_tests.json"
+      ],
+      "limit": "30 additional references verified; HPG identity exception and fifty trade units require fresh checks."
+    },
+    {
+      "id": "AC-02",
+      "criterion": "Parser, duplicate/late/invalid events",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "python_tests.json",
+        "offline_replay.json"
+      ],
+      "limit": "ATC categories retain unresolved warnings; no source-sequence guarantee."
+    },
+    {
+      "id": "AC-03",
+      "criterion": "Four stock states",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "offline_final50.json",
+        "python_tests.json"
+      ],
+      "limit": "Thirty unobserved symbols remain UNKNOWN."
+    },
+    {
+      "id": "AC-04",
+      "criterion": "Incremental breadth and invariants",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "offline_replay.json",
+        "python_tests.json"
+      ],
+      "limit": "No live fifty-stock throughput evidence."
+    },
+    {
+      "id": "AC-05",
+      "criterion": "Causal replay and minute snapshots",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "offline_replay.json",
+        "../stock_trial20_close_check_20261120/restart_evidence.json"
+      ],
+      "limit": "Real minute replay is control20; no invented fifty-stock history."
+    },
+    {
+      "id": "AC-06",
+      "criterion": "Recompute and independent reconciliation",
+      "offline": "PASS",
+      "live50": "PARTIAL",
+      "evidence": [
+        "historical_indicators.json",
+        "historical_regime.json",
+        "../stock_trial20_close_check_20261120/audit.json"
+      ],
+      "limit": "Independent prices match20; volume, disconnect completeness and tail latency remain unresolved."
+    },
+    {
+      "id": "AC-07",
+      "criterion": "Automated tests and restart",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "python_tests.json",
+        "offline_replay.json"
+      ],
+      "limit": "Real twenty-stock replay plus fifty-stock dump/restore and synthetic cases are not fifty-stock live acceptance."
+    },
+    {
+      "id": "AC-08",
+      "criterion": "Evidence, traceability, immutable source",
+      "offline": "PASS",
+      "live50": "PENDING",
+      "evidence": [
+        "baseline_hashes.json",
+        "integrity.json",
+        "offline_replay.json"
+      ],
+      "limit": "No live fifty-stock evidence yet."
+    }
+  ],
+  "browser_tests": {
+    "runs": [
+      "dashboard_browser.json",
+      "dashboard_news_retest.json"
+    ],
+    "unique_scenarios": 12,
+    "passed": 12,
+    "status": "PASS",
+    "note": "Initial full run plus targeted retest after fixing saved-RSS date selection; initial failure retained."
+  }
+}

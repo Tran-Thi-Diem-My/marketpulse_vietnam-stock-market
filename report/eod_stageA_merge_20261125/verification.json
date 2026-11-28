@@ -1,0 +1,59 @@
+{
+  "stage": "STAGE_A_BRANCH_MERGE_AND_PIPELINE_INTEGRATION",
+  "verified_at": "2026-11-25T19:11:00+07:00",
+  "git_head": "b474c7a3e17259eeb94079371da8ada34bc8d8aa",
+  "active_release_preserved": "data/eod_sync/releases/all_vnindex_confirmed_ea470857f4",
+  "active_release_date": "2026-11-17",
+  "tasks": {
+    "TASK-A01": "PASS",
+    "TASK-A02": "PASS",
+    "TASK-A03": "PASS",
+    "TASK-A04": "PASS",
+    "TASK-A05": "PASS",
+    "TASK-A06": "PASS",
+    "TASK-A07": "PASS"
+  },
+  "acceptance_criteria": {
+    "AC-A01": "PASS",
+    "AC-A02": "PASS",
+    "AC-A03": "PASS",
+    "AC-A04": "PASS",
+    "AC-A05": "PASS",
+    "AC-A06": "PASS",
+    "AC-A07": "PASS",
+    "AC-A08": "PASS",
+    "AC-A09": "PASS",
+    "AC-A10": "PASS",
+    "AC-B01": "PASS",
+    "AC-B02": "PASS",
+    "AC-B03": "PASS",
+    "AC-B04": "PASS",
+    "AC-B05": "PASS",
+    "AC-B06": "PASS",
+    "AC-B07": "PASS",
+    "AC-B08": "PASS",
+    "AC-B09": "PASS"
+  },
+  "unified_tests": {
+    "python_modules": {
+      "tests.test_daily_ohlcv_sync": 27,
+      "tests.test_eod_recovery": 8,
+      "tests.test_eod_quality_audit": 11,
+      "tests.test_scoped_quality": 29,
+      "tests.test_eod_preview": 8,
+      "tests.test_eod_history": 8,
+      "tests.test_market_regime": 22,
+      "tests.test_dashboard_data": 7,
+      "tests.test_react_dashboard_data": 16,
+      "tests.test_vnindex_websocket": 19
+    },
+    "python_total_tests": 155,
+    "python_shared_between_A_and_B": 105,
+    "python_unique_to_A_test_scoped_quality": 29,
+    "python_unique_to_B_test_vnindex_websocket": 19,
+    "python_new_stageA_integration_tests": 2,
+    "python_failures": 0,
+    "dashboard_node_total_tests": 25,
+    "dashboard_node_failures": 0
+  }
+}

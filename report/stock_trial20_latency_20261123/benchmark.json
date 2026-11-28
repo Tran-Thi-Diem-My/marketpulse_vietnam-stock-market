@@ -1,0 +1,40 @@
+{
+  "kind": "OFFLINE_CURRENT_MACHINE_MICROBENCHMARK",
+  "samples": "1500 real stored trade/quote frames from source window 09:20-09:25",
+  "results": [
+    {
+      "variant": "production_fsync",
+      "frames": 1500,
+      "elapsed_seconds": 1.4846944999990228,
+      "frames_per_second": 1010.3088547852687,
+      "record_p50_ms": 0.8218999973905738,
+      "record_p95_ms": 1.9697999996424187,
+      "record_max_ms": 8.109899998089531,
+      "fsync_total_seconds": 0.9255677999208274,
+      "fsync_max_ms": 4.9120999974547885
+    },
+    {
+      "variant": "benchmark_only_fsync_noop",
+      "frames": 1500,
+      "elapsed_seconds": 0.32504819999667234,
+      "frames_per_second": 4614.700219891562,
+      "record_p50_ms": 0.1720000000204891,
+      "record_p95_ms": 0.3958999986934941,
+      "record_max_ms": 1.3857999983883929,
+      "fsync_total_seconds": 0.0003869000902341213,
+      "fsync_max_ms": 0.007200000254670158
+    }
+  ],
+  "full_minutes_atomic_write_seconds": [
+    0.09844840000005206,
+    0.33547600000019884,
+    0.9160933000021032
+  ],
+  "full_minutes_bytes": 3184530,
+  "limitations": [
+    "Not measurements at historical incident; cannot attribute the 125.89-second spike.",
+    "No-op fsync is a benchmark control only, never a proposed durability policy.",
+    "Benchmark bypasses actual socket, scheduler, full periodic checkpoint flow and concurrent system load."
+  ],
+  "collector_source_modified": false
+}

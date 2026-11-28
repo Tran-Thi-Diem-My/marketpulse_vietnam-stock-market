@@ -1,0 +1,170 @@
+{
+  "active": {
+    "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+    "latest_synced_trading_date": "2026-11-17",
+    "committed_at": "2026-11-19T15:46:27.466006+00:00",
+    "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1"
+  },
+  "active_files": {
+    "market_ohlcv_full.csv": {
+      "rows": 229914,
+      "bytes": 22529042,
+      "dates": [
+        "2025-11-14",
+        "2026-11-17"
+      ],
+      "duplicate_key_count": 0
+    },
+    "market_stock_daily.csv": {
+      "rows": 229914,
+      "bytes": 44343907,
+      "dates": [
+        "2025-11-14",
+        "2026-11-17"
+      ],
+      "duplicate_key_count": 0
+    },
+    "market_indicators_daily.csv": {
+      "rows": 1000,
+      "bytes": 278697,
+      "dates": [
+        "2025-11-14",
+        "2026-11-17"
+      ],
+      "duplicate_key_count": 0
+    },
+    "market_regimes_daily.csv": {
+      "rows": 1000,
+      "bytes": 719186,
+      "dates": [
+        "2025-11-14",
+        "2026-11-17"
+      ],
+      "duplicate_key_count": 0
+    },
+    "market_index_returns.csv": {
+      "rows": 750,
+      "bytes": 29252,
+      "dates": [
+        "2025-11-14",
+        "2026-11-17"
+      ],
+      "duplicate_key_count": 0
+    },
+    "stock_universe.csv": {
+      "rows": 1517,
+      "bytes": 250178,
+      "dates": null,
+      "duplicate_key_count": 0
+    }
+  },
+  "latest_run_indices": {
+    "HOSE": {
+      "rows": 5,
+      "dates": [
+        "2026/11/18",
+        "2026/11/19",
+        "2026/11/20",
+        "2026/11/23",
+        "2026/11/25"
+      ]
+    },
+    "HNX": {
+      "rows": 5,
+      "dates": [
+        "2026/11/18",
+        "2026/11/19",
+        "2026/11/20",
+        "2026/11/23",
+        "2026/11/25"
+      ]
+    },
+    "UPCOM": {
+      "rows": 5,
+      "dates": [
+        "2026/11/18",
+        "2026/11/19",
+        "2026/11/20",
+        "2026/11/23",
+        "2026/11/25"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "candidate": "2026-11-18_2026-11-19_7ea9671854",
+      "status": "PARTIAL",
+      "date": "2026-11-19",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "2026-11-18_2026-11-19_b421330116",
+      "status": "PARTIAL",
+      "date": "2026-11-19",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "2026-11-18_2026-11-20_1ee677d332",
+      "status": "PARTIAL",
+      "date": "2026-11-20",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNKNOWN_INSTRUMENT_TYPES",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "2026-11-18_2026-11-20_20261122T163015_e2569a656e",
+      "status": "PARTIAL",
+      "date": "2026-11-20",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNKNOWN_INSTRUMENT_TYPES",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "2026-11-18_2026-11-23_20261124T163020_0f3ae3dea3",
+      "status": "PARTIAL",
+      "date": "2026-11-23",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNKNOWN_INSTRUMENT_TYPES",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "2026-11-18_2026-11-23_a85f346225",
+      "status": "PARTIAL",
+      "date": "2026-11-23",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "2026-11-18_2026-11-25_3f0fbf3cdd",
+      "status": "PARTIAL",
+      "date": "2026-11-25",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "candidate": "all_vnindex_preview_47ff312598",
+      "status": "PARTIAL",
+      "date": "2026-11-19",
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    }
+  ]
+}

@@ -30,3 +30,7 @@ __pycache__/
 *.pyc
 data/raw/
 configs/vnindex_task_preview.xml
+
+# Replay/restart journals are local test artifacts; originals are backed up to Drive.
+report/**/restart_copy/
+report/**/replay_copy/

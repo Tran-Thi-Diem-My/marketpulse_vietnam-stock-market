@@ -1,0 +1,108 @@
+{
+  "diagnostic_scope_status": "PASS",
+  "production_publication_status": "BLOCKED",
+  "active_date": "2026-11-17",
+  "implemented_tasks": [
+    "TASK-1B-01",
+    "TASK-1B-02",
+    "TASK-1B-03",
+    "TASK-1B-04",
+    "TASK-1B-07 (impact analysis only)"
+  ],
+  "baseline_empty_stock_days": 3248,
+  "new_native_valid_pair_not_merged": 1,
+  "remaining_without_new_valid_pair_evidence": 3247,
+  "acceptance": {
+    "AC-Q01": {
+      "status": "PASS",
+      "scope": "All 3248 baseline EMPTY stock-days profiled and native audit replay checked"
+    },
+    "AC-Q02": {
+      "status": "PASS",
+      "scope": "Statistical groups and evidence/unknown causes distinguished; not all official causes resolved"
+    },
+    "AC-Q03": {
+      "status": "PASS",
+      "scope": "Universe construction audited; complete PIT eligibility remains BLOCKED"
+    },
+    "AC-Q04": {
+      "status": "DEFERRED",
+      "scope": "Minimum evidence rules proposed; production availability classification not authorized"
+    },
+    "AC-Q05": {
+      "status": "PASS",
+      "scope": "Bounded representative experiment executed; does not claim single-day superiority"
+    },
+    "AC-Q06": {
+      "status": "DEFERRED",
+      "scope": "Coverage policy DRAFT; no production denominator change"
+    },
+    "AC-Q07": {
+      "status": "PASS",
+      "scope": "BNW field checks, native recheck, full-history research sensitivity and regime comparison"
+    },
+    "AC-Q08": {
+      "status": "PASS",
+      "scope": "Options assessed without basis mixing; treatment pending approval"
+    },
+    "AC-Q09": {
+      "status": "DEFERRED",
+      "scope": "Quarantine proposal only, no production application"
+    },
+    "AC-Q10": {
+      "status": "BLOCKED",
+      "scope": "Production gate policy not approved; no modification permitted"
+    },
+    "AC-Q11": {
+      "status": "PASS",
+      "scope": "Raw/active/candidate checksums and existing-source preservation"
+    },
+    "AC-Q12": {
+      "status": "PASS",
+      "scope": "No fabricated financial input; research omission/bounds labelled"
+    },
+    "AC-Q13": {
+      "status": "DEFERRED",
+      "scope": "BNW and breadth identification bounds completed; full Task 10 comparative candidates not authorized"
+    },
+    "AC-Q14": {
+      "status": "PASS",
+      "scope": "100 regression/unit/integration tests; not production acceptance"
+    },
+    "AC-Q15": {
+      "status": "BLOCKED",
+      "scope": "No approved resolution of BNW/all remaining EMPTY; no publication candidate built"
+    },
+    "AC-Q16": {
+      "status": "PASS",
+      "scope": "Explicit BLOCKED production publication, active remains 2026-11-17; no UP_TO_DATE claim"
+    }
+  },
+  "tests": {
+    "status": "PASS",
+    "tests_run": 100,
+    "failures": 0,
+    "errors": 0,
+    "modules": [
+      "tests.test_eod_recovery",
+      "tests.test_daily_ohlcv_sync",
+      "tests.test_eod_history",
+      "tests.test_eod_preview",
+      "tests.test_market_regime",
+      "tests.test_dashboard_data",
+      "tests.test_react_dashboard_data",
+      "tests.test_eod_quality_audit"
+    ]
+  },
+  "production_policy_approved": false,
+  "quality_gate_changed": false,
+  "publication_attempted": false,
+  "new_files": [
+    "src/eod_sync/quality_audit.py",
+    "scripts/audit_eod_phase1b.py",
+    "scripts/fetch_eod_quality_sources.py",
+    "tests/test_eod_quality_audit.py",
+    "report/eod_quality_phase1b_20261125/ (reports, diagnostic CSV/JSON, research output, finalize script)"
+  ],
+  "existing_source_files_modified": []
+}

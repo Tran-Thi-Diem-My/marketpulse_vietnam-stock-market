@@ -1,0 +1,635 @@
+{
+  "status": "PASS",
+  "priority": "VERY_HIGH",
+  "quarantine_registry_path": "data/eod_sync/evidence/approved_quarantine_registry.json",
+  "quarantined_event": {
+    "board": "UPCOM",
+    "symbol": "BNW",
+    "trading_date": "2026-04-14",
+    "quarantine_scope": "STOCK_DAY",
+    "affected_fields": [
+      "close",
+      "high",
+      "low",
+      "open",
+      "value",
+      "volume"
+    ],
+    "original_values": {
+      "open": 17295.6,
+      "high": 17089.862,
+      "low": 16705.82,
+      "close": 16897.841,
+      "volume": 200.0,
+      "value": 3379568.2
+    },
+    "evidence_reference": "data/eod_sync/provisional/releases/prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f/processed/market_ohlcv_full.csv",
+    "source_sha256": "6a6037eea9a44921768c5aa95a13256086caf04221176a8420ee14acc2934033",
+    "violated_rule": "INVALID_OHLC_ENVELOPE",
+    "allowed_indicator_usage": [],
+    "prohibited_indicator_usage": [
+      "net_breadth_pct",
+      "median_return_pct",
+      "ew_return_pct",
+      "ad_ratio",
+      "avg_absolute_return_pct",
+      "return_dispersion_pct",
+      "up_down_value_ratio",
+      "net_breadth_ma5",
+      "ad_line",
+      "market_regime",
+      "OHLC_CANDLE"
+    ],
+    "policy_version": "EOD_QUALITY_1C_V1",
+    "approval_status": "USER_APPROVED",
+    "resolution_status": "OPEN",
+    "detected_at": "2026-11-28T07:20:52.681210+00:00",
+    "last_verified_at": "2026-11-28T07:20:52.681210+00:00",
+    "reason_code": "SOURCE_VALIDATION_FAILURE",
+    "scope_of_impact": "Stock-day, board+ALL, downstream historical dependencies",
+    "supersedes": null,
+    "price_basis": "SSI_ADJUSTED",
+    "quarantine_id": "302bb3b81476a248dde4a104",
+    "approved_by": "USER_PRIORITY_1_APPROVAL_2026-11-28",
+    "approved_at": "2026-11-28T07:20:52.681210+00:00"
+  },
+  "raw_rows_before": 236043,
+  "analytical_rows_after_quarantine": 236042,
+  "removed_rows_count": 1,
+  "impact_250_historical_sessions_through_2026_11_17": {
+    "sessions_evaluated": 250,
+    "board_sessions_evaluated": 1000,
+    "metric_differences": 336,
+    "affected_board_dates": 300,
+    "affected_boards": [
+      "ALL",
+      "UPCOM"
+    ],
+    "changed_metrics": [
+      "ad_line",
+      "ad_ratio",
+      "avg_absolute_return_pct",
+      "coverage_pct",
+      "ew_return_pct",
+      "n_total",
+      "n_up",
+      "n_valid",
+      "net_advance",
+      "net_breadth_ma5",
+      "net_breadth_pct",
+      "net_trading_value_share",
+      "return_dispersion_pct",
+      "up_down_value_ratio",
+      "up_value"
+    ],
+    "changes_by_metric": {
+      "ad_line": 300,
+      "ad_ratio": 2,
+      "avg_absolute_return_pct": 2,
+      "coverage_pct": 2,
+      "ew_return_pct": 2,
+      "n_total": 2,
+      "n_up": 2,
+      "n_valid": 2,
+      "net_advance": 2,
+      "net_breadth_ma5": 10,
+      "net_breadth_pct": 2,
+      "net_trading_value_share": 2,
+      "return_dispersion_pct": 2,
+      "up_down_value_ratio": 2,
+      "up_value": 2
+    },
+    "regime_label_changes": 0,
+    "classification_reason_changes": 0,
+    "origin_day_2026_04_14_changes": [
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "n_total",
+        "before": 926.0,
+        "after": 925.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "n_total",
+        "before": 330.0,
+        "after": 329.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "n_valid",
+        "before": 911.0,
+        "after": 910.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "n_valid",
+        "before": 323.0,
+        "after": 322.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "n_up",
+        "before": 394.0,
+        "after": 393.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "n_up",
+        "before": 145.0,
+        "after": 144.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_advance",
+        "before": 89.0,
+        "after": 88.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_advance",
+        "before": 48.0,
+        "after": 47.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_pct",
+        "before": 9.769484083424809,
+        "after": 9.670329670329672,
+        "delta": -0.09915441309513717
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_pct",
+        "before": 14.860681114551083,
+        "after": 14.596273291925465,
+        "delta": -0.2644078226256177
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "ew_return_pct",
+        "before": 0.26618002195389684,
+        "after": 0.263945054945055,
+        "delta": -0.0022349670088418483
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "ew_return_pct",
+        "before": 0.35526315789473684,
+        "after": 0.34922360248447204,
+        "delta": -0.006039555410264796
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_ratio",
+        "before": 1.2918032786885245,
+        "after": 1.2885245901639344,
+        "delta": -0.003278688524590123
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_ratio",
+        "before": 1.4948453608247423,
+        "after": 1.4845360824742269,
+        "delta": -0.010309278350515427
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "avg_absolute_return_pct",
+        "before": 1.9664873765093305,
+        "after": 1.9661208791208793,
+        "delta": -0.0003664973884511813
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "avg_absolute_return_pct",
+        "before": 3.0491950464396287,
+        "after": 3.0515217391304343,
+        "delta": 0.002326692690805654
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "return_dispersion_pct",
+        "before": 3.6901447510535696,
+        "after": 3.691555456618352,
+        "delta": 0.0014107055647825106
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "return_dispersion_pct",
+        "before": 5.332836376282028,
+        "after": 5.340007707528291,
+        "delta": 0.007171331246262902
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "up_value",
+        "before": 15025276460000.0,
+        "after": 15025272940000.0,
+        "delta": -3520000.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "up_value",
+        "before": 316613340000.0,
+        "after": 316609820000.0,
+        "delta": -3520000.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "up_down_value_ratio",
+        "before": 2.4147277444683666,
+        "after": 2.4147271787655202,
+        "delta": -5.657028463446068e-07
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "up_down_value_ratio",
+        "before": 1.9321530405778982,
+        "after": 1.9321315595540638,
+        "delta": -2.1481023834368784e-05
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_trading_value_share",
+        "before": 40.22473104282655,
+        "after": 40.22472142824802,
+        "delta": -9.614578530658946e-06
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_trading_value_share",
+        "before": 30.40760236542136,
+        "after": 30.40711470806898,
+        "delta": -0.0004876573523802108
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "coverage_pct",
+        "before": 98.38012958963283,
+        "after": 98.37837837837839,
+        "delta": -0.0017512112544437741
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "coverage_pct",
+        "before": 97.87878787878788,
+        "after": 97.87234042553192,
+        "delta": -0.006447453255958635
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_ma5",
+        "before": 10.93294847733008,
+        "after": 10.91311759471105,
+        "delta": -0.01983088261902921
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_ma5",
+        "before": 12.27336823266067,
+        "after": 12.220486668135546,
+        "delta": -0.0528815645251246
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_line",
+        "before": -650.0,
+        "after": -651.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_line",
+        "before": 2108.0,
+        "after": 2107.0,
+        "delta": -1.0
+      }
+    ]
+  },
+  "impact_257_all_sessions_through_2026_11_27": {
+    "sessions_evaluated": 257,
+    "board_sessions_evaluated": 1028,
+    "metric_differences": 350,
+    "affected_board_dates": 314,
+    "affected_boards": [
+      "ALL",
+      "UPCOM"
+    ],
+    "changed_metrics": [
+      "ad_line",
+      "ad_ratio",
+      "avg_absolute_return_pct",
+      "coverage_pct",
+      "ew_return_pct",
+      "n_total",
+      "n_up",
+      "n_valid",
+      "net_advance",
+      "net_breadth_ma5",
+      "net_breadth_pct",
+      "net_trading_value_share",
+      "return_dispersion_pct",
+      "up_down_value_ratio",
+      "up_value"
+    ],
+    "changes_by_metric": {
+      "ad_line": 314,
+      "ad_ratio": 2,
+      "avg_absolute_return_pct": 2,
+      "coverage_pct": 2,
+      "ew_return_pct": 2,
+      "n_total": 2,
+      "n_up": 2,
+      "n_valid": 2,
+      "net_advance": 2,
+      "net_breadth_ma5": 10,
+      "net_breadth_pct": 2,
+      "net_trading_value_share": 2,
+      "return_dispersion_pct": 2,
+      "up_down_value_ratio": 2,
+      "up_value": 2
+    },
+    "regime_label_changes": 0,
+    "classification_reason_changes": 0,
+    "origin_day_2026_04_14_changes": [
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "n_total",
+        "before": 926.0,
+        "after": 925.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "n_total",
+        "before": 330.0,
+        "after": 329.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "n_valid",
+        "before": 911.0,
+        "after": 910.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "n_valid",
+        "before": 323.0,
+        "after": 322.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "n_up",
+        "before": 394.0,
+        "after": 393.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "n_up",
+        "before": 145.0,
+        "after": 144.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_advance",
+        "before": 89.0,
+        "after": 88.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_advance",
+        "before": 48.0,
+        "after": 47.0,
+        "delta": -1.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_pct",
+        "before": 9.769484083424809,
+        "after": 9.670329670329672,
+        "delta": -0.09915441309513717
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_pct",
+        "before": 14.860681114551083,
+        "after": 14.596273291925465,
+        "delta": -0.2644078226256177
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "ew_return_pct",
+        "before": 0.26618002195389684,
+        "after": 0.263945054945055,
+        "delta": -0.0022349670088418483
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "ew_return_pct",
+        "before": 0.35526315789473684,
+        "after": 0.34922360248447204,
+        "delta": -0.006039555410264796
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_ratio",
+        "before": 1.2918032786885245,
+        "after": 1.2885245901639344,
+        "delta": -0.003278688524590123
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_ratio",
+        "before": 1.4948453608247423,
+        "after": 1.4845360824742269,
+        "delta": -0.010309278350515427
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "avg_absolute_return_pct",
+        "before": 1.9664873765093305,
+        "after": 1.9661208791208793,
+        "delta": -0.0003664973884511813
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "avg_absolute_return_pct",
+        "before": 3.0491950464396287,
+        "after": 3.0515217391304343,
+        "delta": 0.002326692690805654
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "return_dispersion_pct",
+        "before": 3.6901447510535696,
+        "after": 3.691555456618352,
+        "delta": 0.0014107055647825106
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "return_dispersion_pct",
+        "before": 5.332836376282028,
+        "after": 5.340007707528291,
+        "delta": 0.007171331246262902
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "up_value",
+        "before": 15025276460000.0,
+        "after": 15025272940000.0,
+        "delta": -3520000.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "up_value",
+        "before": 316613340000.0,
+        "after": 316609820000.0,
+        "delta": -3520000.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "up_down_value_ratio",
+        "before": 2.4147277444683666,
+        "after": 2.4147271787655202,
+        "delta": -5.657028463446068e-07
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "up_down_value_ratio",
+        "before": 1.9321530405778982,
+        "after": 1.9321315595540638,
+        "delta": -2.1481023834368784e-05
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_trading_value_share",
+        "before": 40.22473104282655,
+        "after": 40.22472142824802,
+        "delta": -9.614578530658946e-06
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_trading_value_share",
+        "before": 30.40760236542136,
+        "after": 30.40711470806898,
+        "delta": -0.0004876573523802108
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "coverage_pct",
+        "before": 98.38012958963283,
+        "after": 98.37837837837839,
+        "delta": -0.0017512112544437741
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "coverage_pct",
+        "before": 97.87878787878788,
+        "after": 97.87234042553192,
+        "delta": -0.006447453255958635
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_ma5",
+        "before": 10.93294847733008,
+        "after": 10.91311759471105,
+        "delta": -0.01983088261902921
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "net_breadth_ma5",
+        "before": 12.27336823266067,
+        "after": 12.220486668135546,
+        "delta": -0.0528815645251246
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_line",
+        "before": -650.0,
+        "after": -651.0,
+        "delta": -1.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-04-14",
+        "metric": "ad_line",
+        "before": 2108.0,
+        "after": 2107.0,
+        "delta": -1.0
+      }
+    ]
+  }
+}

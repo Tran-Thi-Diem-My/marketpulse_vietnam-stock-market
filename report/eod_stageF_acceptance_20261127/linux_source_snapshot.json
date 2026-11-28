@@ -1,0 +1,323 @@
+{
+  "base_main": "3a7900ae765a8c660744ede8c41942ef938077ba",
+  "scope": "Isolated acceptance branch, includes earlier locally tested source dependencies; no production rollout",
+  "credential_scan": "PASS",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "9b933d226c2afddffbbe3027019fbdfebea41cfc634d6dc5089f681061654cde"
+    },
+    {
+      "path": ".github/workflows/stage_f_acceptance.yml",
+      "sha256": "46e47c6edc2924783b3cfa3507b2d9909d1b26a0b837a8afa0329f798c49f0ac"
+    },
+    {
+      "path": "configs/stock_breadth_quality_monitor.json",
+      "sha256": "322c8c2e08684d17b37315cb2e93594443593bb62950758f0a5e568bf2e5b07e"
+    },
+    {
+      "path": "configs/stock_breadth_trial_50_staged.json",
+      "sha256": "409827c782a6a91f7a2a893479d9149779ac0e20eda2b5fac53c6bb50a939a08"
+    },
+    {
+      "path": "Dashboard/package.json",
+      "sha256": "e50e12331a5066d553c3d1b57d556cd475e5f1ebee8ada918d170fad0066db1a"
+    },
+    {
+      "path": "Dashboard/playwright.config.ts",
+      "sha256": "615c8b726208e73e680865adaab776499b13c034da1e9880c2761b7fafff054b"
+    },
+    {
+      "path": "Dashboard/regimeExplainability.ts",
+      "sha256": "9705319ae2801189e147696d908795cc0fec3f2722131d6f46ae82fec5c82951"
+    },
+    {
+      "path": "Dashboard/src/components/BenchmarkUnavailable.tsx",
+      "sha256": "4ed1cf818fd6794e51644125aa712b2383408f0f7d97a81f0c2dde8b69630779"
+    },
+    {
+      "path": "Dashboard/src/components/EodPreviewNotice.tsx",
+      "sha256": "6727ad16bcb62fd84988be4a3a5f3b76f22454bb67be59df673ba51c7003cdcf"
+    },
+    {
+      "path": "Dashboard/src/components/HeaderBar.tsx",
+      "sha256": "6b24df78015de6a0b072a6f76beab04415cf8e9ba014446bf2bee4dfb9f00753"
+    },
+    {
+      "path": "Dashboard/src/components/ProvisionalAnalyticsPanel.tsx",
+      "sha256": "475394f92b8d8c0675a870279f9c39af499c4bd2b7126f7dd1721d916ab58bf5"
+    },
+    {
+      "path": "Dashboard/src/components/Sidebar.tsx",
+      "sha256": "b8cf4c1fdf13c91d41dad987157a48cc944cd273a34fee78441bf97cfe0a962f"
+    },
+    {
+      "path": "Dashboard/src/components/TopMetricsRow.tsx",
+      "sha256": "c25a27879cbb6358dd7eb3368574496f981a0245eea3a559a51e557be06b9938"
+    },
+    {
+      "path": "Dashboard/src/components/views/MarketAnalysisView.tsx",
+      "sha256": "a66fb5b34debbce66b08af2c44c1ef4b6c4e98d47c6e848fa72b990543678c99"
+    },
+    {
+      "path": "Dashboard/src/components/views/MarketOverviewView.tsx",
+      "sha256": "612e6068ccfd1296de56e8a264cadd7b8b31f65a2bbd39769eac52239ad74411"
+    },
+    {
+      "path": "Dashboard/src/components/views/RegimeExplainabilityView.tsx",
+      "sha256": "071aa539267663c22de3c30e64ae4c4f1ba1f29887b1a558f0a4a249e171764e"
+    },
+    {
+      "path": "Dashboard/src/lib/methodologyContent.ts",
+      "sha256": "050172b70030ccfbcf7015d272492b0d65ceadef5a903123e5b579d2bcfbe94b"
+    },
+    {
+      "path": "Dashboard/src/types/regimeEvidence.ts",
+      "sha256": "4f54ae356f3b104127b0d6e112c674a17519deed693e2aea2aac90504c247140"
+    },
+    {
+      "path": "Dashboard/tests/browser/dashboard.spec.ts",
+      "sha256": "8b74590491dbf1309e40e050e34d07d4c7231febb0b19612f4006c3c7fa4ce0e"
+    },
+    {
+      "path": "Dashboard/tests/browser/eodPreview.spec.ts",
+      "sha256": "45aab7c7eb6284e4d9c7ecbf18c3fe0e63b73350423d1ae0cb991243ab3a8af6"
+    },
+    {
+      "path": "Dashboard/tests/browser/newsImages.spec.ts",
+      "sha256": "ea91e79ac59ecc8eff8cc347a6d0c7ce30123269f049c9c71aff0cb7531c9c12"
+    },
+    {
+      "path": "Dashboard/tests/browser/provisionalAnalytics.spec.ts",
+      "sha256": "adebfe2ca5f6f87b6fc8344b5eb3d6d3758ca79fdf63e28d6cf1782c13c2cb88"
+    },
+    {
+      "path": "Dashboard/tests/browser/regimeExplainability.spec.ts",
+      "sha256": "e3d16620456baec5c426ea4d5f1fb3c86bf5407be3166f30fdecebafe5c9993d"
+    },
+    {
+      "path": "Dashboard/tests/browser/regimeReference.spec.ts",
+      "sha256": "8cf1305ddc2acfe7bb46403d093f0fa7263e9784f4ef18506f9a2669d936937d"
+    },
+    {
+      "path": "Dashboard/tests/regimeExplainability.test.ts",
+      "sha256": "228a9953ae200959c6349a3bb5e235c3d0d7337e025f43e2af391697d127dc0e"
+    },
+    {
+      "path": "docs/dashboard_eod_intraday.md",
+      "sha256": "ba6618f3687f6ed79015705986cad1682a3e8d7123a76b57a08fe38cbacaf6bc"
+    },
+    {
+      "path": "docs/data_dictionary.md",
+      "sha256": "ac6281f540ee7fa7fba599d6c333feb78ed6cb548dfbfe04bcadb50f1724ee7b"
+    },
+    {
+      "path": "docs/eod_cloud_storage.md",
+      "sha256": "696774ddbf6d2bf707bcb2b73c376df467b72b85ac1cd6a67a795083164b15bb"
+    },
+    {
+      "path": "docs/eod_operations.md",
+      "sha256": "97f5460b5f51a24ed941d04ce4851b013070144836d037678022a70a02d7f3bd"
+    },
+    {
+      "path": "docs/eod_quality_policies.md",
+      "sha256": "4b685641bc6ea4db70f6d98bcd20d3260bf832bf1f2d14c5192eeaa7cf189b79"
+    },
+    {
+      "path": "docs/github_actions_daily_eod.md",
+      "sha256": "1cc1a02cb4776d59b78ee90ef9c334c9bb0d54e7b4ba325be9597a009b269d02"
+    },
+    {
+      "path": "docs/market_regime_explainability.md",
+      "sha256": "2184923695afea2d3e65b1571620a3fe3fb4aeef33ce06c424c2998c73896281"
+    },
+    {
+      "path": "docs/market_regime_rules.md",
+      "sha256": "8542fb51586773f765eee23b4aeebc07aee0ccd7a22e43a2c23ffea7b954ece1"
+    },
+    {
+      "path": "docs/stock_pipeline_timing.md",
+      "sha256": "a177349188eb4e4cf24e9a39f0a6896838c5c58d3c5b24cb3f15c4f180b2e4cb"
+    },
+    {
+      "path": "docs/stock_trial_50_preparation.md",
+      "sha256": "d204ca5562425405998e25178a948f27a8a995c37f76c2aca639a5d63dc310f7"
+    },
+    {
+      "path": "docs/system_architecture.md",
+      "sha256": "4e5f7b2ebc642b75ce28465df664c55f934eec9ec974f602c0858dcb51c237d9"
+    },
+    {
+      "path": "README.md",
+      "sha256": "36eed23dbc1cb93380e4e88944046b3ca3ee629abeba48397f18457dff445aa2"
+    },
+    {
+      "path": "report/vn100_vndirect_20261120/constituents_and_candidate50.json",
+      "sha256": "a57e37efeefb33303e48220578f4bc7cd9970e0a94c7a0b24dcf2c4f1cf364cd"
+    },
+    {
+      "path": "requirements-eod-lock.txt",
+      "sha256": "6dfb51d5be46f3b9589abc666669f876d289cc5bb2a074f493c6ad309f2a03b7"
+    },
+    {
+      "path": "scripts/audit_market_regime.py",
+      "sha256": "e206a38cc2b9cf4254dd451384c3fac43d1c89656d3c08bef8f6a0daea443b64"
+    },
+    {
+      "path": "scripts/audit_stock50_offline.py",
+      "sha256": "84938cec07435375d554903c8663c296a0b6b72000054e7811523b2ff4934834"
+    },
+    {
+      "path": "scripts/benchmark_queued_stock_trial.py",
+      "sha256": "d14def71be488a969998873f18019af766ba443fa74800bb1a6b8cf2f0ac975b"
+    },
+    {
+      "path": "scripts/build_market_regimes.py",
+      "sha256": "3ba2f48c9eac7b26dd75f7d031b4b46299d5dba1a4a302106916bcd7bfc83ea9"
+    },
+    {
+      "path": "scripts/cloud_eod_runner.py",
+      "sha256": "936771e138688ecfb416f031de69f5abec0d936485b350a29d58c2e8826ab3f5"
+    },
+    {
+      "path": "scripts/diagnose_stock_trial_latency.py",
+      "sha256": "fd4eab1552015c3cb40db7edd88d67b93480984a50638a197ace26099ce78a4e"
+    },
+    {
+      "path": "scripts/export_react_dashboard.py",
+      "sha256": "910947a7694f3bde70dd700bc4e9aac5ad77766ec7052e5291f76601855e553c"
+    },
+    {
+      "path": "scripts/export_regime_explainability.py",
+      "sha256": "72b149ed8e6c7ca374cdcea818443b08036d6e10865c06353f7e007411d8b153"
+    },
+    {
+      "path": "scripts/export_stock_technical.py",
+      "sha256": "1516b263ee6aa007ca6c088af62dc83d1f3c730b25791d8ed8f0e3e926c5f052"
+    },
+    {
+      "path": "scripts/fetch_eod_quality_sources.py",
+      "sha256": "b9e77b23153a2a08f3791a23d93f7c8864d1849e3993ec45ae87014bdff9cc21"
+    },
+    {
+      "path": "scripts/finalize_stage_f_acceptance.py",
+      "sha256": "c5f30a94a4695d38c35c1dd4a0bfa9f3e6896f126c869d2f8fce5fb5ad5677d6"
+    },
+    {
+      "path": "scripts/monitor_stock_trial_quality.py",
+      "sha256": "a464c2e48bb48026bce0a816ea190a3046ecf2aeae5e1265692f0bc10d05f8f3"
+    },
+    {
+      "path": "scripts/prepare_eod_storage.py",
+      "sha256": "29e1fe47789c22595d8236ccfebaef4a7a06eb9ad6846379c52854a12c6feab0"
+    },
+    {
+      "path": "scripts/probe_storage_pricing.py",
+      "sha256": "b58769d97851b74788b91ed939924fc38dc7348aba9718341934d98985be540d"
+    },
+    {
+      "path": "scripts/report_stock50_preparation.py",
+      "sha256": "70535293ef910e76b708a410112f2d642432e0f33a6d67cc6be2e1f26a0e1ed9"
+    },
+    {
+      "path": "scripts/review_market_regimes.py",
+      "sha256": "b4ef409a120e78ffd33aa621efc84fa84649b75760a88c1267f23f15684eef7f"
+    },
+    {
+      "path": "scripts/run_stage_f_acceptance.py",
+      "sha256": "d7e75fde3634ad902a0bcb81a7c73e482eefc47a0cd3b98151381dd00a33c1a5"
+    },
+    {
+      "path": "scripts/run_stock_trial.py",
+      "sha256": "57dd38fb00914ba6553edc5238725f221e91a7baeb41cf7da86ef6b7b15b149a"
+    },
+    {
+      "path": "scripts/sync_cloud_to_dashboard.py",
+      "sha256": "d846cdbf0a7deeeeb9d4047ec97ea0efb592226d902bc0df9ca71b65eb8cbb0b"
+    },
+    {
+      "path": "scripts/validate_market_regimes.py",
+      "sha256": "af429c61cb737101b50a444d76642fdaed58557df0d62a86408be29e5ac0b55f"
+    },
+    {
+      "path": "scripts/validate_regime_explainability.py",
+      "sha256": "099a6e4a4208d324b1844c6deb9fa73231c3573b5959a7b78750150f2989b6a3"
+    },
+    {
+      "path": "scripts/validate_stored_indicators.py",
+      "sha256": "93745f97fa0045dbfe827160011d23a7ee8291f49ae1c4dbfc5d5bb11459b358"
+    },
+    {
+      "path": "scripts/verify_stage_f_real_data.py",
+      "sha256": "1ba67d1e58a1b6c87cc02a2dd4ea61744e3b534ef4a65c6b05e1a2afc64c6fef"
+    },
+    {
+      "path": "scripts/verify_stock50_ssi.py",
+      "sha256": "c6135d963323f6c582230b192c31923dd9cfedc2c2a41c86637d6ad98bde2823"
+    },
+    {
+      "path": "src/eod_preview.py",
+      "sha256": "e703aa15d370b329ad7f697e9e52cbc85b22dfb4be349409306d596c14f1923f"
+    },
+    {
+      "path": "src/eod_sync/storage_artifacts.py",
+      "sha256": "ed316987ca834cfc82de18d057c03c4fc4add4b69d4629d0a7946ef8dc4ebf10"
+    },
+    {
+      "path": "src/intraday/queued_transport.py",
+      "sha256": "36e87cb674ead848d3881ac9935e8f93fcfffdfa54fe2ef4fc697baba7bf56b7"
+    },
+    {
+      "path": "src/intraday/stock_pilot_collector.py",
+      "sha256": "d6634e86b6b29b489100074dfe10523b086ef93ede9f0b16bc8a2d6ddaeecfda"
+    },
+    {
+      "path": "src/intraday/timed_trial.py",
+      "sha256": "aff1c89fcfc94742d16c4d761738cac312b238eb5599ac8619a6c7661ad7ed89"
+    },
+    {
+      "path": "src/intraday/trial_readiness.py",
+      "sha256": "bab3e67d0cd203f2099edeebbacb7f7099d2df4291a675bcbc21a986e2e73310"
+    },
+    {
+      "path": "src/market_regime_classifier.py",
+      "sha256": "a52e469d66b56aa6601c477e2ba56fb6c214e7e0b8774bdff34863675dd22753"
+    },
+    {
+      "path": "src/react_dashboard_data.py",
+      "sha256": "a5d5c5464f1f8e937c3d038cfb352d656d3d372c930cf8da625f074659afcf24"
+    },
+    {
+      "path": "src/regime_case_studies.py",
+      "sha256": "5f2d98728d4e850773125b17619c1a078ac837e14abf3db20f08df3d31297258"
+    },
+    {
+      "path": "src/regime_explainability.py",
+      "sha256": "53c9292f6d5f359558cedbec55024ea49e7bd920d2dda98cefaa82d479b7b0b9"
+    },
+    {
+      "path": "tests/test_cloud_consumer_safety.py",
+      "sha256": "55d15136574c4a31c23c5d20fddd6a5470725bac062077637035af1e9a25c849"
+    },
+    {
+      "path": "tests/test_eod_preview.py",
+      "sha256": "0390cb4191897fad54f690e1b43cc3a5aacc948768d3f2b4b7bb9be6ba286491"
+    },
+    {
+      "path": "tests/test_market_regime.py",
+      "sha256": "4a823ce9a737cafc78480700c88e56c21668fce7534a556d979f75dd0e225965"
+    },
+    {
+      "path": "tests/test_regime_explainability.py",
+      "sha256": "4b58ff040d4b4ab18d178ad2ce632305514a3e69cc123ca75a86f24d972e2dfe"
+    },
+    {
+      "path": "tests/test_timed_trial.py",
+      "sha256": "ff6cc5027e8afddc0c0aabed665f63f129290fd436d172cfbc5a73879dbd08f6"
+    },
+    {
+      "path": "tests/test_trial_readiness.py",
+      "sha256": "e6e7b7d38ac67f2b13690d1ffee728710241ea5923eacf1980e6b4e94c9e0727"
+    }
+  ]
+}

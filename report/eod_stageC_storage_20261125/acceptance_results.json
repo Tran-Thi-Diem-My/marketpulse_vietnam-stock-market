@@ -1,0 +1,323 @@
+{
+  "checked_at_utc": "2026-11-25T16:00:01.223247+00:00",
+  "status": "PARTIAL_PENDING_CLOUD_APPROVAL",
+  "local_implementation": "PASS",
+  "production_cloud_acceptance": "NOT_COMPLETE",
+  "criteria": {
+    "AC-S01": {
+      "local": "PASS",
+      "cloud": "PENDING_APPROVAL_AND_ACCOUNT",
+      "evidence": [
+        "configs/eod_storage.example.json",
+        "infra/eod_storage_bucket.cfn.json",
+        "cost_model.json"
+      ]
+    },
+    "AC-S02": {
+      "local": "PASS",
+      "cloud": "NOT_RUN",
+      "evidence": [
+        "local_migration_result.json",
+        "local_replay_log.txt"
+      ],
+      "limitation": "Clean local data runtime with curated existing code checkout; GitHub Linux acceptance belongs to Stage D"
+    },
+    "AC-S03": {
+      "local": "PASS",
+      "cloud": "NOT_RUN",
+      "evidence": [
+        "bootstrap_plan.json",
+        "local_migration_result.json",
+        "preservation_checks.json"
+      ]
+    },
+    "AC-S04": {
+      "local": "PASS",
+      "cloud": "NOT_RUN",
+      "evidence": [
+        "local_migration_result.json",
+        "python_tests.txt"
+      ],
+      "limitation": "On-disk mirror reopened in another process; no claim about actual S3 durability"
+    },
+    "AC-S05": {
+      "local": "PASS",
+      "cloud": "NOT_RUN",
+      "evidence": [
+        "local_migration_result.json",
+        "python_tests.txt"
+      ]
+    },
+    "AC-S06": {
+      "local": "PASS",
+      "cloud": "NOT_RUN",
+      "evidence": [
+        "python_tests.txt"
+      ],
+      "limitation": "Local writer race and real SDK Stubber; no actual S3 race yet"
+    },
+    "AC-S07": {
+      "local": "PASS",
+      "cloud": "NOT_RUN",
+      "evidence": [
+        "python_tests.txt"
+      ]
+    },
+    "AC-S08": {
+      "local": "PASS",
+      "cloud": "NO_UPLOAD_PERFORMED_RIGHTS_CONFIRMATION_PENDING",
+      "evidence": [
+        "preservation_checks.json",
+        "configs/eod_storage.example.json"
+      ]
+    }
+  },
+  "python": {
+    "status": "PASS",
+    "tests_run": 195,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "modules": {
+      "tests.test_daily_ohlcv_sync": 28,
+      "tests.test_eod_recovery": 8,
+      "tests.test_eod_quality_audit": 11,
+      "tests.test_scoped_quality": 29,
+      "tests.test_eod_preview": 8,
+      "tests.test_eod_history": 8,
+      "tests.test_market_regime": 22,
+      "tests.test_dashboard_data": 7,
+      "tests.test_react_dashboard_data": 16,
+      "tests.test_vnindex_websocket": 19,
+      "tests.test_stock_technical": 8,
+      "tests.test_eod_object_storage": 31
+    },
+    "baseline_ids_checked": 56,
+    "baseline_ids_missing": []
+  },
+  "node_tests_pass": true,
+  "clean_runtime_financial_replay": {
+    "exit_code": 2,
+    "status": {
+      "status": "PARTIAL",
+      "started_at": "2026-11-25T22:30:00+07:00",
+      "latest_synced_trading_date": "2026-11-17",
+      "latest_available_trading_date": "2026-11-25",
+      "latest_expected_trading_date": "2026-11-25",
+      "api_health": "OFFLINE_REPLAY",
+      "timing": {
+        "timezone": "Asia/Ho_Chi_Minh",
+        "trigger_time_vn": "2026-11-25T22:30:00+07:00",
+        "current_date_vn": "2026-11-25",
+        "current_day_calendar_status": "TRADING_DAY",
+        "current_session_state": "CLOSED_EOD_READY",
+        "session_cutoff_vietnam": "15:05",
+        "eod_ready_time_vietnam": "16:30",
+        "expected_eod_trading_date": "2026-11-25",
+        "backfill_eligible_through": "2026-11-25",
+        "backfill_eligible": true,
+        "data_readiness": "READY",
+        "scheduled_mode": false
+      },
+      "update_plan": {
+        "action": "OFFLINE_REPLAY",
+        "target_sessions": [],
+        "missing_latest_sessions": [],
+        "missing_mid_series_sessions": [],
+        "partial_sessions": [],
+        "incomplete_board_sessions": {},
+        "retryable_validation_failed_sessions": [],
+        "deferred_retry_sessions": [],
+        "unpublished_ready_sessions": []
+      },
+      "run": "data/eod_sync/runs/policy1c_20261125T110738Z_storage_replay_1f2f02",
+      "operational_status": "PARTIAL",
+      "publication_status": "PROVISIONAL",
+      "policy_version": "EOD_QUALITY_1C_V1",
+      "provisional_eligible": true,
+      "availability_counts": {
+        "VALID": 4344,
+        "EMPTY_UNRESOLVED": 3247
+      },
+      "scoped_publication_counts": {
+        "PROVISIONAL": 140,
+        "BLOCKED": 60
+      },
+      "coverage": [
+        {
+          "board": "HNX",
+          "trading_date": "2026-11-18",
+          "eligible": 299,
+          "valid_prices": 190,
+          "explicit_no_trade": 0,
+          "unresolved": 109,
+          "price_coverage_pct": 63.5452
+        },
+        {
+          "board": "HNX",
+          "trading_date": "2026-11-19",
+          "eligible": 299,
+          "valid_prices": 186,
+          "explicit_no_trade": 0,
+          "unresolved": 113,
+          "price_coverage_pct": 62.2074
+        },
+        {
+          "board": "HNX",
+          "trading_date": "2026-11-20",
+          "eligible": 299,
+          "valid_prices": 184,
+          "explicit_no_trade": 0,
+          "unresolved": 115,
+          "price_coverage_pct": 61.5385
+        },
+        {
+          "board": "HNX",
+          "trading_date": "2026-11-23",
+          "eligible": 299,
+          "valid_prices": 183,
+          "explicit_no_trade": 0,
+          "unresolved": 116,
+          "price_coverage_pct": 61.204
+        },
+        {
+          "board": "HNX",
+          "trading_date": "2026-11-25",
+          "eligible": 299,
+          "valid_prices": 199,
+          "explicit_no_trade": 0,
+          "unresolved": 100,
+          "price_coverage_pct": 66.5552
+        },
+        {
+          "board": "HOSE",
+          "trading_date": "2026-11-18",
+          "eligible": 410,
+          "valid_prices": 385,
+          "explicit_no_trade": 0,
+          "unresolved": 25,
+          "price_coverage_pct": 93.9024
+        },
+        {
+          "board": "HOSE",
+          "trading_date": "2026-11-19",
+          "eligible": 410,
+          "valid_prices": 379,
+          "explicit_no_trade": 0,
+          "unresolved": 31,
+          "price_coverage_pct": 92.439
+        },
+        {
+          "board": "HOSE",
+          "trading_date": "2026-11-20",
+          "eligible": 412,
+          "valid_prices": 380,
+          "explicit_no_trade": 0,
+          "unresolved": 32,
+          "price_coverage_pct": 92.233
+        },
+        {
+          "board": "HOSE",
+          "trading_date": "2026-11-23",
+          "eligible": 412,
+          "valid_prices": 368,
+          "explicit_no_trade": 0,
+          "unresolved": 44,
+          "price_coverage_pct": 89.3204
+        },
+        {
+          "board": "HOSE",
+          "trading_date": "2026-11-25",
+          "eligible": 412,
+          "valid_prices": 380,
+          "explicit_no_trade": 0,
+          "unresolved": 32,
+          "price_coverage_pct": 92.233
+        },
+        {
+          "board": "UPCOM",
+          "trading_date": "2026-11-18",
+          "eligible": 808,
+          "valid_prices": 299,
+          "explicit_no_trade": 0,
+          "unresolved": 509,
+          "price_coverage_pct": 37.005
+        },
+        {
+          "board": "UPCOM",
+          "trading_date": "2026-11-19",
+          "eligible": 808,
+          "valid_prices": 284,
+          "explicit_no_trade": 0,
+          "unresolved": 524,
+          "price_coverage_pct": 35.1485
+        },
+        {
+          "board": "UPCOM",
+          "trading_date": "2026-11-20",
+          "eligible": 808,
+          "valid_prices": 355,
+          "explicit_no_trade": 0,
+          "unresolved": 453,
+          "price_coverage_pct": 43.9356
+        },
+        {
+          "board": "UPCOM",
+          "trading_date": "2026-11-23",
+          "eligible": 808,
+          "valid_prices": 296,
+          "explicit_no_trade": 0,
+          "unresolved": 512,
+          "price_coverage_pct": 36.6337
+        },
+        {
+          "board": "UPCOM",
+          "trading_date": "2026-11-25",
+          "eligible": 808,
+          "valid_prices": 276,
+          "explicit_no_trade": 0,
+          "unresolved": 532,
+          "price_coverage_pct": 34.1584
+        }
+      ],
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNRESOLVED_STOCK_DAYS"
+      ],
+      "candidate": "data/eod_sync/candidates/policy1c_20261125T110738Z_storage_replay_1f2f02_c1b76ab522",
+      "finished_at": "2026-11-25T22:59:40.637159+07:00"
+    },
+    "network_client_factory_called": false,
+    "checkpoint_lineage": {
+      "derived": true,
+      "reason": "LEGACY_RAW_ONLY_MANIFEST_EXPANDED_INPUT_CLOSURE",
+      "source_run": "policy1c_20261125T110738Z",
+      "source_manifest_sha256": "a340b0fcd8f11d81af5b5f9760cec57b3a5d9ebe49d488495a5387a83a4b5866",
+      "derived_manifest_sha256": "0b99c8f96fe4351a9e3c746efaa086cb5f611e3218be59f06c70ee81ac356412",
+      "added_input_sha256": {
+        "plan.json": "0219b8f01db6c07351c54099ebce0b08a75ec4feab08e0ac5321ef228526f32d",
+        "rule_config.json": "d97976282957090f01789e64d96fa48ea6d0a1cbf477a98bf76c79cadf8e57be",
+        "universe_audit.json": "1848ee760eb3b0151120d4dbc7b0d2b3e9af473685a2c6abee3f5de09db91092",
+        "universe_daily.csv": "2db66a9c93c6008dd1f705df8bd6dfba24e19aa6c84a278b5bbbadd344cf5144"
+      },
+      "source_manifest_unchanged": true
+    },
+    "financial_outputs_equal_source_provisional": true
+  },
+  "source_preservation": {
+    "status": "PASS",
+    "source_files_checked": 244,
+    "source_files_changed": [],
+    "planned_input_files_checked": 6321,
+    "planned_input_files_changed": [],
+    "original_pointers_unchanged": true,
+    "financial_rules_and_existing_collectors_unchanged": true,
+    "raw_deleted_or_modified": false,
+    "remote_storage_created": false,
+    "ssi_data_uploaded": false
+  },
+  "required_user_decision": "Approve private AWS S3 us-east-1 account/cost and confirm SSI offsite storage rights before provisioning/upload",
+  "remote_credentials_used": false,
+  "remote_data_calls_performed": false,
+  "dashboard_cloud_consumer_changed": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "files_checked": 8,
+  "mismatches": [],
+  "restore": {
+    "status": "RESTORE_VERIFIED",
+    "files_restored": 8,
+    "destination": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\.tmp\\google_drive_backup\\real_restore_c76175c5"
+  },
+  "remote_calls": false,
+  "scope": "Eight real source/config/pointer files; not full financial runtime restore"
+}

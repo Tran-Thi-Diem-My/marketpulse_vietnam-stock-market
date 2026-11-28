@@ -1,0 +1,21 @@
+{
+  "source": "saved SSI receive-time minus source-time, seconds",
+  "phase_definition": "Diagnostic split at source 14:30; not a verified exchange session flag",
+  "phases": {
+    "CONTINUOUS_OBSERVED": {
+      "count": 123942,
+      "p50": 0.591724,
+      "p95": 1.965571,
+      "p99": 27.755783,
+      "max": 51.845752
+    },
+    "CLOSING_BATCH_OBSERVED": {
+      "count": 5584,
+      "p50": 24.683738,
+      "p95": 35.194782,
+      "p99": 36.961412,
+      "max": 37.116489
+    }
+  },
+  "note": "Record all phase latency; do not exempt closing batch from quality review."
+}

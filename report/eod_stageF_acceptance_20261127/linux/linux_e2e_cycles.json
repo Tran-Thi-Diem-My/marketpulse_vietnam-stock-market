@@ -1,0 +1,463 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-11-28T03:34:44.783581+00:00",
+  "runner_os": "Linux",
+  "runner_platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python_version": "3.12.16",
+  "pandas_version": "3.1.1",
+  "numpy_version": "2.5.5",
+  "github_run_id": "46103353244",
+  "github_sha": "44e80157c88e71cbed436215edc29721e25e6f50",
+  "cycle1_provisional_publish": {
+    "workflow_execution_success": true,
+    "provisional_publication_success": true,
+    "verified_publication_success": false,
+    "action": "REPLAY_EXISTING_RUN",
+    "operational_status": "PARTIAL",
+    "publication_status": "PROVISIONAL",
+    "run_id": "46103353244",
+    "run_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46103353244",
+    "commit_sha": "44e80157c88e71cbed436215edc29721e25e6f50",
+    "runner_environment": "github-hosted",
+    "runner_os": "Linux",
+    "python_version": "3.12.16",
+    "execution_time_seconds": 3.969,
+    "api_request_count": 0,
+    "expected_trading_date": "2026-10-13",
+    "latest_synced_historical_date": "2026-10-12",
+    "latest_available_trading_date": "2026-10-13",
+    "release_id": "prov_test_15fc6fe9a3_66874a49",
+    "historical_release_id": "data/eod_sync/releases/hist_win_legacy_v1",
+    "provisional_release_id": "data/eod_sync/provisional/releases/prov_test_15fc6fe9a3_66874a49",
+    "retry_count": 1,
+    "retry_eligibility": "COOLDOWN_ACTIVE",
+    "quality_gate_reasons": [
+      "UNRESOLVED_STOCK_DAYS"
+    ],
+    "availability_counts": {
+      "VALID": 8,
+      "EMPTY_UNRESOLVED": 1
+    },
+    "scoped_publication_counts": {
+      "PROVISIONAL": 28,
+      "BLOCKED": 12
+    },
+    "coverage": [
+      {
+        "board": "HNX",
+        "trading_date": "2026-10-13",
+        "eligible": 3,
+        "valid_prices": 3,
+        "explicit_no_trade": 0,
+        "unresolved": 0,
+        "price_coverage_pct": 100.0
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-10-13",
+        "eligible": 3,
+        "valid_prices": 2,
+        "explicit_no_trade": 0,
+        "unresolved": 1,
+        "price_coverage_pct": 66.6667
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-10-13",
+        "eligible": 3,
+        "valid_prices": 3,
+        "explicit_no_trade": 0,
+        "unresolved": 0,
+        "price_coverage_pct": 100.0
+      }
+    ],
+    "next_bootstrap_bundle": {
+      "key": "bootstrap/boot-20261013T173000Z-203886/storage-manifest.json",
+      "sha256": "aa66804b116fdac8d773303baa7ccbeaaa5354dd9d0f0a0b15d2a3d5e4f9197c"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "checkout_controlled_source",
+        "status": "PASS",
+        "os": "Linux",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      {
+        "step": 2,
+        "name": "verify_dependencies_and_timezone",
+        "status": "PASS",
+        "python_version": "3.12.16",
+        "pandas_version": "3.1.1",
+        "numpy_version": "2.5.5",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "utc_offset_hours": 7.0
+      },
+      {
+        "step": 3,
+        "name": "restore_bootstrap",
+        "status": "PASS",
+        "files_restored": 41,
+        "bytes_restored": 457307,
+        "manifest_sha256": "7880b43b878412e3da3b72da58695033cfb1bd820755b97e381ce1502f6743e5"
+      },
+      {
+        "step": 4,
+        "name": "restore_session_ledger",
+        "status": "PASS",
+        "schema_version": 2,
+        "active_release": "data/eod_sync/releases/hist_win_legacy_v1",
+        "provisional_active_release": null
+      },
+      {
+        "step": 5,
+        "name": "restore_and_verify_checkpoints",
+        "status": "PASS",
+        "checkpoint_count": 1,
+        "windows_legacy_active_pointer_resolved": true,
+        "derived_closures": 1
+      },
+      {
+        "step": 6,
+        "name": "determine_expected_eod_trading_date",
+        "status": "PASS",
+        "expected_eod_trading_date": "2026-10-13",
+        "current_session_state": "CLOSED_EOD_READY",
+        "backfill_eligible_through": "2026-10-13"
+      },
+      {
+        "step": 7,
+        "name": "build_update_plan",
+        "status": "PASS",
+        "action": "REPLAY_EXISTING_RUN",
+        "target_sessions": [
+          "2026-10-13"
+        ],
+        "deferred_retry_sessions": []
+      },
+      {
+        "step": 8,
+        "name": "no_op_check",
+        "status": "PASS",
+        "action": "REPLAY_EXISTING_RUN",
+        "short_circuit": false
+      },
+      {
+        "step": 9,
+        "name": "authenticate_ssi",
+        "status": "PASS",
+        "api_health": "OFFLINE_REPLAY",
+        "api_requests": 0
+      },
+      {
+        "step": 10,
+        "name": "collect_incremental_data",
+        "status": "PASS",
+        "run": "data/eod_sync/runs/test",
+        "api_requests": 0
+      },
+      {
+        "step": 11,
+        "name": "availability_classification",
+        "status": "PASS",
+        "availability_counts": {
+          "VALID": 8,
+          "EMPTY_UNRESOLVED": 1
+        }
+      },
+      {
+        "step": 12,
+        "name": "coverage_sidecar",
+        "status": "PASS",
+        "coverage_entries": 3
+      },
+      {
+        "step": 13,
+        "name": "scoped_quality_gate",
+        "status": "PASS",
+        "publication_status": "PROVISIONAL",
+        "scoped_counts": {
+          "PROVISIONAL": 28,
+          "BLOCKED": 12
+        },
+        "reasons": [
+          "UNRESOLVED_STOCK_DAYS"
+        ]
+      },
+      {
+        "step": 14,
+        "name": "compute_indicators_and_regime",
+        "status": "PASS",
+        "latest_available_trading_date": "2026-10-13"
+      },
+      {
+        "step": 15,
+        "name": "create_release",
+        "status": "PASS",
+        "channel": "provisional",
+        "release_id": "prov_test_15fc6fe9a3_66874a49",
+        "parity_verified": true
+      },
+      {
+        "step": 16,
+        "name": "upload_release",
+        "status": "PASS",
+        "channel": "provisional",
+        "bundle": {
+          "key": "provisional/releases/prov_test_15fc6fe9a3_66874a49/storage-manifest.json",
+          "sha256": "9882e63d0f2b054e9d6a7d6d9b06b3a60a75385a6c852c776e4b1d2dd883e65d"
+        }
+      },
+      {
+        "step": 17,
+        "name": "update_manifest_cas",
+        "status": "PASS",
+        "channel": "provisional",
+        "revision_id": "764ce430183b492c80b678d7d9842bf7",
+        "etag": "241aef7ea9ad90713180bf83b6b63ef333d1f201b6e99d38cfd49a898ae7413f"
+      },
+      {
+        "step": 18,
+        "name": "update_session_ledger",
+        "status": "PASS",
+        "ledger_bundle": {
+          "key": "ledgers/ledger-20261013T173000Z-570b5a/storage-manifest.json",
+          "sha256": "2bc39b222c5dee58d53a91a7b196d7ca36a7cfa628e87aeeb8fccdef73c3a4d4"
+        }
+      },
+      {
+        "step": 19,
+        "name": "record_operational_status",
+        "status": "PASS",
+        "status_key": "status/status-20261013T173000Z-0d8315/storage-manifest.json"
+      },
+      {
+        "step": 20,
+        "name": "release_publisher_lease_and_finish",
+        "status": "PASS",
+        "holder_id": "46103353244-abbe0ee3"
+      }
+    ]
+  },
+  "cycle2_bounded_retry_noop": {
+    "workflow_execution_success": true,
+    "provisional_publication_success": false,
+    "verified_publication_success": false,
+    "action": "NO_OP",
+    "operational_status": "STALE",
+    "publication_status": "NO_NEW_PUBLICATION",
+    "run_id": "46103353244",
+    "run_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46103353244",
+    "commit_sha": "44e80157c88e71cbed436215edc29721e25e6f50",
+    "runner_environment": "github-hosted",
+    "runner_os": "Linux",
+    "python_version": "3.12.16",
+    "execution_time_seconds": 1.332,
+    "api_request_count": 0,
+    "expected_trading_date": "2026-10-13",
+    "latest_synced_historical_date": "2026-10-12",
+    "latest_available_trading_date": "2026-10-12",
+    "release_id": "data/eod_sync/provisional/releases/prov_test_15fc6fe9a3_66874a49",
+    "historical_release_id": "data/eod_sync/releases/hist_win_legacy_v1",
+    "provisional_release_id": "data/eod_sync/provisional/releases/prov_test_15fc6fe9a3_66874a49",
+    "retry_count": 1,
+    "retry_eligibility": "COOLDOWN_ACTIVE",
+    "quality_gate_reasons": [],
+    "availability_counts": {},
+    "scoped_publication_counts": {},
+    "coverage": [],
+    "next_bootstrap_bundle": {
+      "key": "bootstrap/boot-20261013T174000Z-a75671/storage-manifest.json",
+      "sha256": "45b627688e22453a85c8b5adda2d5d09bd6087edadb623d3dc58e9320f7e22e7"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "checkout_controlled_source",
+        "status": "PASS",
+        "os": "Linux",
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      {
+        "step": 2,
+        "name": "verify_dependencies_and_timezone",
+        "status": "PASS",
+        "python_version": "3.12.16",
+        "pandas_version": "3.1.1",
+        "numpy_version": "2.5.5",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "utc_offset_hours": 7.0
+      },
+      {
+        "step": 3,
+        "name": "restore_bootstrap",
+        "status": "PASS",
+        "files_restored": 80,
+        "bytes_restored": 1360583,
+        "manifest_sha256": "aa66804b116fdac8d773303baa7ccbeaaa5354dd9d0f0a0b15d2a3d5e4f9197c"
+      },
+      {
+        "step": 4,
+        "name": "restore_session_ledger",
+        "status": "PASS",
+        "schema_version": 2,
+        "active_release": "data/eod_sync/releases/hist_win_legacy_v1",
+        "provisional_active_release": "data/eod_sync/provisional/releases/prov_test_15fc6fe9a3_66874a49"
+      },
+      {
+        "step": 5,
+        "name": "restore_and_verify_checkpoints",
+        "status": "PASS",
+        "checkpoint_count": 1,
+        "windows_legacy_active_pointer_resolved": true,
+        "derived_closures": 0
+      },
+      {
+        "step": 6,
+        "name": "determine_expected_eod_trading_date",
+        "status": "PASS",
+        "expected_eod_trading_date": "2026-10-13",
+        "current_session_state": "CLOSED_EOD_READY",
+        "backfill_eligible_through": "2026-10-13"
+      },
+      {
+        "step": 7,
+        "name": "build_update_plan",
+        "status": "PASS",
+        "action": "NO_OP",
+        "target_sessions": [],
+        "deferred_retry_sessions": [
+          "2026-10-13"
+        ]
+      },
+      {
+        "step": 8,
+        "name": "no_op_short_circuit",
+        "status": "PASS",
+        "action": "NO_OP",
+        "api_requests": 0
+      },
+      {
+        "step": 9,
+        "name": "authenticate_ssi",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 10,
+        "name": "collect_incremental_data",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 11,
+        "name": "availability_classification",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 12,
+        "name": "coverage_sidecar",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 13,
+        "name": "scoped_quality_gate",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 14,
+        "name": "compute_indicators_and_regime",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 15,
+        "name": "create_release",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 16,
+        "name": "upload_release",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 17,
+        "name": "update_manifest_cas",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 18,
+        "name": "update_session_ledger",
+        "status": "PASS",
+        "ledger_bundle": {
+          "key": "ledgers/ledger-20261013T174000Z-d2a79e/storage-manifest.json",
+          "sha256": "f510b74e6cf230b26629c6d433012caea6af8d883d9dff9bb1fdadcc7b76bfaa"
+        }
+      },
+      {
+        "step": 19,
+        "name": "record_operational_status",
+        "status": "PASS",
+        "status_key": "status/status-20261013T174000Z-fe333d/storage-manifest.json"
+      },
+      {
+        "step": 20,
+        "name": "release_publisher_lease_and_finish",
+        "status": "PASS",
+        "holder_id": "46103353244-85022bab"
+      }
+    ]
+  },
+  "cycle3_0730_timing_check": {
+    "timezone": "Asia/Ho_Chi_Minh",
+    "trigger_time_vn": "2026-10-14T07:30:00+07:00",
+    "current_date_vn": "2026-10-14",
+    "current_day_calendar_status": "NON_TRADING_DAY",
+    "current_session_state": "NON_TRADING_DAY",
+    "session_cutoff_vietnam": "15:05",
+    "eod_ready_time_vietnam": "16:30",
+    "expected_eod_trading_date": "2026-10-13",
+    "backfill_eligible_through": "2026-10-13",
+    "backfill_eligible": true,
+    "data_readiness": "READY",
+    "scheduled_mode": true
+  },
+  "persisted_historical_pointer": {
+    "channel": "historical",
+    "committed_at": "2026-11-28T03:34:39.458299+00:00",
+    "legacy_historical_migration": false,
+    "previous_revision_id": null,
+    "previous_revision_sha256": null,
+    "producer_manifest_sha256": "1971473cbbf3dc916a58015d013e403d54c5874bb9488dcb058f2215f119df8f",
+    "release_id": "hist_win_legacy_v1",
+    "revision_id": "2085131e1201494db65a21e3b67e31de",
+    "schema_version": 1,
+    "storage_bundle": {
+      "key": "historical/releases/hist_win_legacy_v1/storage-manifest.json",
+      "sha256": "8ab2798b89e5c9bd7d0f3a40ee1cf1570bad1968dd568095be02b0f332f368b6"
+    }
+  },
+  "persisted_provisional_pointer": {
+    "channel": "provisional",
+    "committed_at": "2026-11-28T03:34:43.026333+00:00",
+    "legacy_historical_migration": false,
+    "previous_revision_id": null,
+    "previous_revision_sha256": null,
+    "producer_manifest_sha256": "605df8727d65484b5adf92d79da1ba4321bdfec3b923063d397b44e580095c0a",
+    "release_id": "prov_test_15fc6fe9a3_66874a49",
+    "revision_id": "764ce430183b492c80b678d7d9842bf7",
+    "schema_version": 1,
+    "storage_bundle": {
+      "key": "provisional/releases/prov_test_15fc6fe9a3_66874a49/storage-manifest.json",
+      "sha256": "9882e63d0f2b054e9d6a7d6d9b06b3a60a75385a6c852c776e4b1d2dd883e65d"
+    }
+  },
+  "ac_l03_dependencies_verified": true,
+  "ac_l04_linux_full_pipeline_verified": true,
+  "ac_l05_financial_parity_with_windows_verified": true,
+  "live_ssi_authenticated_check": {
+    "status": "PASS",
+    "trading_date": "2026-11-27",
+    "fpt_ohlc_code": 200,
+    "fpt_summary_code": 200,
+    "vnindex_summary_code": 200,
+    "http_requests": 3
+  }
+}

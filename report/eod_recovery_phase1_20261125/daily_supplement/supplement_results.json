@@ -1,0 +1,2931 @@
+{
+  "requested": 225,
+  "completed": [
+    {
+      "symbol": "AAS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AAS_2026-11-25_page1.json",
+          "sha256": "5ce6ab552d246cfed2abba3e970506b5e47dcb3b0316be9e7f99746ce6512fdc",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ABC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ABC_2026-11-25_page1.json",
+          "sha256": "18566e2b6bd0a2937ce0d4a99cb5daf12afe5305a9456d44e3a90d8d173b21fa",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AAH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AAH_2026-11-25_page1.json",
+          "sha256": "feee29d22e3051640ccea0822a1e716a925cc24a14b146ed6e9b7da30d57fd92",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ABI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ABI_2026-11-25_page1.json",
+          "sha256": "909b4586d9d91a106e219e5461781474f61eb7acf4da86e5e452f6713a96e487",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AAV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AAV_2026-11-25_page1.json",
+          "sha256": "11d0a0731527e1cc11cf53c0696688e4148f73ba644f4693bb42e1f8f3c528ba",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ABW",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ABW_2026-11-25_page1.json",
+          "sha256": "3c1ba68a35226ee5f26c94b28a175fd7d4841ecb4985fd3d09bd988ab88c0572",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ABB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ABB_2026-11-25_page1.json",
+          "sha256": "a7d207cd46bc90308716f8c58ea77c1c5d8730d53db541b74506053e6f177cde",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ACB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ACB_2026-11-25_page1.json",
+          "sha256": "25c816ea6d74b23ba19028564a6ac463f0f12b2da86f6a75e357789a71bd63d9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ACS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ACS_2026-11-25_page1.json",
+          "sha256": "90483ff22ac22008f8a674c307bc894b4587e066f15654f72ad7f2d161057999",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ACL",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ACL_2026-11-25_page1.json",
+          "sha256": "938078691ed28ca2ed1a76f46badd65fb476f53a46c9c44d5c35d2493aa6e6b9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ACV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ACV_2026-11-25_page1.json",
+          "sha256": "7615f3062699e4baca0065b8efcc8ace571f3ba36ba132e69c66bb2ad0b9fc93",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ADG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ADG_2026-11-25_page1.json",
+          "sha256": "31ace490bb5128ebbce0dd0a97e8c3a7538b594b87fabf575a4fd364515ac4e1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AIC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AIC_2026-11-25_page1.json",
+          "sha256": "7033acdccb9515ecf68424cd6eb62e31cd8a7b0b5b075d7f19493322ac750f20",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AGP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AGP_2026-11-25_page1.json",
+          "sha256": "84fc158289d6ba7bead3abe272ed02cbac1b1e4013f06813296d831d6b3fdeb1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AIG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AIG_2026-11-25_page1.json",
+          "sha256": "a5045b4afb0049cd9522fe99de903473e004d040fb3507be2bd0a3187a30575c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ALV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ALV_2026-11-25_page1.json",
+          "sha256": "ee536f234fd5119a8f093723110f6ac9c9ef986b2cb32e248ce0fe3997836e57",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ALC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ALC_2026-11-25_page1.json",
+          "sha256": "190cf63070ad3713d386df070e650309bac28c75831ec8450a5b7d861490d12c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AMP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AMP_2026-11-25_page1.json",
+          "sha256": "637fb35dfd078f11581f00900699ee8bc80ca1886c889a417d6abff3ae3325e3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AMS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AMS_2026-11-25_page1.json",
+          "sha256": "82a7dc7c8de42f55211c898b0b2f6a7c61a00872ca038811bec59483cb66776e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AMC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AMC_2026-11-25_page1.json",
+          "sha256": "cabefed354da93ba6fc026c77a0b66762ee9465dc65cfc3ca332ffb896c57869",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "APC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/APC_2026-11-25_page1.json",
+          "sha256": "715caa027986d62d29675b3f23bab56096157dfafbc06c839c65ff93956f308c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AMV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AMV_2026-11-25_page1.json",
+          "sha256": "2bfb777a79f9e2aa76b460ee54d56f45055a63e8a52693cdd092536bca1a69d0",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "APF",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/APF_2026-11-25_page1.json",
+          "sha256": "2b6ddb22030138e4098552cd21395237f48bdb705a36624c2bb2dd92fed05ed1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "APS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/APS_2026-11-25_page1.json",
+          "sha256": "ca423bc3c6baa20f6b6b130f0c99b0d1be1053da158d7a5de791cb985979213a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "AVG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/AVG_2026-11-25_page1.json",
+          "sha256": "5c61b957bbd4a49f14dc7706fe75d6bd86ba82fcdabce92e523ad9f8e12c201c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "API",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/API_2026-11-25_page1.json",
+          "sha256": "1266c8e3e0b228706c2e2c994016fde09b0500cdf434b16571eb6103453f343c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BAB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BAB_2026-11-25_page1.json",
+          "sha256": "92111c59155e74eb2a45737f1efa1354f4b5074df52460f380fcf82e84622db3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BBT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BBT_2026-11-25_page1.json",
+          "sha256": "85a9adbc671c337c27bdb63d987da99c6eb910aed55f81a4ebd5e82e17013915",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BCA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BCA_2026-11-25_page1.json",
+          "sha256": "fcf14e6833b6394e36ae3b9c107448f524523f972924e9c02b6742e4b2c5b77c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BCC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BCC_2026-11-25_page1.json",
+          "sha256": "6b80b04f797b20c4d13e8fa3fd26301cb9fe4106af5f2ad7cf723c1b1526d281",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BDG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BDG_2026-11-25_page1.json",
+          "sha256": "55d5444ffe439ccbbc67b6aa104f49bde630f93c2747d2473a45bd4c42e9e74e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BDT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BDT_2026-11-25_page1.json",
+          "sha256": "6cce54893e0855e13c63eb3588416c3194e350695187bed4aff578c82756cd7f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BDW",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BDW_2026-11-25_page1.json",
+          "sha256": "b760c27be19a77d7605ed0230c13f95e9fe899c639436558272c7c4a9af34b83",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BHH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BHH_2026-11-25_page1.json",
+          "sha256": "575158a72b18d9ff1a922467f1b2e62c38f7fcad6349a888d1b5f09144a12684",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BID",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BID_2026-11-25_page1.json",
+          "sha256": "25675346b1ed2985e3857a84c55d3c5bb477aa5cb16e105179419a2f22a1d6b1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BIG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BIG_2026-11-25_page1.json",
+          "sha256": "00669e5c6daad86c00d5d03f04b6c346275a8a41dab0e72c0145fd8b99a64cbe",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BLT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BLT_2026-11-25_page1.json",
+          "sha256": "3fd61ce1e1105011a3e0b64786627072991684c439d82badea8bbe97dbae8fe5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BKC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BKC_2026-11-25_page1.json",
+          "sha256": "c077f24bf0c022e800c0c6697a6194d4d1866ad17965a9b3ddcdf94b9834fcca",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BLF",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BLF_2026-11-25_page1.json",
+          "sha256": "95c0731a12c3b0be7637a9f949868840d3f8687a0dcea9c953b93ec49dd936e3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BMK",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BMK_2026-11-25_page1.json",
+          "sha256": "d60eeb98750704f3faff0b39d8a0bf3f5169653079435fa50f736e6b716b7a2e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BMS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BMS_2026-11-25_page1.json",
+          "sha256": "c20b17176fc7ba98a5929da4d8e2119fc9d8a553baae11e98887d2e3d75c0748",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BNW",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BNW_2026-11-25_page1.json",
+          "sha256": "355a029c1b956ffca71c02a8e73aa5baadd51eee08e5e346cc24fb80938e99c2",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BQB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BQB_2026-11-25_page1.json",
+          "sha256": "bd80a75d798f2827f795d4298d97055cc30c366e7447ac2317440a88cd6a4fa7",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BSL",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BSL_2026-11-25_page1.json",
+          "sha256": "81c3fab700ce8073c0fb07c5ba0926b4ee5c4d7be1be9b77655c665908698938",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BSA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BSA_2026-11-25_page1.json",
+          "sha256": "9b075054d1c7bc5f049978913817a6a2f85fa48aceb8d5d56a5384a33b0aa178",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BQP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BQP_2026-11-25_page1.json",
+          "sha256": "838de55190b6d3910cdf6d26fe837d60b39e686c652831f5eeacb6056693b782",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BTS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BTS_2026-11-25_page1.json",
+          "sha256": "72c585a36249eebd9b98bcec4c1d47ddd3c713d33f3fb733df75a2964cbed00c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BTN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BTN_2026-11-25_page1.json",
+          "sha256": "085c604bf7d88d345a91fd731f43fb8dca5a0f5e1bdb3f45a92532ee669fe8dc",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BTH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BTH_2026-11-25_page1.json",
+          "sha256": "a2c6fa068418f87076cf9a820c03e2d1495ed66682df6575e7dd25b9f3c7dcff",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BVG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BVG_2026-11-25_page1.json",
+          "sha256": "5a7d4381f6292955a7378006255cda9e224f6021620b563ae3501173d1d9c36f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BVS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BVS_2026-11-25_page1.json",
+          "sha256": "0a2b36e91907cc8ffb3e0c12e31095444df020652b5df96da9c4c0cbc712eff9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "BWS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/BWS_2026-11-25_page1.json",
+          "sha256": "9c0f65b18adda8bd3039aa4807bd4d2a8b4f27d52b1b8e4ee529c16be9a90f2c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "C69",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/C69_2026-11-25_page1.json",
+          "sha256": "d621bf1eab0d5f10eecfb2d12258cadb213f9e209f1392c992874a13ea590c69",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "C32",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/C32_2026-11-25_page1.json",
+          "sha256": "d1fac78f9a2903b4701b36ef80ae5f5514bc67bda16f6bd064d43fea8a375c3c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "C4G",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/C4G_2026-11-25_page1.json",
+          "sha256": "c4de98778504fb720c71e0ca799b430a74d6544db0a8404531f1ba8694476d7b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CAR",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CAR_2026-11-25_page1.json",
+          "sha256": "418dc3aab519460b1a3417ca242bcfafc5557bf807d7bf73585517f5dfbde643",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CAP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CAP_2026-11-25_page1.json",
+          "sha256": "62ca39912bd3a0ece20b5af27ad1e8c6cbe67d27a37187fa0c06b1825ffd7594",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CAG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CAG_2026-11-25_page1.json",
+          "sha256": "ba4aa2b2c3b71ed50b0545a8177337c0db3fd50a13779cde69482063b40e905b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CC1",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CC1_2026-11-25_page1.json",
+          "sha256": "3c03179d7b95252ad78c51c9264e305f7bb7cb630ced596f9e3a5b0d729f3ac5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CCR",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CCR_2026-11-25_page1.json",
+          "sha256": "e80f28ce5cc5bb54aa374563d2c21b1429d5a2058bf17da9d776716d5412150c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CAT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CAT_2026-11-25_page1.json",
+          "sha256": "82ddb28921ed6f4b68737b661e1c670ed28be6f46d8ce410f16af09675669c61",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CDN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CDN_2026-11-25_page1.json",
+          "sha256": "1a33b78adb0b747a9dfd33121a5021dcc2216f918494f17d350b7d8736ce3cf9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CIA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CIA_2026-11-25_page1.json",
+          "sha256": "83d8b3e58bfef9ee511cf6a41d97b49e4a62b3013eff446faf3d59c5989e4960",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CDP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CDP_2026-11-25_page1.json",
+          "sha256": "b52fc5a1c25bc489566b36c9c64ae2ad789ee9844fdc8c8379ebb6bd826c70c2",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CID",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CID_2026-11-25_page1.json",
+          "sha256": "f888a53e412aaf6c60e2b2ecc8548579b8d1814aea1b0bdeb7ded1f982554cce",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CKA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CKA_2026-11-25_page1.json",
+          "sha256": "b6a063a04f0c88ab049b4fcb1c362e99f337010dabc6a34bef1c5e2ea813ae9c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CLH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CLH_2026-11-25_page1.json",
+          "sha256": "2101ebfcab8aefeb11676b44199588ff8ca39f43c1748b26231a19137bb54b73",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CLI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CLI_2026-11-25_page1.json",
+          "sha256": "84e586b71c58998cc114d8c8c80ccf9ec96360f3f2ccc859159bd57b16e033f3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CLM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CLM_2026-11-25_page1.json",
+          "sha256": "59ceb0f8651ab86a34c324a85e03b9f5263784a0904dc38001ca536ee2026725",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CLX",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CLX_2026-11-25_page1.json",
+          "sha256": "165c38f89b1d82801445d8ee4b80242c266fa8701430cbcd37a8bce143437147",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CMN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CMN_2026-11-25_page1.json",
+          "sha256": "9f4161b30ddd5fc7fcf34d502ee26e033102a4aafac215059259b1723df886d5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CMD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CMD_2026-11-25_page1.json",
+          "sha256": "475e05bbc3e962f7dadb0bf42b55fae81ed820382998845dea61c2ab2d3cfd3c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CMS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CMS_2026-11-25_page1.json",
+          "sha256": "f31af0ab8b77b3ce9dddc64f1de893a23d50bd54effb4c53454163dd64121341",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CNC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CNC_2026-11-25_page1.json",
+          "sha256": "09f282500f7e28a585c0499bcd9c7a9c002795b0d4d458a2872e73b50b37a2d7",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CPA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CPA_2026-11-25_page1.json",
+          "sha256": "6257211f28a9215e0986938e32b0176a74a396917c4845d949a42e8fff114efe",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CNT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CNT_2026-11-25_page1.json",
+          "sha256": "a0d7e845f275524eaf184580ab0d1fdab15f8ac1963c448ed33ed3bb5df5f62e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CPC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CPC_2026-11-25_page1.json",
+          "sha256": "7e653c6e94ee3ae292e44a05e937ba63ab4566dc8bf1e3a334078f8c54127291",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CSC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CSC_2026-11-25_page1.json",
+          "sha256": "228071a6f3906d9eb02789e201fac94b55b7b5d927e11a83f48f1f375774e732",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CQN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CQN_2026-11-25_page1.json",
+          "sha256": "0053e63ae5eb320dfcc3b584cfa2ca8ec9352515d9dc2c7cbe47902df891da55",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CTG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CTG_2026-11-25_page1.json",
+          "sha256": "ea22bb0a81377196bd139631fb5917aed95340d569f138bee3de13be42c81ede",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CST",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CST_2026-11-25_page1.json",
+          "sha256": "4717d14556a7f95458190f05ee909977f92dee52df792b3b7e45e2029fdbd78e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CTB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CTB_2026-11-25_page1.json",
+          "sha256": "bed4383b5555975754fb2e3e3d8649ea433b3329d2f5d4c3361bcbb994aa1abe",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CTP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CTP_2026-11-25_page1.json",
+          "sha256": "e02fe4d8121c5b13f0711f7273b10269da850d1431cb9684adeeba6139c90436",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CTX",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CTX_2026-11-25_page1.json",
+          "sha256": "93801be2c24c06bd909f8e483ae5e5b5423962cafc139d805b7d59d72c0f2832",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CTT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CTT_2026-11-25_page1.json",
+          "sha256": "fcb671896c5c11d784d8c6598afd326fefd5e6e7802100b69971e574f90a6bac",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "CVN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/CVN_2026-11-25_page1.json",
+          "sha256": "4695acf608b860db33e569e9441ab5990243a682834366b73609333dd646aa82",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "D11",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/D11_2026-11-25_page1.json",
+          "sha256": "23f69ef4364039db2cc8919d872fbc0e84773528c7ff01a77b92a70d4d2e31c6",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DAD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DAD_2026-11-25_page1.json",
+          "sha256": "dbf0be7ffd2f20f5bc9ae940e79671b07fae6d936d875c69d7d13416e8b344e7",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DAS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DAS_2026-11-25_page1.json",
+          "sha256": "418bae402cb87256cedfd22b3221711a3e77fb013c7cd57b6d5a0e4b41b5c997",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DC2",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DC2_2026-11-25_page1.json",
+          "sha256": "d5fb5c1a61bddd2e19475f0d74a2ee71bd48d075f3a553b90bba85374cfb9e1d",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DBT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DBT_2026-11-25_page1.json",
+          "sha256": "5ef9034b456e1a2936f54f1e692856f437031f18b688dc9745aff787b46f59ae",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DBM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DBM_2026-11-25_page1.json",
+          "sha256": "60293dd4d30f704b85c90b5a69f729bc792a9a2affedde868b02f31bd163bddf",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DDB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DDB_2026-11-25_page1.json",
+          "sha256": "369bd2e5af6fa878a26ee3347c9e554208e5f4735ce28807e4907d8d80e6436c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DCR",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DCR_2026-11-25_page1.json",
+          "sha256": "2d4b1715d64ff10eede9c5286cd0bd062fd69243fc9ae4dc2de3a6ae4372fd5f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DGT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DGT_2026-11-25_page1.json",
+          "sha256": "79dc8f83236834937eb787f60aaf551fe066ac859bbe5104cf6a62702394d53b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DDV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DDV_2026-11-25_page1.json",
+          "sha256": "d03cd8847bab3ff84b5e8257cceae8e3c9fd6693d4712eb3aaba703f2956e5bd",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DHB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DHB_2026-11-25_page1.json",
+          "sha256": "5fb8eaf763ba0771963cf9415492066280485ed81e9bcd6a178897b6e7f74738",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DHD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DHD_2026-11-25_page1.json",
+          "sha256": "3249777d607ffcebb236f14fd3f3ceaec0e64719f9072e1afeac58753442d8f3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DHT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DHT_2026-11-25_page1.json",
+          "sha256": "6806e4fc5ebe1ef663a643c9ac4e59bb0eb5a716db89371ceebc2cc1507926ea",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DIH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DIH_2026-11-25_page1.json",
+          "sha256": "345a4c589710b4267d2fd9c4803f6dcf3ed08c0867b3a2aaec69a1cfcaad7896",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DL1",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DL1_2026-11-25_page1.json",
+          "sha256": "1bec2f1452462d8c4561f9cfa1c13d01142fb14c19ea3cbf8dc9170cec7b576f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DNE",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DNE_2026-11-25_page1.json",
+          "sha256": "76b5a1caa22ad893e30f6b4d9bd81e6766c8408fe4f113be311b88ce102cec50",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DNN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DNN_2026-11-25_page1.json",
+          "sha256": "83199c27e4ed37174f496bfaa948bcc06b3ba28e12b7dc01b16a033273b38871",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DP3",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DP3_2026-11-25_page1.json",
+          "sha256": "d82e9798bfe8216926c47ae75e495f51a2c3f612979bf0ec942ab170a8166972",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DP1",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DP1_2026-11-25_page1.json",
+          "sha256": "7b75abc15b4f5b16d7916c0191fc6e95eb8eeff3180de936bc72e43dd627f353",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DRC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DRC_2026-11-25_page1.json",
+          "sha256": "477f57b3119775d83ae55292dad70d4a4d0fe4d673e3afd6c0487bf1a331b649",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DRG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DRG_2026-11-25_page1.json",
+          "sha256": "6171c89510bf8ceb335b886ac0fcfae840c9857d4e360aa655839b1e998d1665",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DRI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DRI_2026-11-25_page1.json",
+          "sha256": "6494a09e9900b817134e4a0e3a57ece9027f118be85f2bf86cf0b601994c4a37",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DS3",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DS3_2026-11-25_page1.json",
+          "sha256": "48ca3b1ad3751fde88a33f96be927c527b656864b763f47027bb98ffbb94d2ca",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DST",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DST_2026-11-25_page1.json",
+          "sha256": "6a5455620f81c81261fb1c9a3e4b46c259d8a4b5c06ce8406c09641bb7ef2a7b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DSP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DSP_2026-11-25_page1.json",
+          "sha256": "6bd5826eefc3947decb2df05f75fc606f7dbb90a8ec74e8db034168d997556dd",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DTD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DTD_2026-11-25_page1.json",
+          "sha256": "963663ab5238b5921ac2b60995e8b0500145dbfba2f97cf8b9ab118ced2c0f1a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DTI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DTI_2026-11-25_page1.json",
+          "sha256": "f1573b142373d80a5d3236163d45782282f59ef526ebcd7708b679b44bb00e58",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DTG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DTG_2026-11-25_page1.json",
+          "sha256": "e020c22d5c2907d9b034273e631e9df4fd26f8d9b817ad8f800130a2a294fb6e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DTK",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DTK_2026-11-25_page1.json",
+          "sha256": "bb80ca3616981b7316f082bda6a05c9efc12d6c1e7156e62ccc0266a6ac37070",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DUS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DUS_2026-11-25_page1.json",
+          "sha256": "51e6bf31c1051e4e562c07af02fd933f1330bf85120ef9746fe9fac6abde71bf",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DTP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DTP_2026-11-25_page1.json",
+          "sha256": "d921012a5e8a87183911cad81a224b83b2d64f54dad3258db54fe1d939e015c0",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DTR",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DTR_2026-11-25_page1.json",
+          "sha256": "2a776834ced5527cf7891bd478b669f67048ca4380da12657d92667eb8a08783",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DVN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DVN_2026-11-25_page1.json",
+          "sha256": "7b3c12e3e98e17165b4c5e9fc2a86869901bf22d92e876199bb759bf75d07992",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DXV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DXV_2026-11-25_page1.json",
+          "sha256": "73b0b2efe27f496596652f6fe92eb412e8cb244b51453e805f1a1a4f99ebd2b5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "DXP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/DXP_2026-11-25_page1.json",
+          "sha256": "d8d4ab2ef21a46ede7e8545efe445ce315cf1c72d4505a17798c9adcbdcf2361",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "EIC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/EIC_2026-11-25_page1.json",
+          "sha256": "6698cb591b078a8e7ecaf249811b0768e9db518d84fd20db7f310255093db585",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "EID",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/EID_2026-11-25_page1.json",
+          "sha256": "97f39cbac3836716ab56ccfe7f38e090477d379077010742607d011001b55454",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "EVS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/EVS_2026-11-25_page1.json",
+          "sha256": "0e34401662f2c167fd2a549c0bfc56b29e104e552da3449ff5c47b4f099ef5bb",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "EMS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/EMS_2026-11-25_page1.json",
+          "sha256": "b20231869803a9d73603c1fda1531b61ad6fd3d81e0a9f9d87fe9e4ce6f802fb",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "F88",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/F88_2026-11-25_page1.json",
+          "sha256": "6bbc6402ab61cd4beebba4ba9e8400d042fde758771ac9288399a2aebcfcadb4",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "FOC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/FOC_2026-11-25_page1.json",
+          "sha256": "fbb5e3d472bd621f5bb1de0d51da36130252d445da4012cc06f7f7a97c84e0e6",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "FOX",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/FOX_2026-11-25_page1.json",
+          "sha256": "95e6b6a2e43a8fc9f77a32166c355a95c89150ac10d91c7cee356f1a2948bcd3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "FPT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/FPT_2026-11-25_page1.json",
+          "sha256": "1dfbfe0143f847499e0cb4cf5f8d4305f8e2d04b96dac527d9883e91fe9a4d54",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GAS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GAS_2026-11-25_page1.json",
+          "sha256": "f227a65d74a4cf413b9f82307350a9c7de04766d94c797267f8e8252105c0bf9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "FT1",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/FT1_2026-11-25_page1.json",
+          "sha256": "9210008e3006d4d286ad4f057ff8a7ebbd63e48b520180d95362ba8eeff81b8b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "G36",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/G36_2026-11-25_page1.json",
+          "sha256": "58b1be568ed773f1cc3f750e8363311edda6a6f64b5aa23448a7ae9d59b2183f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GDW",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GDW_2026-11-25_page1.json",
+          "sha256": "185ef6ac86b3e72dd08112835e9ed6cec5de4fd905f3aa9e73d6010bd30ca88c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GCF",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GCF_2026-11-25_page1.json",
+          "sha256": "55833e21df241c7364dcc55c7c19d305c58a63caab2608c91359d269e34467af",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GDH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GDH_2026-11-25_page1.json",
+          "sha256": "56b10c1d32fe361e3002e6f01d10daf4b7919d71c95a9518fe478477ab7f4ec2",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GIC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GIC_2026-11-25_page1.json",
+          "sha256": "fc6ef715f119bd82111fbf079b338c444bac3389fc03ec10f8cc2d261d2fc0e5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GND",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GND_2026-11-25_page1.json",
+          "sha256": "9106c2ba502f7371d1068e68d8347894d7a23e22717aa686c02d73c02476dd2e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GPC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GPC_2026-11-25_page1.json",
+          "sha256": "5a9317292855ca4c594c81254ec51cfdc346a0b706198c43c02e4ec852fbd862",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GSM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GSM_2026-11-25_page1.json",
+          "sha256": "764eac5fab8fc5035e97486ce7443801352a9e543d37ea822cdd351f8bbf2c18",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GTX",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GTX_2026-11-25_page1.json",
+          "sha256": "3afe45b03f44db39c96f1f1b903b75f8c3dd494c8f8ee28ce231c693709b824c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HAD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HAD_2026-11-25_page1.json",
+          "sha256": "9ad42c86ea0a21848158edba7af007cf9f55abf049d7a1de11b9a0217ff1425f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HAS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HAS_2026-11-25_page1.json",
+          "sha256": "38f08de97f93e04085e87476e28d9632a41716c028aaa9353f648f5cc7f2bed3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "GVR",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/GVR_2026-11-25_page1.json",
+          "sha256": "7c4326a466344de95183dfa6ea095f00ddfdda175be5283ffe7643d2a87d4a4d",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HBC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HBC_2026-11-25_page1.json",
+          "sha256": "4615a4b0528cb9e8dd3e241ec5607974d0b76e50d7308ec86637817e8ae0a431",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HCC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HCC_2026-11-25_page1.json",
+          "sha256": "c37f1c78a55bfc4b54608061834961968e9d12138f80dd4698227ba5450d48f6",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HC3",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HC3_2026-11-25_page1.json",
+          "sha256": "e3352bb0d0a989be69daf1379532f8d08b496359da4d63d8fa4ffa14b9b6028b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HDA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HDA_2026-11-25_page1.json",
+          "sha256": "6b80107c269977cbf2af505f94daf1d54b6f4d90cd4838685f83b9992bb6dad6",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HD6",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HD6_2026-11-25_page1.json",
+          "sha256": "ec10b6041b3c2f4f270dd8a590c07eb76eb09f596c081185b102410d58e37382",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HDB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HDB_2026-11-25_page1.json",
+          "sha256": "7736cf2289e7aff14b1d91b94305d0d8147637b93a642e17536bb53cf4025fca",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HDM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HDM_2026-11-25_page1.json",
+          "sha256": "0bcef745c5dbf8080fb0c2e9667964e63825d7b43abe6cfe63945da2df5d603f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HDP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HDP_2026-11-25_page1.json",
+          "sha256": "f37e5e7d22929024d2b862fc485dc639661bc695f669933c1f205588778648f1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HGI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HGI_2026-11-25_page1.json",
+          "sha256": "a2c8cb9f8052ed7ee8879ca94496763aa135da782f11b9acffdf429fcfc05eda",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HHG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HHG_2026-11-25_page1.json",
+          "sha256": "22413759ffbf7fe3a1a3f1f69654f06ab7a92f81fec8f2aa119cb755c3922cb0",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HGM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HGM_2026-11-25_page1.json",
+          "sha256": "84a5dada76396bba87486118f4b288a9fac99ae718eb794b2b212cb3823dd237",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HII",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HII_2026-11-25_page1.json",
+          "sha256": "39c3e3ac676dba39769e63db92d5796e9e32c80e69b3b55dc661ee79b65c9f4e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HIO",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HIO_2026-11-25_page1.json",
+          "sha256": "15eb6546d68626b932df704079a4e92f629f35676909e0b7885e2fb832dd1cb6",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HKT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HKT_2026-11-25_page1.json",
+          "sha256": "684d1012549ec483bfb70fb2892c985a45574dc7e6414862f8906bf120630d3b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HID",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HID_2026-11-25_page1.json",
+          "sha256": "f2244fb6953f229e213fb026404fa945fdc80d595b66abae1ab45063776cd053",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HLC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HLC_2026-11-25_page1.json",
+          "sha256": "1ee99b570a9d5b233bba52f32ac0876117bed7158664f8a9012b3a5eeb76b1b4",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HLD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HLD_2026-11-25_page1.json",
+          "sha256": "942a416a8dc12638242662b2484646dace4e3dde608e22b50aa05d67749b4da8",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HMC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HMC_2026-11-25_page1.json",
+          "sha256": "ccdedd88ec8bfb0df588e0f0909ac723267e0c32324efbe98b6c06f74b57fc56",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HMH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HMH_2026-11-25_page1.json",
+          "sha256": "7b5f45b53a170411c9216f8895e8d4a070df35fdb25d4cf633390f5c48142eae",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HMR",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HMR_2026-11-25_page1.json",
+          "sha256": "ec74e8f9a2844e42c0e560eeb39782579035040ba3475d793182a6b5156291f4",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HMG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HMG_2026-11-25_page1.json",
+          "sha256": "b1d0bafd781a5ce6646767205a839478b2cd9a36603123ba1fd717adda665a23",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HNA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HNA_2026-11-25_page1.json",
+          "sha256": "021fe7a113d326489312e0aed2e1e666a5b068f5fe464720b497d39e645a6fde",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HMS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HMS_2026-11-25_page1.json",
+          "sha256": "3e559570baaf2b5edfaec20127943f19fb2aedf45f60a5b7d44eb581a18e4652",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HND",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HND_2026-11-25_page1.json",
+          "sha256": "dbd307398c423907a566b64930e93a5cb112afb0e7993aada343fd219bfbd27a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HNM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HNM_2026-11-25_page1.json",
+          "sha256": "0feafdf08dc5d247e4606480dec52722332934cea8355f1119fc516bdc7c070a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HNG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HNG_2026-11-25_page1.json",
+          "sha256": "c41d9142876992a5b25a38a34e5d0f75b56d81d597a572452f9f015e3bfa7b53",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HOM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HOM_2026-11-25_page1.json",
+          "sha256": "004a1b7c4453cf4785dcc3b6a81ca5e5f3aa0d252698e8d9e6d13374388b4281",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HPA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HPA_2026-11-25_page1.json",
+          "sha256": "7d43d5309bc68e33d4e7090b6eafe85fe1b991848ebe4cd113972a4a58c1860f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HPD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HPD_2026-11-25_page1.json",
+          "sha256": "a027c972950547e4b5f041eb232a98ee3a49f0da88ac5f7378185d5370da0d52",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HPG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HPG_2026-11-25_page1.json",
+          "sha256": "da7848d85b9bd59ddb45bc293e01bc2e52d93140c759b6f8051610ba5b15540a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HQC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HQC_2026-11-25_page1.json",
+          "sha256": "9b4906d9b912f8cf8ec6503dc0a2f4dad485d15146d0c29f3a79ed712e13f06c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HPP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HPP_2026-11-25_page1.json",
+          "sha256": "d93cc80ee35d8a6328111207e605b584056036e6b7e406a8a90b8e9cfce896d1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HPX",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HPX_2026-11-25_page1.json",
+          "sha256": "1129893a58f0813c74107eaf2426a2e018421a9f194767140aa8519f13c66593",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HSG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HSG_2026-11-25_page1.json",
+          "sha256": "93cffd9ac85e7ab9da8f0e526c0f3b25b76796d88fb05b06709e87364411f815",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HSL",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HSL_2026-11-25_page1.json",
+          "sha256": "738adc8363c72c0fe7bd5b5f18db74ce9c1ad82fdef06db921d085740ffe17c1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HRC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HRC_2026-11-25_page1.json",
+          "sha256": "f0531c47ead7b7323823531358388ee62d738a1cf627f3d5e7ca913ea3fcc393",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HSP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HSP_2026-11-25_page1.json",
+          "sha256": "a8d023a4d1481bec129ca5931529c8dbc51207d5b46e9298e10001920f39de80",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HSV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HSV_2026-11-25_page1.json",
+          "sha256": "dcc95d9bf187d4a0d605fcae6c8a7d54ba112e8429919198fb13d469ddd84ffd",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HT1",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HT1_2026-11-25_page1.json",
+          "sha256": "f457185ed919ff90c3deef37844e9b3a2e56c8f0100a373d1e1135a6aa1006d4",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTE",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTE_2026-11-25_page1.json",
+          "sha256": "fcd03b9661ecea9af8d453de36112819d5ed4c1ad672003357bd8d47dc8734ce",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTI_2026-11-25_page1.json",
+          "sha256": "f33fbd671e95d6596c860ee516ec086e8d729515c7f91cfa697c32bf1e5c0c2c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTG_2026-11-25_page1.json",
+          "sha256": "4c12093ec55eb9924ccd57629e0a22c5649c5bb89d6a171dfe99629c3155d096",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTL",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTL_2026-11-25_page1.json",
+          "sha256": "c9a465224187d7f1bc480f6b76ce15c266fdeb8b4903d8429d24f63efc1ae11e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTM",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTM_2026-11-25_page1.json",
+          "sha256": "cfd3ddaebb6859d555142bde5349c86d7e93f3cc08dfe926b2965c0ade034f75",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTV_2026-11-25_page1.json",
+          "sha256": "c9cc73a763664a45f7e88d9e3ff6c3187bb8e13fcd397ebd4b527848311d540f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HTN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HTN_2026-11-25_page1.json",
+          "sha256": "efffbf1f5f84f6e1a4ebf8bab4a4ae93a1ba4a383ee3547a7cb4d416ca955a2b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HU3",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HU3_2026-11-25_page1.json",
+          "sha256": "83f49f1344066f0816fbb6cfdbfc783d04ada40ab1d7c7a4c2a31c0a125acec4",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HU6",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HU6_2026-11-25_page1.json",
+          "sha256": "a82e5993db85094b105e79c7912e81095d7e3d1d45b647b632094623f3ea993c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HUB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HUB_2026-11-25_page1.json",
+          "sha256": "250676aa817467ef95d8e397530ce9107a813c2617a77c7baae9dd5ff96dfa16",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HUT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HUT_2026-11-25_page1.json",
+          "sha256": "0de22109d9a96d616dccf9012bfbda5ff7bad2b8ff3e1ac129c9d50236a7bcd2",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HVH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HVH_2026-11-25_page1.json",
+          "sha256": "43ce358e6999139f60ce808f90b6039fa52b178c8e2222284b124e16a1da5209",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HVT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HVT_2026-11-25_page1.json",
+          "sha256": "fe9580b6051aba0c38ffbc25d593119c50cd3c9b9381a4dccd6854b6f9d7f680",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HVX",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HVX_2026-11-25_page1.json",
+          "sha256": "5a21e4c830a9c4f610027fe5cabe3f634cd0b1b8738613c3a1a9de25ffa6259f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ICF",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ICF_2026-11-25_page1.json",
+          "sha256": "606a29b29433e2172c0dfe03938fb6a4b0cdcf3bc43cf3c391a7f2c3a80a987b",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ICG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ICG_2026-11-25_page1.json",
+          "sha256": "777ccff29ff1c8923f904797b6618c98c71c828e038ba104bb026231219667e6",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "HWS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/HWS_2026-11-25_page1.json",
+          "sha256": "87155dee85d1c96f5ad32f211e8e06f62d6642da60e37d589969a697496dac76",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ICN",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ICN_2026-11-25_page1.json",
+          "sha256": "23abb4e05279c16b6e92e48fc65d74b829867992e83c2dd40a95dd1c887d5e5a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IDC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IDC_2026-11-25_page1.json",
+          "sha256": "38872db99db4939f400287b67afb4244d79502d045a371ebdf5bf74e302f72b7",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ICT",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ICT_2026-11-25_page1.json",
+          "sha256": "65d9ce2b7499d0c96c38ed8a489ae9036a38f30f61448f173644aa0e2fe5fbe9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IDI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IDI_2026-11-25_page1.json",
+          "sha256": "abbcd79d2ba4225bf0fdaf0bd4b7fcef37c400f7582930d18eaabdf9797361d1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IDJ",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IDJ_2026-11-25_page1.json",
+          "sha256": "20009771bb419b5b98a13cb224750f79be64a95b3755c4e1e0f911d91684b57e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IDV",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IDV_2026-11-25_page1.json",
+          "sha256": "db2ee217c2cd0cae73c098ac661d32f86c020c3a062a92fd5e9766b8d4d99189",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ILA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ILA_2026-11-25_page1.json",
+          "sha256": "91e21b145e9ed5542e561bcdf2a560bada19c5f5e2b9d9167fd7abbb519cc901",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IFS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IFS_2026-11-25_page1.json",
+          "sha256": "ffbcc0e8a3fc58e3641c9d8783b84d8f902c00aed68ae3d1554f341b933ba55a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IJC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IJC_2026-11-25_page1.json",
+          "sha256": "4254c4af81a08dfcfabdeb2acc32343cc325ce1b347e598e416ae7365d35d6e8",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ILS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ILS_2026-11-25_page1.json",
+          "sha256": "c85273bc17ab367be990d23693da156f2ec382d4bde8fbde13965777dc17dde3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ILC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ILC_2026-11-25_page1.json",
+          "sha256": "73f49e327e3b1a61325153d494d8ad9646d34237c11bbbf94ec971264bb293cf",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ILB",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ILB_2026-11-25_page1.json",
+          "sha256": "36fe0e654bf77b9285bfc671abf24b14d9792a28dfe7a4a6a2e88d235ecb63d3",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ISH",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ISH_2026-11-25_page1.json",
+          "sha256": "af93f7823652c1a72d8a61e6debd6a4a666ee51f1f67e6c493f379efff67a7d5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IPA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IPA_2026-11-25_page1.json",
+          "sha256": "e786648a6fde8445388b608dfdabde00dbd4941882e518e278b4a4576982cf48",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IMP",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IMP_2026-11-25_page1.json",
+          "sha256": "84c7eee804e4a24326c5714b2f4f09103be4fe40d9b7f915ee6070b7fcb1208a",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "IST",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/IST_2026-11-25_page1.json",
+          "sha256": "742e409d1ca724dd2b06923e8c5e154944e6761a981701e7873634be5ee78d90",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ITC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ITC_2026-11-25_page1.json",
+          "sha256": "5208e72783d1d03f111bd6f386eda3888ffbdd75aee7cf933d45b95619d1d25c",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ITD",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ITD_2026-11-25_page1.json",
+          "sha256": "20753a126c009556c7cf7381d48c63d5ef98f33cbc2c37b22b40616ec1a8b1b9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "SWC",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/SWC_2026-11-25_page1.json",
+          "sha256": "2c9c5dc8cdd42b0c63811cd6fe302676d545e436a03cf5775e8fa9af835a9485",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "ITQ",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/ITQ_2026-11-25_page1.json",
+          "sha256": "7ddea9441173f4d7f3c2b2a435f33662d0a0999e0ef93e99676b282e26ee30a9",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "TRS",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/TRS_2026-11-25_page1.json",
+          "sha256": "fa74ebafdf08eeb26521da34193dff334487b92f1f2a818378166d037f9ebc1e",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "VND",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/VND_2026-11-25_page1.json",
+          "sha256": "1949350086f9685b933b379b311565ad3da671604b243266f240ce9d461354b1",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "VC6",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/VC6_2026-11-25_page1.json",
+          "sha256": "1727605ef789200124e06a4912c93a631e124528bd214409fcd76d9fe5cac539",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "VCI",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/VCI_2026-11-25_page1.json",
+          "sha256": "5ead8f6555c8e56274a47eedf66fb752ec6dc3b8e2362d77215401ccffb276db",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "VUA",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/VUA_2026-11-25_page1.json",
+          "sha256": "5f2a46864b7da55072f98da9ee7c406b1dfd2f86a429f2bb5031a09b1229aa9f",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "symbol": "YEG",
+      "day": "2026-11-25",
+      "kind": "summary",
+      "source_rows": 1,
+      "sources": [
+        {
+          "path": "_daily/a9e61d722486/YEG_2026-11-25_page1.json",
+          "sha256": "f7b64151375c978d0a47e43d85c591517e2176d76dac0a019c49f359969174e5",
+          "trading_date": "2026-11-25"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

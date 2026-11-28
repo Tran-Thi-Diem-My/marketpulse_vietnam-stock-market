@@ -1,0 +1,26 @@
+{
+  "existing_source_files_checked": 249,
+  "existing_source_files_changed": [],
+  "active_pointer_unchanged": true,
+  "active_outputs_checked": 94,
+  "active_output_mismatches": [],
+  "phase1_candidate_outputs_checked": 34,
+  "phase1_candidate_output_mismatches": [],
+  "phase1_raw_after": {
+    "entries": 6100,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "probe_raw_mismatches": [],
+  "official_document_mismatches": [],
+  "phase1_diagnostic_input_crosscheck": {
+    "diagnosis_sha256": "9f231f60adf981edb5b1bd1063e09345b004ffd87732bb1019fb8e8610a61aee",
+    "transitions_sha256": "b5c8c9b8c21c895c836f6caacd57373c9ae30e8b62841b8828b11574f267eb03",
+    "diagnosis_empty_keys_match": true,
+    "transition_keys_and_status_match": true,
+    "transition_stock_days": 7591
+  },
+  "publication_called": false,
+  "policy_applied_to_production": false,
+  "status": "PASS"
+}

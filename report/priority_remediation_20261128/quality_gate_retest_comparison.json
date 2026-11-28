@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "priority": "HIGH",
+  "all_257_sessions_gates_before": {
+    "PROVISIONAL": 7182,
+    "BLOCKED": 3098
+  },
+  "all_257_sessions_gates_after": {
+    "VERIFIED": 10114,
+    "BLOCKED": 166
+  },
+  "target_7_sessions_2026_11_18_to_27_before": {
+    "PROVISIONAL": 196,
+    "BLOCKED": 84
+  },
+  "target_7_sessions_2026_11_18_to_27_after": {
+    "VERIFIED": 280
+  },
+  "target_7_sessions_all_280_gates_verified": true,
+  "unlocked_historical_dependent_indicators": [
+    "net_breadth_ma5",
+    "ad_line",
+    "market_regime"
+  ],
+  "newly_verified_official_market_regimes_2026_11_18_to_27": [
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-18",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-18",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-18",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-18",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-19",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-19",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-19",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-19",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-20",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-20",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-20",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-20",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-23",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "NARROW_RALLY"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-23",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "CHOPPY"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-23",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "NARROW_RALLY"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-23",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "NARROW_RALLY"
+    },
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-25",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-25",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-25",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-25",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "NARROW_RALLY"
+    },
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-26",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-26",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-26",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-26",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_SELL_OFF"
+    },
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-27",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "NARROW_RALLY"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-27",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "NARROW_RALLY"
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-27",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "BROAD_RALLY"
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-27",
+      "publication_status": "VERIFIED",
+      "official_regime_label": "UNCLASSIFIED"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "status": "PARTIAL",
+  "started_at": "2026-11-25T16:30:04.927944+07:00",
+  "latest_synced_trading_date": "2026-11-17",
+  "latest_available_trading_date": "2026-11-25",
+  "latest_expected_trading_date": "2026-11-25",
+  "api_health": "OK",
+  "run": "data\\eod_sync\\runs\\2026-11-18_2026-11-25",
+  "coverage": [
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-18",
+      "eligible": 299,
+      "valid_prices": 190,
+      "explicit_no_trade": 0,
+      "unresolved": 109,
+      "price_coverage_pct": 63.5452
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-19",
+      "eligible": 299,
+      "valid_prices": 186,
+      "explicit_no_trade": 0,
+      "unresolved": 113,
+      "price_coverage_pct": 62.2074
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-20",
+      "eligible": 299,
+      "valid_prices": 184,
+      "explicit_no_trade": 0,
+      "unresolved": 115,
+      "price_coverage_pct": 61.5385
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-23",
+      "eligible": 299,
+      "valid_prices": 183,
+      "explicit_no_trade": 0,
+      "unresolved": 116,
+      "price_coverage_pct": 61.204
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-25",
+      "eligible": 299,
+      "valid_prices": 134,
+      "explicit_no_trade": 0,
+      "unresolved": 165,
+      "price_coverage_pct": 44.8161
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-18",
+      "eligible": 410,
+      "valid_prices": 385,
+      "explicit_no_trade": 0,
+      "unresolved": 25,
+      "price_coverage_pct": 93.9024
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-19",
+      "eligible": 410,
+      "valid_prices": 379,
+      "explicit_no_trade": 0,
+      "unresolved": 31,
+      "price_coverage_pct": 92.439
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-20",
+      "eligible": 412,
+      "valid_prices": 380,
+      "explicit_no_trade": 0,
+      "unresolved": 32,
+      "price_coverage_pct": 92.233
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-23",
+      "eligible": 412,
+      "valid_prices": 368,
+      "explicit_no_trade": 0,
+      "unresolved": 44,
+      "price_coverage_pct": 89.3204
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-25",
+      "eligible": 412,
+      "valid_prices": 193,
+      "explicit_no_trade": 0,
+      "unresolved": 219,
+      "price_coverage_pct": 46.8447
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-18",
+      "eligible": 808,
+      "valid_prices": 299,
+      "explicit_no_trade": 0,
+      "unresolved": 509,
+      "price_coverage_pct": 37.005
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-19",
+      "eligible": 808,
+      "valid_prices": 284,
+      "explicit_no_trade": 0,
+      "unresolved": 524,
+      "price_coverage_pct": 35.1485
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-20",
+      "eligible": 808,
+      "valid_prices": 355,
+      "explicit_no_trade": 0,
+      "unresolved": 453,
+      "price_coverage_pct": 43.9356
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-23",
+      "eligible": 808,
+      "valid_prices": 296,
+      "explicit_no_trade": 0,
+      "unresolved": 512,
+      "price_coverage_pct": 36.6337
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-25",
+      "eligible": 808,
+      "valid_prices": 151,
+      "explicit_no_trade": 0,
+      "unresolved": 657,
+      "price_coverage_pct": 18.6881
+    }
+  ],
+  "reasons": [
+    "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+    "UNRESOLVED_STOCK_DAYS"
+  ],
+  "candidate": "data\\eod_sync\\candidates\\2026-11-18_2026-11-25_3f0fbf3cdd",
+  "finished_at": "2026-11-25T16:49:26.341532+07:00"
+}

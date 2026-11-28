@@ -1,0 +1,49 @@
+{
+  "policy_version": "EOD_QUALITY_1C_V1",
+  "all_history_total_stock_days": 386303,
+  "all_history_status_counts": {
+    "VALID": 236042,
+    "VERIFIED_NO_TRADE": 150226,
+    "INELIGIBLE": 34,
+    "INVALID_DATA": 1
+  },
+  "all_history_eligibility_counts": {
+    "ELIGIBLE": 386269,
+    "INELIGIBLE": 34
+  },
+  "target_2026_11_18_to_27_total_stock_days": 10628,
+  "target_status_counts_before": {
+    "VALID": 6129,
+    "EMPTY_UNRESOLVED": 4499
+  },
+  "target_status_counts_after": {
+    "VALID": 6129,
+    "VERIFIED_NO_TRADE": 4492,
+    "INELIGIBLE": 7
+  },
+  "target_by_board_after": {
+    "HNX": {
+      "VALID": 1318,
+      "VERIFIED_NO_TRADE": 775
+    },
+    "HOSE": {
+      "VALID": 2634,
+      "VERIFIED_NO_TRADE": 239,
+      "INELIGIBLE": 7
+    },
+    "UPCOM": {
+      "VERIFIED_NO_TRADE": 3478,
+      "VALID": 2177
+    }
+  },
+  "official_document_verifications": {
+    "DRH_HOSE_QD762_suspended_days_all_history": 34,
+    "DRH_HOSE_QD762_suspended_days_target_window": 7,
+    "AMY_HOSE_TB2216_pre_first_trade_days": 0,
+    "drh_pdf_sha256": "6d4a1b30d09cc4d8968cf6a886a386d49edbad639cedba76baa9e5faddea44ed",
+    "amy_pdf_sha256": "2368dabf85439c4019a52c4e0eb22720bc8b6d355c9543a47329ff989ac459e7"
+  },
+  "dual_endpoint_zero_match_verified_all_history": 150226,
+  "dual_endpoint_zero_match_verified_target_window": 4492,
+  "zero_return_imputation_invariant": true
+}

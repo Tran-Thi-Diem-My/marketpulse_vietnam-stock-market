@@ -1,0 +1,20 @@
+[
+  {
+    "endpoint": "https://www.google.com/generate_204",
+    "http_status": 204,
+    "date": "Mon, 23 Nov 2026 09:16:17 GMT",
+    "age": null,
+    "rtt_seconds": 0.3355100154876709,
+    "host_minus_http_date_seconds": 4.316532135009766,
+    "note": "Current approximate clock comparison only; no response body or client IP retained."
+  },
+  {
+    "endpoint": "https://www.cloudflare.com/cdn-cgi/trace",
+    "http_status": 200,
+    "date": "Mon, 23 Nov 2026 09:16:18 GMT",
+    "age": null,
+    "rtt_seconds": 0.37009501457214355,
+    "host_minus_http_date_seconds": 3.6703062057495117,
+    "note": "Current approximate clock comparison only; no response body or client IP retained."
+  }
+]

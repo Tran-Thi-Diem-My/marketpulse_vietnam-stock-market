@@ -1,0 +1,76 @@
+{
+  "scope": [
+    "TASK-F01",
+    "TASK-F02",
+    "TASK-F03"
+  ],
+  "excluded": [
+    "TASK-F04"
+  ],
+  "checked_at_utc": "2026-11-28T03:54:15.528966+00:00",
+  "F01": "PASS",
+  "F02": "PARTIAL_PHYSICAL_SHUTDOWN_NOT_TESTED",
+  "F03": "PASS",
+  "preservation": "PASS",
+  "python_unique_tests": 409,
+  "python_seconds": 441.59,
+  "node_tests_passed": 26,
+  "browser": {
+    "startTime": "2026-11-27T17:15:56.662Z",
+    "duration": 273210.646,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "lint_pass": true,
+  "build_pass": true,
+  "real_cloud_restore": "PASS",
+  "fixture_multi_cycle": "PASS",
+  "runtime": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "dependencies": {
+      "pandas": "3.1.1",
+      "numpy": "2.5.5",
+      "requests": "2.34.2",
+      "python-dotenv": "1.2.4",
+      "tzdata": "2026.6"
+    }
+  },
+  "linux_acceptance": {
+    "status": "PASS",
+    "commit_sha": "44e80157c88e71cbed436215edc29721e25e6f50",
+    "run_id": "46103353244",
+    "run_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46103353244",
+    "runner_os": "Linux",
+    "python_unique_tests": 409,
+    "source_sha256": {
+      "scripts/cloud_eod_runner.py": "936771e138688ecfb416f031de69f5abec0d936485b350a29d58c2e8826ab3f5",
+      "scripts/sync_cloud_to_dashboard.py": "d846cdbf0a7deeeeb9d4047ec97ea0efb592226d902bc0df9ca71b65eb8cbb0b",
+      "src/eod_sync/storage_artifacts.py": "ed316987ca834cfc82de18d057c03c4fc4add4b69d4629d0a7946ef8dc4ebf10",
+      "src/eod_preview.py": "e703aa15d370b329ad7f697e9e52cbc85b22dfb4be349409306d596c14f1923f",
+      "src/market_indicators.py": "70e1f1fd1ee580897f1a897588d07de523a327b28e60e8b085d1cccdaae69e4c",
+      "src/market_regime_classifier.py": "a52e469d66b56aa6601c477e2ba56fb6c214e7e0b8774bdff34863675dd22753",
+      "src/intraday/collector.py": "5a40424be61cde6dbe80a0e59e4334b9edd1714348e9e7d862f32bd443921065"
+    },
+    "fixture_e2e_status": "PASS",
+    "live_ssi_requests": 3,
+    "live_cloud_restore": "PASS",
+    "production_cloud_writes": 0,
+    "physical_laptop_shutdown": "NOT_TESTED"
+  },
+  "new_live_ssi_requests": 3,
+  "cloud_data_writes": 0,
+  "production_head_changes": 0,
+  "documentation": [
+    "README.md",
+    ".env.example",
+    "requirements-eod-lock.txt",
+    "docs/system_architecture.md",
+    "docs/data_dictionary.md",
+    "docs/eod_quality_policies.md",
+    "docs/eod_operations.md",
+    "docs/github_actions_daily_eod.md"
+  ]
+}

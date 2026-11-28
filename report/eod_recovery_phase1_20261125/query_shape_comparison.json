@@ -1,0 +1,260 @@
+[
+  {
+    "symbol": "FPT",
+    "kind": "ohlcv",
+    "variant": "full",
+    "count_25": 1,
+    "total_rows": 5,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\FPT_ohlcv_full.json",
+    "values_25": [
+      {
+        "symbol": "FPT",
+        "tradingDate": "2026/11/25",
+        "open": "47550",
+        "high": "47700",
+        "low": "46050",
+        "close": "46050",
+        "volume": "9304700",
+        "value": "428481435000"
+      }
+    ]
+  },
+  {
+    "symbol": "FPT",
+    "kind": "ohlcv",
+    "variant": "single",
+    "count_25": 1,
+    "total_rows": 1,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\FPT_ohlcv_single.json",
+    "values_25": [
+      {
+        "symbol": "FPT",
+        "tradingDate": "2026/11/25",
+        "open": "47550",
+        "high": "47700",
+        "low": "46050",
+        "close": "46050",
+        "volume": "9304700",
+        "value": "428481435000"
+      }
+    ]
+  },
+  {
+    "symbol": "FPT",
+    "kind": "summary",
+    "variant": "full",
+    "count_25": 0,
+    "total_rows": 4,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\FPT_summary_full.json",
+    "values_25": []
+  },
+  {
+    "symbol": "FPT",
+    "kind": "summary",
+    "variant": "single",
+    "count_25": 1,
+    "total_rows": 1,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\FPT_summary_single.json",
+    "values_25": [
+      {
+        "symbol": "FPT",
+        "tradingDate": "2026/11/25",
+        "priceChange": "-800",
+        "priceChangePercentage": "-1.71",
+        "open": "47550",
+        "high": "47700",
+        "low": "46050",
+        "close": "46050",
+        "average": "46678",
+        "totalMatch": "9304700",
+        "totalMatchValue": "434321760000",
+        "totalBuy": "0",
+        "totalTradeBuy": "0",
+        "totalSell": "0",
+        "totalTradeSell": "0",
+        "totalForeignBuy": "2371397",
+        "totalForeignBuyValue": "110532955950",
+        "totalForeignSell": "2354940",
+        "totalForeignSellValue": "110537851650",
+        "remainForeignRoom": "456164835",
+        "totalForeignRoom": "924006547",
+        "totalDeal": null,
+        "totalDealValue": null,
+        "openInterest": null,
+        "settlementPrice": null
+      }
+    ]
+  },
+  {
+    "symbol": "HPG",
+    "kind": "ohlcv",
+    "variant": "full",
+    "count_25": 1,
+    "total_rows": 5,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\HPG_ohlcv_full.json",
+    "values_25": [
+      {
+        "symbol": "HPG",
+        "tradingDate": "2026/11/25",
+        "open": "20450",
+        "high": "20650",
+        "low": "20050",
+        "close": "20050",
+        "volume": "11252200",
+        "value": "225606610000"
+      }
+    ]
+  },
+  {
+    "symbol": "HPG",
+    "kind": "ohlcv",
+    "variant": "single",
+    "count_25": 1,
+    "total_rows": 1,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\HPG_ohlcv_single.json",
+    "values_25": [
+      {
+        "symbol": "HPG",
+        "tradingDate": "2026/11/25",
+        "open": "20450",
+        "high": "20650",
+        "low": "20050",
+        "close": "20050",
+        "volume": "11252200",
+        "value": "225606610000"
+      }
+    ]
+  },
+  {
+    "symbol": "HPG",
+    "kind": "summary",
+    "variant": "full",
+    "count_25": 0,
+    "total_rows": 4,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\HPG_summary_full.json",
+    "values_25": []
+  },
+  {
+    "symbol": "HPG",
+    "kind": "summary",
+    "variant": "single",
+    "count_25": 1,
+    "total_rows": 1,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\HPG_summary_single.json",
+    "values_25": [
+      {
+        "symbol": "HPG",
+        "tradingDate": "2026/11/25",
+        "priceChange": "-350",
+        "priceChangePercentage": "-1.72",
+        "open": "20450",
+        "high": "20650",
+        "low": "20050",
+        "close": "20050",
+        "average": "20284",
+        "totalMatch": "11252200",
+        "totalMatchValue": "228239270000",
+        "totalBuy": "0",
+        "totalTradeBuy": "0",
+        "totalSell": "0",
+        "totalTradeSell": "0",
+        "totalForeignBuy": "616641",
+        "totalForeignBuyValue": "12583583650",
+        "totalForeignSell": "2241514",
+        "totalForeignSellValue": "45554840600",
+        "remainForeignRoom": "2292001252",
+        "totalForeignRoom": "4137052614",
+        "totalDeal": "2091500",
+        "totalDealValue": "39906500000",
+        "openInterest": null,
+        "settlementPrice": null
+      }
+    ]
+  },
+  {
+    "symbol": "ACB",
+    "kind": "ohlcv",
+    "variant": "full",
+    "count_25": 1,
+    "total_rows": 5,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\ACB_ohlcv_full.json",
+    "values_25": [
+      {
+        "symbol": "ACB",
+        "tradingDate": "2026/11/25",
+        "open": "19750",
+        "high": "19900",
+        "low": "19600",
+        "close": "19850",
+        "volume": "6444400",
+        "value": "127921340000"
+      }
+    ]
+  },
+  {
+    "symbol": "ACB",
+    "kind": "ohlcv",
+    "variant": "single",
+    "count_25": 1,
+    "total_rows": 1,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\ACB_ohlcv_single.json",
+    "values_25": [
+      {
+        "symbol": "ACB",
+        "tradingDate": "2026/11/25",
+        "open": "19750",
+        "high": "19900",
+        "low": "19600",
+        "close": "19850",
+        "volume": "6444400",
+        "value": "127921340000"
+      }
+    ]
+  },
+  {
+    "symbol": "ACB",
+    "kind": "summary",
+    "variant": "full",
+    "count_25": 0,
+    "total_rows": 4,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\ACB_summary_full.json",
+    "values_25": []
+  },
+  {
+    "symbol": "ACB",
+    "kind": "summary",
+    "variant": "single",
+    "count_25": 1,
+    "total_rows": 1,
+    "source": "data\\eod_sync\\evidence\\phase1_20261125\\query_shape\\ACB_summary_single.json",
+    "values_25": [
+      {
+        "symbol": "ACB",
+        "tradingDate": "2026/11/25",
+        "priceChange": "100",
+        "priceChangePercentage": "0.51",
+        "open": "19750",
+        "high": "19900",
+        "low": "19600",
+        "close": "19850",
+        "average": "19763",
+        "totalMatch": "6444400",
+        "totalMatchValue": "127357865000",
+        "totalBuy": "0",
+        "totalTradeBuy": "0",
+        "totalSell": "0",
+        "totalTradeSell": "0",
+        "totalForeignBuy": "1415700",
+        "totalForeignBuyValue": "28036175000",
+        "totalForeignSell": "3385100",
+        "totalForeignSellValue": "66797360000",
+        "remainForeignRoom": "473111724",
+        "totalForeignRoom": "1741326587",
+        "totalDeal": null,
+        "totalDealValue": null,
+        "openInterest": null,
+        "settlementPrice": null
+      }
+    ]
+  }
+]

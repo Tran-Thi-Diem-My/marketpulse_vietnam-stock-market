@@ -1,0 +1,63 @@
+{
+  "bootstrap": {
+    "key": "bootstrap/baseline-3594b50f65fcfbc62008/storage-manifest.json",
+    "sha256": "db45f803c3a823220feeaa4f44ba0a747b7766c6d0e9b26d67b30ecb658be83b"
+  },
+  "channels": {
+    "historical": {
+      "bundle": {
+        "key": "historical/releases/all_vnindex_confirmed_ea470857f4/storage-manifest.json",
+        "sha256": "177f2d3f1d84aa74147116a99b2f35a16c0f3125ebfb64750f9daba37a6968cc"
+      },
+      "source_release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+      "remote_activation": {
+        "pointer": {
+          "schema_version": 1,
+          "channel": "historical",
+          "revision_id": "c8fec8976d2540929f68825e28e8c15a",
+          "release_id": "all_vnindex_confirmed_ea470857f4",
+          "storage_bundle": {
+            "key": "historical/releases/all_vnindex_confirmed_ea470857f4/storage-manifest.json",
+            "sha256": "177f2d3f1d84aa74147116a99b2f35a16c0f3125ebfb64750f9daba37a6968cc"
+          },
+          "producer_manifest_sha256": "ef67a6ce950957cc54d40947a901af42272db9f4736b9096aac68f898fd4b9ee",
+          "committed_at": "2026-11-27T15:47:45.276286+00:00",
+          "previous_revision_id": null,
+          "previous_revision_sha256": null,
+          "legacy_historical_migration": true
+        },
+        "etag": "17Uagh3Csh2u1JkhgGraFx69gxz4CxVfi:7671d76b447d4f11a14d9ddd07534399",
+        "version_id": "0B9o6gFhikOwRTnB6MVVIcTh5cXVRWS9iSVJvc2t3K3BtMXlnPQ",
+        "response_loss_reconciled": false
+      }
+    },
+    "provisional": {
+      "bundle": {
+        "key": "provisional/releases/prov_C3_COVERAGE_f2bedbf9/storage-manifest.json",
+        "sha256": "73236a3da143774e31a2aa16692a646e7219716b78fb70bc08f3faeb22458d59"
+      },
+      "source_release": "data/eod_sync/provisional/releases/prov_C3_COVERAGE_f2bedbf9",
+      "remote_activation": {
+        "pointer": {
+          "schema_version": 1,
+          "channel": "provisional",
+          "revision_id": "97267515cf75496eb33bf13bf6e0dcb2",
+          "release_id": "prov_C3_COVERAGE_f2bedbf9",
+          "storage_bundle": {
+            "key": "provisional/releases/prov_C3_COVERAGE_f2bedbf9/storage-manifest.json",
+            "sha256": "73236a3da143774e31a2aa16692a646e7219716b78fb70bc08f3faeb22458d59"
+          },
+          "producer_manifest_sha256": "d43b506a6666eca258467a5fc846ef0d1a44c6f8198cbfade8af306c16e9240c",
+          "committed_at": "2026-11-27T15:48:27.952360+00:00",
+          "previous_revision_id": null,
+          "previous_revision_sha256": null,
+          "legacy_historical_migration": false
+        },
+        "etag": "1aJJFt0wTUO0z2Ai7MDPbwFMz25O_LLUE:41d2ebff2c4f48be87f288b7e1ae609b",
+        "version_id": "0B9o6gFhikOwRK290RGp6Vjc0VzhkVUJadFpWdVQwOE50NmVRPQ",
+        "response_loss_reconciled": false
+      }
+    }
+  },
+  "production_active_manifests_changed": true
+}

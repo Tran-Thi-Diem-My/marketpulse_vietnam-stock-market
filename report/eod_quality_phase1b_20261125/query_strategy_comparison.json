@@ -1,0 +1,4445 @@
+{
+  "sample_plan": {
+    "sample": [
+      {
+        "board": "HOSE",
+        "symbol": "ABR",
+        "groups": [
+          "C_WITH_HISTORY"
+        ],
+        "single_days": [
+          "2026-11-18",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HOSE",
+        "symbol": "ACL",
+        "groups": [
+          "B_INTERMITTENT"
+        ],
+        "single_days": [
+          "2026-11-20",
+          "2026-11-23"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HNX",
+        "symbol": "LCD",
+        "groups": [
+          "A_WITHOUT_HISTORY"
+        ],
+        "single_days": [
+          "2026-11-18",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HNX",
+        "symbol": "ALT",
+        "groups": [
+          "C_WITH_HISTORY"
+        ],
+        "single_days": [
+          "2026-11-18",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HNX",
+        "symbol": "ADC",
+        "groups": [
+          "B_INTERMITTENT"
+        ],
+        "single_days": [
+          "2026-11-18",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "UPCOM",
+        "symbol": "ART",
+        "groups": [
+          "A_WITHOUT_HISTORY"
+        ],
+        "single_days": [
+          "2026-11-18",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "UPCOM",
+        "symbol": "ANI",
+        "groups": [
+          "C_WITH_HISTORY"
+        ],
+        "single_days": [
+          "2026-11-18",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "UPCOM",
+        "symbol": "A32",
+        "groups": [
+          "B_INTERMITTENT"
+        ],
+        "single_days": [
+          "2026-11-19",
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HOSE",
+        "symbol": "AMY",
+        "groups": [
+          "D_NEW_TO_ACTIVE_CATALOG"
+        ],
+        "single_days": [
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HOSE",
+        "symbol": "BMJ",
+        "groups": [
+          "D_NEW_TO_ACTIVE_CATALOG"
+        ],
+        "single_days": [
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HOSE",
+        "symbol": "FPT",
+        "groups": [
+          "CONTROL_OR_BNW"
+        ],
+        "single_days": [
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "HNX",
+        "symbol": "SHS",
+        "groups": [
+          "CONTROL_OR_BNW"
+        ],
+        "single_days": [
+          "2026-11-25"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      },
+      {
+        "board": "UPCOM",
+        "symbol": "BNW",
+        "groups": [
+          "CONTROL_OR_BNW"
+        ],
+        "single_days": [
+          "2026-11-20",
+          "2026-11-23"
+        ],
+        "range_from": "2026-11-18",
+        "range_to": "2026-11-25",
+        "dates_in_universe": [
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23",
+          "2026-11-25"
+        ]
+      }
+    ],
+    "sampling": "Deterministic first symbol per board/cohort, plus new identities and positive controls",
+    "rate_rps": 2,
+    "max_attempts_per_request": 2,
+    "max_logical_requests": 110,
+    "max_symbols": 15,
+    "selection_fixed_before_fetch": true,
+    "not_a_random_population_estimate": true
+  },
+  "evidence_batch": "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z",
+  "logical_requests": 108,
+  "http_calls": 108,
+  "elapsed_seconds_sum": 44.93848749996687,
+  "failed_logical_requests": 36,
+  "results": [
+    {
+      "number": 1,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 1.210677900002338,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:33.032633+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:33.059988+00:00"
+    },
+    {
+      "number": 2,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/18",
+        "to": "2026/11/18",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.12111340000046766,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:33.186663+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:33.212611+00:00"
+    },
+    {
+      "number": 3,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.46745910000026925,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:33.686679+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:33.739442+00:00"
+    },
+    {
+      "number": 4,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.7340971999983594,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:34.476050+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\004_ABR_summary_range\\ABR_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\004_ABR_summary_range\\ABR_page1.json": "3de8e7849fff80faeed83d167e0ccc7a06c37f4c7ad0a914dd878715ffc47e36"
+      },
+      "checked_at_utc": "2026-11-25T10:42:34.531544+00:00"
+    },
+    {
+      "number": 5,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/18",
+        "to": "2026/11/18"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.1631861999994726,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:34.688676+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\005_ABR_summary_single\\ABR_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\005_ABR_summary_single\\ABR_page1.json": "2d783baf247e22db32184e8214b7e01397fab5cc412c1396c5f59688e90edcc2"
+      },
+      "checked_at_utc": "2026-11-25T10:42:34.732274+00:00"
+    },
+    {
+      "number": 6,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4668110999991768,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:35.189870+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\006_ABR_summary_single\\ABR_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\006_ABR_summary_single\\ABR_page1.json": "382546e86fbe0291face460f06770811ffb2684c4198cabe00c21707fc6cad7c"
+      },
+      "checked_at_utc": "2026-11-25T10:42:35.270635+00:00"
+    },
+    {
+      "number": 7,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4102310000016587,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:35.692866+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:35.778846+00:00"
+    },
+    {
+      "number": 8,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/20",
+        "to": "2026/11/20",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.40415740000025835,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:36.194958+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:36.266542+00:00"
+    },
+    {
+      "number": 9,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/23",
+        "to": "2026/11/23",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-23",
+      "to": "2026-11-23",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4195350999980292,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:36.699507+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:36.791758+00:00"
+    },
+    {
+      "number": 10,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4098474999991595,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:37.202697+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\010_ACL_summary_range\\ACL_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\010_ACL_summary_range\\ACL_page1.json": "70d6b9063b177b578ed2a8c9e56cc7f86791cac0a1f9c14f2480d326e2be58bd"
+      },
+      "checked_at_utc": "2026-11-25T10:42:37.308258+00:00"
+    },
+    {
+      "number": 11,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/20",
+        "to": "2026/11/20"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.6641313000000082,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:37.978403+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\011_ACL_summary_single\\ACL_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\011_ACL_summary_single\\ACL_page1.json": "4dcd0370b0f4dbf8b3967bc69237b3a281e7398363d89a747d4c454f666583d2"
+      },
+      "checked_at_utc": "2026-11-25T10:42:38.078434+00:00"
+    },
+    {
+      "number": 12,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/23",
+        "to": "2026/11/23"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-23",
+      "to": "2026-11-23",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.14317940000182716,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:38.223800+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\012_ACL_summary_single\\ACL_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\012_ACL_summary_single\\ACL_page1.json": "23bed1d6d72f3fefa3aca9e580490916ad320e3e65102f5813fbc75617f77ab1"
+      },
+      "checked_at_utc": "2026-11-25T10:42:38.343587+00:00"
+    },
+    {
+      "number": 13,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3728631000012683,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:38.725681+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:38.828675+00:00"
+    },
+    {
+      "number": 14,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/18",
+        "to": "2026/11/18",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3985891000011179,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:39.233661+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:39.307902+00:00"
+    },
+    {
+      "number": 15,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4111693999984709,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:39.727167+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:39.832356+00:00"
+    },
+    {
+      "number": 16,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.37958720000096946,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:40.219403+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\016_LCD_summary_range\\LCD_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\016_LCD_summary_range\\LCD_page1.json": "92af87dbf8f5ad9e79f4751de0b3fed624c55cad43da8dc9c3e811d8fe17785e"
+      },
+      "checked_at_utc": "2026-11-25T10:42:40.346408+00:00"
+    },
+    {
+      "number": 17,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/18",
+        "to": "2026/11/18"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.6336893999978201,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:40.970283+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\017_LCD_summary_single\\LCD_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\017_LCD_summary_single\\LCD_page1.json": "7494cdcc5af7cd6f95bb6fe11193b168fd3e63fc8747ee688f4262b62027e7d0"
+      },
+      "checked_at_utc": "2026-11-25T10:42:41.156634+00:00"
+    },
+    {
+      "number": 18,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.12216739999712445,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:41.293160+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\018_LCD_summary_single\\LCD_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\018_LCD_summary_single\\LCD_page1.json": "1932969605520af45cdc085b76dccadd131965a4b2cca47c374a86a1f4da755c"
+      },
+      "checked_at_utc": "2026-11-25T10:42:41.345478+00:00"
+    },
+    {
+      "number": 19,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4455560999995214,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:41.799043+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:41.824232+00:00"
+    },
+    {
+      "number": 20,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/18",
+        "to": "2026/11/18",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4633947000002081,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:42.290824+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:42.362739+00:00"
+    },
+    {
+      "number": 21,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4287211999981082,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:42.800631+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:42.877740+00:00"
+    },
+    {
+      "number": 22,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4255053999986558,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:43.296446+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\022_ALT_summary_range\\ALT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\022_ALT_summary_range\\ALT_page1.json": "97ea13b3e4a21d03f7be6fb6a16766eb7f05d8686ff04e5a41d8000a3b96a5ba"
+      },
+      "checked_at_utc": "2026-11-25T10:42:43.455151+00:00"
+    },
+    {
+      "number": 23,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/18",
+        "to": "2026/11/18"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.355760200000077,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:43.808208+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\023_ALT_summary_single\\ALT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\023_ALT_summary_single\\ALT_page1.json": "39d02c9636a84529d03574289a0c3cc5269effeb842d0cecfa147dd662defab4"
+      },
+      "checked_at_utc": "2026-11-25T10:42:43.995550+00:00"
+    },
+    {
+      "number": 24,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.3170477999992727,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:44.307865+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\024_ALT_summary_single\\ALT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\024_ALT_summary_single\\ALT_page1.json": "c77817749d3a3ab5d570f3dc35e2aa917c9c80857494856fd2f4bd2f9c0c7cc2"
+      },
+      "checked_at_utc": "2026-11-25T10:42:44.441322+00:00"
+    },
+    {
+      "number": 25,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3572319000013522,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:44.811588+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:44.900163+00:00"
+    },
+    {
+      "number": 26,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/18",
+        "to": "2026/11/18",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3900218999988283,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:45.297737+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:45.371410+00:00"
+    },
+    {
+      "number": 27,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4255159000022104,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:45.800862+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:45.945169+00:00"
+    },
+    {
+      "number": 28,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-19"
+      ],
+      "elapsed_seconds": 0.3668145999981789,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:46.314065+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\028_ADC_summary_range\\ADC_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\028_ADC_summary_range\\ADC_page1.json": "9bc24125b49cf2941181540850b9b5a8be81f8240fd12d6b7b8e81d0b789ae1e"
+      },
+      "checked_at_utc": "2026-11-25T10:42:46.410198+00:00"
+    },
+    {
+      "number": 29,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/18",
+        "to": "2026/11/18"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3966669000001275,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:46.799899+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\029_ADC_summary_single\\ADC_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\029_ADC_summary_single\\ADC_page1.json": "cbb1a9974483c556a036c32e7324ec45fde75891e24c9066a16c0f8cec2ff3ce"
+      },
+      "checked_at_utc": "2026-11-25T10:42:46.972565+00:00"
+    },
+    {
+      "number": 30,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.33225579999998445,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:47.308097+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\030_ADC_summary_single\\ADC_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\030_ADC_summary_single\\ADC_page1.json": "b3aea1c702a57c5ee0ae7d952be85bf60b9be72dbd819d47f2f1fd5f61e3f6af"
+      },
+      "checked_at_utc": "2026-11-25T10:42:47.424926+00:00"
+    },
+    {
+      "number": 31,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3605321999966691,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:47.796064+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:47.842135+00:00"
+    },
+    {
+      "number": 32,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/18",
+        "to": "2026/11/18",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4520370999998704,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:48.307744+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:48.376669+00:00"
+    },
+    {
+      "number": 33,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.42133770000145887,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:48.808649+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:48.946364+00:00"
+    },
+    {
+      "number": 34,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3767550000011397,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:49.310524+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\034_ART_summary_range\\ART_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\034_ART_summary_range\\ART_page1.json": "2285fb63ad00a9c4fc4aa42010fe0761d17c8ef5398f18b9e456da3e002fd597"
+      },
+      "checked_at_utc": "2026-11-25T10:42:49.495147+00:00"
+    },
+    {
+      "number": 35,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/18",
+        "to": "2026/11/18"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3270626000012271,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:49.820089+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\035_ART_summary_single\\ART_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\035_ART_summary_single\\ART_page1.json": "18db69320c176795730fbece43872e91c88a856638521ef9c3133631dd01799d"
+      },
+      "checked_at_utc": "2026-11-25T10:42:49.987985+00:00"
+    },
+    {
+      "number": 36,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5773816000000807,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:50.578029+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\036_ART_summary_single\\ART_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\036_ART_summary_single\\ART_page1.json": "989ea416604ff2829ac78771fff6803d0e45272efa3841c73731a9ddce76a326"
+      },
+      "checked_at_utc": "2026-11-25T10:42:50.776870+00:00"
+    },
+    {
+      "number": 37,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.13162150000061956,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:50.921190+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:51.076766+00:00"
+    },
+    {
+      "number": 38,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/18",
+        "to": "2026/11/18",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.43479369999840856,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:51.524380+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:51.662415+00:00"
+    },
+    {
+      "number": 39,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.22991339999862248,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:51.897732+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:52.013496+00:00"
+    },
+    {
+      "number": 40,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4059653000003891,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:52.407779+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\040_ANI_summary_range\\ANI_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\040_ANI_summary_range\\ANI_page1.json": "e0fd5ebc3e53b4487b1516a8f039c487b06358855461c1137150a579ecfd7126"
+      },
+      "checked_at_utc": "2026-11-25T10:42:52.615519+00:00"
+    },
+    {
+      "number": 41,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/18",
+        "to": "2026/11/18"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3000735000023269,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:52.911441+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\041_ANI_summary_single\\ANI_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\041_ANI_summary_single\\ANI_page1.json": "77e0a24b3eeda30f3c029cb2738205a520bef44387387f7c30cf40767e6f39d6"
+      },
+      "checked_at_utc": "2026-11-25T10:42:53.059058+00:00"
+    },
+    {
+      "number": 42,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.36552339999980177,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:53.419558+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\042_ANI_summary_single\\ANI_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\042_ANI_summary_single\\ANI_page1.json": "b118d32f0bb6d36aaf007fd90ea45f98774d27170d63e5be4e198399b71f5402"
+      },
+      "checked_at_utc": "2026-11-25T10:42:53.631114+00:00"
+    },
+    {
+      "number": 43,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.2670518000013544,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:53.910334+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:54.078471+00:00"
+    },
+    {
+      "number": 44,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/19",
+        "to": "2026/11/19",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-19",
+      "to": "2026-11-19",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.31205010000121547,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:54.402499+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:54.538893+00:00"
+    },
+    {
+      "number": 45,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.36430549999931827,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:54.911212+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:54.966081+00:00"
+    },
+    {
+      "number": 46,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-18"
+      ],
+      "elapsed_seconds": 0.4369297000012011,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:55.402332+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\046_A32_summary_range\\A32_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\046_A32_summary_range\\A32_page1.json": "3656e24fa956432d3d20c16d4d52deab9aba318990cf36ce34e8e732e39225ef"
+      },
+      "checked_at_utc": "2026-11-25T10:42:55.507219+00:00"
+    },
+    {
+      "number": 47,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/19",
+        "to": "2026/11/19"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-19",
+      "to": "2026-11-19",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.40556310000101803,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:55.906164+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\047_A32_summary_single\\A32_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\047_A32_summary_single\\A32_page1.json": "169c78a8f2b11405df25cc772491b667108223340267baf6962ee838a14e8f3e"
+      },
+      "checked_at_utc": "2026-11-25T10:42:56.045162+00:00"
+    },
+    {
+      "number": 48,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.36528099999850383,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:56.411042+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\048_A32_summary_single\\A32_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\048_A32_summary_single\\A32_page1.json": "cf19aab2f135e272d6c359f471209b48c57da298b0cd2587741c8dbe6f4dff16"
+      },
+      "checked_at_utc": "2026-11-25T10:42:56.601651+00:00"
+    },
+    {
+      "number": 49,
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "AMY",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.29787969999961206,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:56.908492+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:57.045394+00:00"
+    },
+    {
+      "number": 50,
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "AMY",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3464660999998159,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:57.405018+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:57.556014+00:00"
+    },
+    {
+      "number": 51,
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "AMY",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.34773519999725977,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:57.904745+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\051_AMY_summary_range\\AMY_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\051_AMY_summary_range\\AMY_page1.json": "5f672963fc524d2d2f214799084dc7e39efdcd5803cc0fb2d6fd1a0910a9e0ad"
+      },
+      "checked_at_utc": "2026-11-25T10:42:58.030635+00:00"
+    },
+    {
+      "number": 52,
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "AMY",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.37952600000062375,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:58.410850+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\052_AMY_summary_single\\AMY_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\052_AMY_summary_single\\AMY_page1.json": "2fb0dce89778a4c1e962a917b9192334f21650a05e8b7bf5cd9ee5bdd279ab21"
+      },
+      "checked_at_utc": "2026-11-25T10:42:58.453273+00:00"
+    },
+    {
+      "number": 53,
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "BMJ",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.45522239999991143,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:58.910354+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:59.052023+00:00"
+    },
+    {
+      "number": 54,
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "BMJ",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3452608000006876,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:59.410255+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:42:59.497216+00:00"
+    },
+    {
+      "number": 55,
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "BMJ",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4241697999968892,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:42:59.910245+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\055_BMJ_summary_range\\BMJ_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\055_BMJ_summary_range\\BMJ_page1.json": "29ca5550d7534f827fe0242c851620590895235bb4d1e2d51b11a764ef6699d8"
+      },
+      "checked_at_utc": "2026-11-25T10:43:00.107568+00:00"
+    },
+    {
+      "number": 56,
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "BMJ",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.3176640999990923,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:00.422607+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\056_BMJ_summary_single\\BMJ_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\056_BMJ_summary_single\\BMJ_page1.json": "3436a9593aff3671e9ca461863260193103145e77ea3b7911109877c00c3a918"
+      },
+      "checked_at_utc": "2026-11-25T10:43:00.531249+00:00"
+    },
+    {
+      "number": 57,
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "FPT",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3869003999971028,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:00.926658+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:01.026251+00:00"
+    },
+    {
+      "number": 58,
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "FPT",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4042236999994202,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:01.433819+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:01.488178+00:00"
+    },
+    {
+      "number": 59,
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "FPT",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 5,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4480648000026122,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:01.926940+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\059_FPT_summary_range\\FPT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\059_FPT_summary_range\\FPT_page1.json": "215d44919080bf416c4de544273d75e54a006e85b57d23136acb011f72207e25"
+      },
+      "checked_at_utc": "2026-11-25T10:43:02.089397+00:00"
+    },
+    {
+      "number": 60,
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "FPT",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.34596329999840236,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:02.433524+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\060_FPT_summary_single\\FPT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\060_FPT_summary_single\\FPT_page1.json": "d56ae26aa6251c5e9da0aad190f1754ad1c4c0062e3b0a4f132bbc69829e04fd"
+      },
+      "checked_at_utc": "2026-11-25T10:43:02.595530+00:00"
+    },
+    {
+      "number": 61,
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "FPT",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 5,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.33397039999908884,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:02.923495+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\061_FPT_ohlcv_range_legacy_timestamp\\FPT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\061_FPT_ohlcv_range_legacy_timestamp\\FPT_page1.json": "d74a15920fb5d9919dd00943503e2180a4db733dace2532ec95b60bfd5e36552"
+      },
+      "checked_at_utc": "2026-11-25T10:43:03.111134+00:00"
+    },
+    {
+      "number": 62,
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "FPT",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.3215162999986205,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:03.429099+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\062_FPT_ohlcv_single_legacy_timestamp\\FPT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\062_FPT_ohlcv_single_legacy_timestamp\\FPT_page1.json": "a7303a58df6fc1228edd8c144b8fad0c552037e922443751b1c7aa9eff2108ad"
+      },
+      "checked_at_utc": "2026-11-25T10:43:03.621645+00:00"
+    },
+    {
+      "number": 63,
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "SHS",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.2961357999993197,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:03.928688+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:04.009744+00:00"
+    },
+    {
+      "number": 64,
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "SHS",
+        "from": "2026/11/25",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.407227799998509,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:04.427987+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:04.576327+00:00"
+    },
+    {
+      "number": 65,
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "SHS",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 5,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.33879970000270987,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:04.910751+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\065_SHS_summary_range\\SHS_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\065_SHS_summary_range\\SHS_page1.json": "1d5373fc3c7426a0c3c65613b5b90988f83964704ccec1472c97c069193a2497"
+      },
+      "checked_at_utc": "2026-11-25T10:43:05.029733+00:00"
+    },
+    {
+      "number": 66,
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "SHS",
+        "from": "2026/11/25",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.3901968999998644,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:05.418589+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\066_SHS_summary_single\\SHS_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\066_SHS_summary_single\\SHS_page1.json": "3bd9f865d34862fa2193399859eb0644c690ced769cdecaf9db3271dd5169eda"
+      },
+      "checked_at_utc": "2026-11-25T10:43:05.571513+00:00"
+    },
+    {
+      "number": 67,
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "SHS",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 5,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.35995659999753116,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:05.930554+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\067_SHS_ohlcv_range_legacy_timestamp\\SHS_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\067_SHS_ohlcv_range_legacy_timestamp\\SHS_page1.json": "ed2330c7f47c8e70d0ed57c2819e5ba9385cb6740e00fc123b69abc56b91d52b"
+      },
+      "checked_at_utc": "2026-11-25T10:43:06.122633+00:00"
+    },
+    {
+      "number": 68,
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "SHS",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.3374273000008543,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:06.440900+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\068_SHS_ohlcv_single_legacy_timestamp\\SHS_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\068_SHS_ohlcv_single_legacy_timestamp\\SHS_page1.json": "7cc092784a7d4bcb37a1ad850fae891ec663a62d29adccfa5971df9a25f06754"
+      },
+      "checked_at_utc": "2026-11-25T10:43:06.670041+00:00"
+    },
+    {
+      "number": 69,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "range",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/18",
+        "to": "2026/11/25",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.25250859999869135,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:06.927933+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:06.994140+00:00"
+    },
+    {
+      "number": 70,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/20",
+        "to": "2026/11/20",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.42119779999848106,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:07.426023+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:07.584845+00:00"
+    },
+    {
+      "number": 71,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/23",
+        "to": "2026/11/23",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-23",
+      "to": "2026-11-23",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.3433760000007169,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:07.932340+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:08.077324+00:00"
+    },
+    {
+      "number": 72,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "range",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/18",
+        "to": "2026/11/25"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.35663669999848935,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:08.427633+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\072_BNW_summary_range\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\072_BNW_summary_range\\BNW_page1.json": "457f9934bfaa2c8b27d9fef6c6a615e3ebc22b22dd771354c1914693dc9ce331"
+      },
+      "checked_at_utc": "2026-11-25T10:43:08.679293+00:00"
+    },
+    {
+      "number": 73,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/20",
+        "to": "2026/11/20"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5230869999977585,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:09.199792+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\073_BNW_summary_single\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\073_BNW_summary_single\\BNW_page1.json": "d3dedd6839d6cb80b1dcdbf65ecbac5fd6c0cf10c51d5898010ebbf291cf616c"
+      },
+      "checked_at_utc": "2026-11-25T10:43:09.298843+00:00"
+    },
+    {
+      "number": 74,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "summary",
+      "shape": "single",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/23",
+        "to": "2026/11/23"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-11-23",
+      "to": "2026-11-23",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.15166639999733889,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:09.435131+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\074_BNW_summary_single\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\074_BNW_summary_single\\BNW_page1.json": "50f80061e246858f02b652bb3e529bd582dd4b0f10dc6f732b8e5cd57ff0565e"
+      },
+      "checked_at_utc": "2026-11-25T10:43:09.591259+00:00"
+    },
+    {
+      "number": 75,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.3471176999992167,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:09.937998+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\075_BNW_ohlcv_range_legacy_timestamp\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\075_BNW_ohlcv_range_legacy_timestamp\\BNW_page1.json": "12494392d594e65a0f3e2f54bd23b82e7cb03ed5e8e31209273fef4f72024191"
+      },
+      "checked_at_utc": "2026-11-25T10:43:10.128247+00:00"
+    },
+    {
+      "number": 76,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/23 00:00:00",
+        "to": "2026/11/23 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-23",
+      "to": "2026-11-23",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5809898999978031,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:10.704312+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\076_BNW_ohlcv_single_legacy_timestamp\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\076_BNW_ohlcv_single_legacy_timestamp\\BNW_page1.json": "00a5ef78aa83b890566ce293501c9c2e18cd99373c923beff4243d30ebb90d9a"
+      },
+      "checked_at_utc": "2026-11-25T10:43:10.843078+00:00"
+    },
+    {
+      "number": 77,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "BNW_EXACT_DAY"
+      ],
+      "kind": "ohlcv",
+      "shape": "bnw_exact",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/04/14",
+        "to": "2026/04/14",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-04-14",
+      "to": "2026-04-14",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.11893229999986943,
+      "error_type": "HTTPError",
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:10.970904+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 400
+        }
+      ],
+      "source_paths": [],
+      "source_sha256": {},
+      "checked_at_utc": "2026-11-25T10:43:11.097377+00:00"
+    },
+    {
+      "number": 78,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "BNW_EXACT_DAY"
+      ],
+      "kind": "summary",
+      "shape": "bnw_exact",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/04/14",
+        "to": "2026/04/14"
+      },
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "from": "2026-04-14",
+      "to": "2026-04-14",
+      "rows": 1,
+      "observed_dates": [
+        "2026-04-14"
+      ],
+      "elapsed_seconds": 0.6507080999981554,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:43:11.743821+00:00",
+          "endpoint": "/api/v3/data/securitiesSummary",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\078_BNW_summary_bnw_exact\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\078_BNW_summary_bnw_exact\\BNW_page1.json": "5258316ec80739feb55834256ddf6dc3292a0d075230f405d1de5e43694fd3a7"
+      },
+      "checked_at_utc": "2026-11-25T10:43:11.874293+00:00"
+    },
+    {
+      "number": 79,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 1.0662724999965576,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:22.383410+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\079_ABR_ohlcv_range_legacy_timestamp\\ABR_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\079_ABR_ohlcv_range_legacy_timestamp\\ABR_page1.json": "578c7f2857bc461435d1b0d521bd2351c7c88cfc85380d093cd850085fb32bdc"
+      },
+      "checked_at_utc": "2026-11-25T10:45:22.434282+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 80,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/18 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.18386489999829791,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:22.599401+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\080_ABR_ohlcv_single_legacy_timestamp\\ABR_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\080_ABR_ohlcv_single_legacy_timestamp\\ABR_page1.json": "c887abf96d06dcc521facef3d3b2c802929665958910680e3d44c70c4fdad11e"
+      },
+      "checked_at_utc": "2026-11-25T10:45:22.632870+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 81,
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ABR",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.49450900000010733,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:23.084521+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\081_ABR_ohlcv_single_legacy_timestamp\\ABR_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\081_ABR_ohlcv_single_legacy_timestamp\\ABR_page1.json": "7c5a19ba98ca7928f3de61bfc8a62b8b0c8d4aad92077069b5f559ebe63ad3dc"
+      },
+      "checked_at_utc": "2026-11-25T10:45:23.166138+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 82,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4708327000007557,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:23.601424+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\082_ACL_ohlcv_range_legacy_timestamp\\ACL_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\082_ACL_ohlcv_range_legacy_timestamp\\ACL_page1.json": "a93ba4df1e6990b8ed971823cb815ad518be3c05aeeb897116d2577e38bd6dc7"
+      },
+      "checked_at_utc": "2026-11-25T10:45:23.647184+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 83,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/20 00:00:00",
+        "to": "2026/11/20 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.48537750000105007,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:24.091431+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\083_ACL_ohlcv_single_legacy_timestamp\\ACL_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\083_ACL_ohlcv_single_legacy_timestamp\\ACL_page1.json": "00876d623b0631965db96c27493d6f0130fd47c8774d58f00be758f990ef5c9c"
+      },
+      "checked_at_utc": "2026-11-25T10:45:24.166474+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 84,
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ACL",
+        "from": "2026/11/23 00:00:00",
+        "to": "2026/11/23 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-23",
+      "to": "2026-11-23",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4482453999989957,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:24.574175+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\084_ACL_ohlcv_single_legacy_timestamp\\ACL_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\084_ACL_ohlcv_single_legacy_timestamp\\ACL_page1.json": "1e0fd2aba7682baa1ef184e7c78159151abf671875967ca1502f24c32d90ada6"
+      },
+      "checked_at_utc": "2026-11-25T10:45:24.629024+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 85,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5130163000030734,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:25.109358+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\085_LCD_ohlcv_range_legacy_timestamp\\LCD_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\085_LCD_ohlcv_range_legacy_timestamp\\LCD_page1.json": "4358780f05bae2c780505e9dd2d58d0c1839cd63ff450b26ac63d6485733c1c2"
+      },
+      "checked_at_utc": "2026-11-25T10:45:25.157285+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 86,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/18 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5248752000006789,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:25.625254+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\086_LCD_ohlcv_single_legacy_timestamp\\LCD_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\086_LCD_ohlcv_single_legacy_timestamp\\LCD_page1.json": "93770dcab4804edcb18c574f0d435cb09c3395728ef41c66ad5df063f0f78ced"
+      },
+      "checked_at_utc": "2026-11-25T10:45:25.734525+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 87,
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "LCD",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.7708982999974978,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:26.401989+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\087_LCD_ohlcv_single_legacy_timestamp\\LCD_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\087_LCD_ohlcv_single_legacy_timestamp\\LCD_page1.json": "ecf39d282264b9b236bc5a746e126e465c43c441c1c76de6dbf0d402e430acf7"
+      },
+      "checked_at_utc": "2026-11-25T10:45:26.545322+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 88,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.21548840000104974,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:26.706422+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\088_ALT_ohlcv_range_legacy_timestamp\\ALT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\088_ALT_ohlcv_range_legacy_timestamp\\ALT_page1.json": "83d0731cc66fa1043e4520f3ca59c6269f9955dbe5156061afe0911c4beca3ed"
+      },
+      "checked_at_utc": "2026-11-25T10:45:26.801892+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 89,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/18 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5625873999997566,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:27.300237+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\089_ALT_ohlcv_single_legacy_timestamp\\ALT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\089_ALT_ohlcv_single_legacy_timestamp\\ALT_page1.json": "6cb174d826e29de300fe2b15d6e969c5431462496d09316195c0a50023d12b9b"
+      },
+      "checked_at_utc": "2026-11-25T10:45:27.410324+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 90,
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ALT",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.6730490000009013,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:27.952537+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\090_ALT_ohlcv_single_legacy_timestamp\\ALT_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\090_ALT_ohlcv_single_legacy_timestamp\\ALT_page1.json": "7154aaab0fcff26bed1e52f8d83c6187b3299b7c4ba2c956e078ad7587917579"
+      },
+      "checked_at_utc": "2026-11-25T10:45:28.130016+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 91,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-19"
+      ],
+      "elapsed_seconds": 0.22940860000016983,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:28.283855+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\091_ADC_ohlcv_range_legacy_timestamp\\ADC_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\091_ADC_ohlcv_range_legacy_timestamp\\ADC_page1.json": "496f1e58d79c41750e6749f44fcc154748c65fde03cfaffdb1f94b1ff7660bc6"
+      },
+      "checked_at_utc": "2026-11-25T10:45:28.408656+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 92,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/18 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.38586969999960274,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:28.752473+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\092_ADC_ohlcv_single_legacy_timestamp\\ADC_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\092_ADC_ohlcv_single_legacy_timestamp\\ADC_page1.json": "8e1ffb630e6bcdc8fd430fd7d5dc491f0998ad7d9e96f0544ed9942ed7b8ae7b"
+      },
+      "checked_at_utc": "2026-11-25T10:45:28.816714+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 93,
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ADC",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5392293999975664,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:29.267002+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\093_ADC_ohlcv_single_legacy_timestamp\\ADC_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\093_ADC_ohlcv_single_legacy_timestamp\\ADC_page1.json": "5f50aae4f5123c12fc9200a1fc7f52113f8cc5690fc74ff712eadc4aaea1e6fd"
+      },
+      "checked_at_utc": "2026-11-25T10:45:29.393801+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 94,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.43799009999929694,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:29.753370+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\094_ART_ohlcv_range_legacy_timestamp\\ART_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\094_ART_ohlcv_range_legacy_timestamp\\ART_page1.json": "275817bf7c38a9bfe4543fef6d61f4dea3cf5fbab34a8bf3cf9644fc1d91c489"
+      },
+      "checked_at_utc": "2026-11-25T10:45:29.847447+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 95,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/18 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.47847299999921233,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:30.250457+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\095_ART_ohlcv_single_legacy_timestamp\\ART_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\095_ART_ohlcv_single_legacy_timestamp\\ART_page1.json": "23d4d42f08f95bd5213b23b67d1a8c36a394791fc08fe217442f76f9568531c9"
+      },
+      "checked_at_utc": "2026-11-25T10:45:30.340408+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 96,
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ART",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5297682999989775,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:30.757856+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\096_ART_ohlcv_single_legacy_timestamp\\ART_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\096_ART_ohlcv_single_legacy_timestamp\\ART_page1.json": "7a9edf6f138c1660cee01ced57978d7bf24d10dddb18423fc710d489683a96a9"
+      },
+      "checked_at_utc": "2026-11-25T10:45:30.918949+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 97,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4620333999991999,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:31.284185+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\097_ANI_ohlcv_range_legacy_timestamp\\ANI_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\097_ANI_ohlcv_range_legacy_timestamp\\ANI_page1.json": "d2d6126c805fd602ca3355ba73b86c8f972aea6ea2d8852e0d469c0524d6b8b3"
+      },
+      "checked_at_utc": "2026-11-25T10:45:31.404367+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 98,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/18 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-18",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4390342000006058,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:31.788922+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\098_ANI_ohlcv_single_legacy_timestamp\\ANI_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\098_ANI_ohlcv_single_legacy_timestamp\\ANI_page1.json": "a226ee00de3f4778deba5979ccf186e51c093d550c40e31f527b8b36fa6bedd2"
+      },
+      "checked_at_utc": "2026-11-25T10:45:31.906024+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 99,
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "ANI",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.48623399999996764,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:32.287749+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\099_ANI_ohlcv_single_legacy_timestamp\\ANI_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\099_ANI_ohlcv_single_legacy_timestamp\\ANI_page1.json": "4b60f04b3e9cadebaa42094ce522e77672b10f44576cd285ef8ec37389102021"
+      },
+      "checked_at_utc": "2026-11-25T10:45:32.403961+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 100,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-18"
+      ],
+      "elapsed_seconds": 0.4717178999999305,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:32.811697+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\100_A32_ohlcv_range_legacy_timestamp\\A32_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\100_A32_ohlcv_range_legacy_timestamp\\A32_page1.json": "799a49bfccff49c6b40ae4fe4215ddbf4a0c428a2b4664c80a2dd0c68d889503"
+      },
+      "checked_at_utc": "2026-11-25T10:45:32.903316+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 101,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/19 00:00:00",
+        "to": "2026/11/19 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-19",
+      "to": "2026-11-19",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.4648765000019921,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:33.311359+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\101_A32_ohlcv_single_legacy_timestamp\\A32_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\101_A32_ohlcv_single_legacy_timestamp\\A32_page1.json": "37f424bab110e9976ee78c97432c963cd5303073dc1e3e657cc6bc7fce938bda"
+      },
+      "checked_at_utc": "2026-11-25T10:45:33.382442+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 102,
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "A32",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.5211874000015086,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:33.830864+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\102_A32_ohlcv_single_legacy_timestamp\\A32_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\102_A32_ohlcv_single_legacy_timestamp\\A32_page1.json": "f5b8b7fd250f41d0614c1c3eb54508bf9b7ed829a2e06df074622e89bb5e47c0"
+      },
+      "checked_at_utc": "2026-11-25T10:45:33.932549+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 103,
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "AMY",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4173977999998897,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:34.313529+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\103_AMY_ohlcv_range_legacy_timestamp\\AMY_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\103_AMY_ohlcv_range_legacy_timestamp\\AMY_page1.json": "29152a371f9e2033457fa102b1e57bc5e4ed956280e466575875bcd7f41aeab2"
+      },
+      "checked_at_utc": "2026-11-25T10:45:34.362406+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 104,
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "AMY",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.5031110999989323,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:34.803414+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\104_AMY_ohlcv_single_legacy_timestamp\\AMY_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\104_AMY_ohlcv_single_legacy_timestamp\\AMY_page1.json": "61839de4decacae7348f6076ff42573154f04812f121dbffdb126e2d66c3a02c"
+      },
+      "checked_at_utc": "2026-11-25T10:45:34.882546+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 105,
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "range_legacy_timestamp",
+      "query": {
+        "symbol": "BMJ",
+        "from": "2026/11/18 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-18",
+      "to": "2026-11-25",
+      "rows": 3,
+      "observed_dates": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.4875963000013144,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:35.299371+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\105_BMJ_ohlcv_range_legacy_timestamp\\BMJ_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\105_BMJ_ohlcv_range_legacy_timestamp\\BMJ_page1.json": "90c9717b328250150430b772d75d26ad19a2ef656ef4bc302e7fde9ca4b69394"
+      },
+      "checked_at_utc": "2026-11-25T10:45:35.391861+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 106,
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "BMJ",
+        "from": "2026/11/25 00:00:00",
+        "to": "2026/11/25 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-25",
+      "to": "2026-11-25",
+      "rows": 1,
+      "observed_dates": [
+        "2026-11-25"
+      ],
+      "elapsed_seconds": 0.7868080999978702,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:36.085185+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\106_BMJ_ohlcv_single_legacy_timestamp\\BMJ_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\106_BMJ_ohlcv_single_legacy_timestamp\\BMJ_page1.json": "5d390e3d87bb22d412b6d8ae48eed490a25c6e5398e267f8fa16ba7f8e3ac3cf"
+      },
+      "checked_at_utc": "2026-11-25T10:45:36.222187+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 107,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "kind": "ohlcv",
+      "shape": "single_legacy_timestamp",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/11/20 00:00:00",
+        "to": "2026/11/20 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-11-20",
+      "to": "2026-11-20",
+      "rows": 0,
+      "observed_dates": [],
+      "elapsed_seconds": 0.22774199999912526,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:36.348575+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\107_BNW_ohlcv_single_legacy_timestamp\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\107_BNW_ohlcv_single_legacy_timestamp\\BNW_page1.json": "e7c2edc50042ef5dc63c4e9b521c9e1870407fd27785294203a49aeeda17e452"
+      },
+      "checked_at_utc": "2026-11-25T10:45:36.468054+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    },
+    {
+      "number": 108,
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "BNW_EXACT_DAY"
+      ],
+      "kind": "ohlcv",
+      "shape": "bnw_exact_legacy_timestamp",
+      "query": {
+        "symbol": "BNW",
+        "from": "2026/04/14 00:00:00",
+        "to": "2026/04/14 23:59:59",
+        "timeFrame": "1d"
+      },
+      "endpoint": "/api/v3/data/ohlc",
+      "from": "2026-04-14",
+      "to": "2026-04-14",
+      "rows": 1,
+      "observed_dates": [
+        "2026-04-14"
+      ],
+      "elapsed_seconds": 0.4593027000009897,
+      "error_type": null,
+      "http_events": [
+        {
+          "at": "2026-11-25T10:45:36.856906+00:00",
+          "endpoint": "/api/v3/data/ohlc",
+          "kind": "HTTP",
+          "attempt": 1,
+          "http_status": 200
+        }
+      ],
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\108_BNW_ohlcv_bnw_exact_legacy_timestamp\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\108_BNW_ohlcv_bnw_exact_legacy_timestamp\\BNW_page1.json": "5a007cebf94384d1ab16235b705d96d3e2b3a98079f5eee25fb3da024929ba64"
+      },
+      "checked_at_utc": "2026-11-25T10:45:36.939548+00:00",
+      "rationale": "Date-only HTTP 400; confirm with production collector timestamp format"
+    }
+  ],
+  "publication_attempted": false,
+  "bound": "No unbounded retries, no scale-up; raw saved only in a new ignored evidence folder",
+  "comparison": {
+    "sampled_stock_days": 22,
+    "sampled_original_empty": 18,
+    "new_valid_pairs_vs_stored": 1,
+    "single_valid_missing_from_fresh_range": 0,
+    "empty_recovery_rate_pct": 5.555555555555555,
+    "limits": [
+      "Small deterministic sample, not a population recovery estimate.",
+      "Range precedes single: query shape and publication time are not causally separated.",
+      "No new rows merged into production or phase-1 candidate."
+    ]
+  },
+  "adaptive_confirmation": {
+    "requests": 30,
+    "original_budget": 110,
+    "date_only_failures_preserved": 36
+  }
+}

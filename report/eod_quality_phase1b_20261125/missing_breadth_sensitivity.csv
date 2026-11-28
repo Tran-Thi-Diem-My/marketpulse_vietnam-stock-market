@@ -1,0 +1,21 @@
+﻿board,tradingDate,observed_n,unresolved_n,observed_net_breadth_pct,direction_only_lower_bound_pct,direction_only_upper_bound_pct,unknown_returns_or_volume_generated,interpretation
+ALL,2026-11-18,874.0,643,-40.389016018306634,-65.65589980224127,19.11667765326302,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+ALL,2026-11-19,849.0,668,-20.023557126030624,-55.240606460118656,32.82794990112063,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+ALL,2026-11-20,919.0,600,-20.674646354733405,-52.00789993416721,26.991441737985518,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+ALL,2026-11-23,847.0,672,9.208972845336481,-39.104674127715604,49.37458854509546,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+ALL,2026-11-25,854.0,665,-23.185011709601874,-56.81369321922317,30.74391046741277,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HNX,2026-11-18,190.0,109,-47.89473684210526,-66.88963210702342,6.0200668896321075,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HNX,2026-11-19,186.0,113,-19.892473118279568,-50.16722408026756,25.418060200668897,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HNX,2026-11-20,184.0,115,-23.369565217391305,-52.84280936454849,24.08026755852843,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HNX,2026-11-23,183.0,116,3.278688524590164,-36.78929765886287,40.802675585284284,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HNX,2026-11-25,198.0,101,-21.71717171717172,-48.16053511705686,19.39799331103679,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HOSE,2026-11-18,385.0,25,-53.246753246753244,-56.09756097560976,-43.90243902439025,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HOSE,2026-11-19,379.0,31,-25.065963060686013,-30.73170731707317,-15.609756097560975,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HOSE,2026-11-20,380.0,32,-30.526315789473685,-35.92233009708738,-20.388349514563107,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HOSE,2026-11-23,368.0,44,7.608695652173914,-3.8834951456310676,17.475728155339805,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+HOSE,2026-11-25,380.0,32,-40.526315789473685,-45.14563106796117,-29.61165048543689,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+UPCOM,2026-11-18,299.0,509,-19.063545150501675,-70.04950495049505,55.940594059405946,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+UPCOM,2026-11-19,284.0,524,-13.380281690140844,-69.55445544554455,60.148514851485146,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+UPCOM,2026-11-20,355.0,453,-8.732394366197182,-59.900990099009896,52.22772277227723,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+UPCOM,2026-11-23,296.0,512,14.864864864864865,-57.920792079207914,68.8118811881188,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim
+UPCOM,2026-11-25,276.0,532,-0.36231884057971014,-65.96534653465346,65.71782178217822,False,Identification bounds if every unresolved day were eligible with finite return; no eligibility claim

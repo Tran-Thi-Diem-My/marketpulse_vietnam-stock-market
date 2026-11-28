@@ -1,0 +1,608 @@
+{
+  "config": {
+    "argv": [
+      "D:\\Program Files\\nodejs\\node.exe",
+      "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\playwright.config.ts",
+    "rootDir": "D:/CKy GPM1/marketpulse_vietnam-stock-market/Dashboard/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CKy GPM1/marketpulse_vietnam-stock-market/Dashboard/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/CKy GPM1/marketpulse_vietnam-stock-market/Dashboard/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser",
+        "snapshotDir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3126",
+          "channel": "msedge",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.ts --port 3126",
+      "url": "http://127.0.0.1:3126/api/market/health",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "NODE_ENV": "production",
+        "VIETPULSE_NEWS_AUTOCOLLECT": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "dashboard.spec.ts",
+      "file": "dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "stored real RSS, independent date, filters and original publisher link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22135,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:21:32.224Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-c2e9d79399d7f5d006d2",
+          "file": "dashboard.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "actual project EOD data, board/date controls, legacy ICB and independent intraday",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34119,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:21:56.031Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-539dec5e0c7a5001fc80",
+          "file": "dashboard.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "stock details, sector foreign coverage, RSS status and mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:22:30.243Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-b007311a32ef6d2059f2",
+          "file": "dashboard.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "methodology tabs expose current formulas and date-specific official evidence on desktop and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:22:38.155Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-5a7ac7a8dcd002328702",
+          "file": "dashboard.spec.ts",
+          "line": 124,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "eodPreview.spec.ts",
+      "file": "eodPreview.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "opt-in 18–19 November preview shows real prices, UNKNOWN gaps, and restores confirmed data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 43798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:22:41.027Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c79fc7005cb584ea4b1f-8bbe84eb2337fa145ebb",
+          "file": "eodPreview.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "newsImages.spec.ts",
+      "file": "newsImages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "article images load with skeleton, fixed media, lazy loading and isolated 403 fallback",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 599,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\newsImages.spec.ts:8:16",
+                    "location": {
+                      "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\newsImages.spec.ts",
+                      "column": 16,
+                      "line": 8
+                    },
+                    "snippet": " \u001b[90m  6 |\u001b[39m   \u001b[36mconst\u001b[39m real \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m request\u001b[33m.\u001b[39mget(\u001b[32m'/api/market/news'\u001b[39m))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m  7 |\u001b[39m   \u001b[36mconst\u001b[39m base \u001b[33m=\u001b[39m real\u001b[33m.\u001b[39mdata[\u001b[35m0\u001b[39m]\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  8 |\u001b[39m   expect(base)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m  9 |\u001b[39m   \u001b[36mconst\u001b[39m items \u001b[33m=\u001b[39m [\n \u001b[90m 10 |\u001b[39m     { \u001b[33m...\u001b[39mbase\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m \u001b[32m'test-image-a'\u001b[39m\u001b[33m,\u001b[39m title\u001b[33m:\u001b[39m \u001b[32m'Fixture: valid image'\u001b[39m\u001b[33m,\u001b[39m imageStatus\u001b[33m:\u001b[39m \u001b[32m'VALID'\u001b[39m\u001b[33m,\u001b[39m imageSource\u001b[33m:\u001b[39m \u001b[32m'RSS'\u001b[39m\u001b[33m,\u001b[39m imageUrl\u001b[33m:\u001b[39m \u001b[32m'https://cafefcdn.com/fixtures-news-valid.jpg'\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 11 |\u001b[39m     { \u001b[33m...\u001b[39mbase\u001b[33m,\u001b[39m id\u001b[33m:\u001b[39m \u001b[32m'test-image-b'\u001b[39m\u001b[33m,\u001b[39m title\u001b[33m:\u001b[39m \u001b[32m'Fixture: forbidden image'\u001b[39m\u001b[33m,\u001b[39m imageStatus\u001b[33m:\u001b[39m \u001b[32m'VALID'\u001b[39m\u001b[33m,\u001b[39m imageSource\u001b[33m:\u001b[39m \u001b[32m'RSS'\u001b[39m\u001b[33m,\u001b[39m imageUrl\u001b[33m:\u001b[39m \u001b[32m'https://cafefcdn.com/fixtures-news-forbidden.jpg'\u001b[39m }\u001b[33m,\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\newsImages.spec.ts",
+                        "column": 16,
+                        "line": 8
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mundefined\u001b[39m\n\n   6 |   const real = await (await request.get('/api/market/news')).json();\n   7 |   const base = real.data[0];\n>  8 |   expect(base).toBeTruthy();\n     |                ^\n   9 |   const items = [\n  10 |     { ...base, id: 'test-image-a', title: 'Fixture: valid image', imageStatus: 'VALID', imageSource: 'RSS', imageUrl: 'https://cafefcdn.com/fixtures-news-valid.jpg' },\n  11 |     { ...base, id: 'test-image-b', title: 'Fixture: forbidden image', imageStatus: 'VALID', imageSource: 'RSS', imageUrl: 'https://cafefcdn.com/fixtures-news-forbidden.jpg' },\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\newsImages.spec.ts:8:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:23:24.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results\\newsImages-article-images--fb15a-g-and-isolated-403-fallback\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\newsImages.spec.ts",
+                    "column": 16,
+                    "line": 8
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6eb5e7f8cf17c52060b2-a5d885e01f3d43f283c7",
+          "file": "newsImages.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "regimeExplainability.spec.ts",
+      "file": "regimeExplainability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real session evidence, six verified cases, exact-date navigation, export and mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30348,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:23:27.268Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b89475b274790f45f074-0285b0da9e7954cd0ca7",
+          "file": "regimeExplainability.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "regimeReference.spec.ts",
+      "file": "regimeReference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ALL regime uses HOSE reference and latest confirmed Quiet with contrary confirmations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9444,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:23:58.638Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ed27828583c8f1e9b6b3-db566488b70e62e987be",
+          "file": "regimeReference.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "sectorTooltips.spec.ts",
+      "file": "sectorTooltips.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sector charts show exact hovered session values and preserve sector selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7476,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:24:08.162Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9f07d69b834f1d934a3-687681daaa73f3ddf13d",
+          "file": "sectorTooltips.spec.ts",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "syncStatus.spec.ts",
+      "file": "syncStatus.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "EOD synchronization dates and partial warning stay visible with usable historical charts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:24:15.709Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "34009b52df88bfe8953b-e6546f8fdda686db6548",
+          "file": "syncStatus.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "technical.spec.ts",
+      "file": "technical.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real local OHLCV, causal cutoff, weekly candles, hover, zoom, CSV and mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15350,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:24:17.305Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f9ec34fa5d3770304f3-b1359e82c6f7cd7f042c",
+          "file": "technical.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "stock detail opens the matching technical symbol and empty history is explicit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5642,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-20T09:24:32.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f9ec34fa5d3770304f3-8a091200f9179dcffb0c",
+          "file": "technical.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-20T09:21:18.240Z",
+    "duration": 201766.60199999998,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

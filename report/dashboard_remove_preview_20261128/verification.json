@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "browser": {
+    "startTime": "2026-11-28T04:13:28.614Z",
+    "duration": 102497.12100000001,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "typescript": "PASS",
+  "build": "PASS",
+  "removed_controls": [
+    "confirmed/preview selector",
+    "preview banner"
+  ],
+  "data_channels": [
+    "Verified Analytics",
+    "Provisional Analytics"
+  ]
+}

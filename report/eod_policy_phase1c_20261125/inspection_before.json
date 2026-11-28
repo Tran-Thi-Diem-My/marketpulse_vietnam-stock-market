@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-11-25T11:06:24.383982+00:00",
+  "active": {
+    "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+    "latest_synced_trading_date": "2026-11-17",
+    "committed_at": "2026-11-19T15:46:27.466006+00:00",
+    "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1"
+  },
+  "eod_task": "Ready",
+  "collectors": [],
+  "source_files": 253
+}

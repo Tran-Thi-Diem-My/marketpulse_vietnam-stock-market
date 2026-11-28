@@ -1,0 +1,52 @@
+{
+  "status": "BLOCKED",
+  "scope": "Phase 1 EOD recovery only",
+  "latest_expected_session": "2026-11-25",
+  "latest_confirmed_session": "2026-11-17",
+  "before_counts": {
+    "VALID": 3967,
+    "EMPTY_UNRESOLVED": 3600,
+    "UNPAIRED_OR_CONFLICTING": 24
+  },
+  "after_counts": {
+    "VALID": 4343,
+    "EMPTY_UNRESOLVED": 3248
+  },
+  "resolved_stock_days": 376,
+  "regressed_valid_stock_days": 0,
+  "quality_gate_reasons": [
+    "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+    "UNRESOLVED_STOCK_DAYS"
+  ],
+  "acceptance": {
+    "AC-R01": "PASS",
+    "AC-R02": "PASS",
+    "AC-R03": "PASS",
+    "AC-R04": "BLOCKED",
+    "AC-R05": "BLOCKED",
+    "AC-R06": "PASS",
+    "AC-R07": "PASS",
+    "AC-R08": "PASS"
+  },
+  "tests": {
+    "status": "PASS",
+    "tests_run": 89,
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "tests.test_eod_recovery",
+      "tests.test_daily_ohlcv_sync",
+      "tests.test_eod_history",
+      "tests.test_eod_preview",
+      "tests.test_market_regime",
+      "tests.test_dashboard_data",
+      "tests.test_react_dashboard_data"
+    ]
+  },
+  "recovery_run": "data\\eod_sync\\runs\\recovery_2026-11-25_20261125T102434Z",
+  "candidate": "data\\eod_sync\\candidates\\recovery_2026-11-25_20261125T102434Z_0e8b7bdfe2",
+  "phases_2_to_8": "NOT_STARTED",
+  "production_scheduler_changed": false,
+  "vnindex_or_trial20_changed": false,
+  "cloud_data_uploaded": false
+}

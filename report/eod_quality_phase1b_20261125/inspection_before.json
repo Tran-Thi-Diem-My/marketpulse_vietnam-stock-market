@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-11-25T10:35:35.714838+00:00",
+  "active": {
+    "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+    "latest_synced_trading_date": "2026-11-17",
+    "committed_at": "2026-11-19T15:46:27.466006+00:00",
+    "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1"
+  },
+  "eod_task_state": "Ready",
+  "python_collectors_observed": [],
+  "source_files_hashed": 249,
+  "scope": "TASK-1B-01..04 and BNW impact only"
+}

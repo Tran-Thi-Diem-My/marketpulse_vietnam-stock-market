@@ -1,0 +1,20 @@
+[
+  {
+    "http_status": 401,
+    "date": "Mon, 23 Nov 2026 09:52:39 GMT",
+    "rtt_seconds": 0.5811901092529297,
+    "host_midpoint_minus_http_date_seconds": 0.12149477005004883
+  },
+  {
+    "http_status": 401,
+    "date": "Mon, 23 Nov 2026 09:52:40 GMT",
+    "rtt_seconds": 1.4686686992645264,
+    "host_midpoint_minus_http_date_seconds": 0.1464242935180664
+  },
+  {
+    "http_status": 401,
+    "date": "Mon, 23 Nov 2026 09:52:42 GMT",
+    "rtt_seconds": 1.5549073219299316,
+    "host_midpoint_minus_http_date_seconds": -0.34178781509399414
+  }
+]

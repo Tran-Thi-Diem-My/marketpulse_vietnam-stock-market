@@ -1,0 +1,137 @@
+[
+  {
+    "name": "ssi_catalog.html",
+    "url": "https://developers.ssi.com.vn/en/docs/api-reference/data-securitiesByBoard",
+    "checked_at_utc": "2026-11-25T10:43:51.735828+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "retrieval": "DOWNLOADED",
+    "attempts": [
+      {
+        "http_status": 200
+      }
+    ],
+    "path": "data\\eod_sync\\evidence\\phase1b_20261125\\official_sources\\ssi_catalog.html",
+    "bytes": 242530,
+    "sha256": "9e772a909e37ae6dd4fa2498a708a82a003b9c243b90f9ad639dafa8cebaeebf"
+  },
+  {
+    "name": "ssi_summary.html",
+    "url": "https://developers.ssi.com.vn/en/docs/api-reference/data-securitiesSummary",
+    "checked_at_utc": "2026-11-25T10:43:51.735828+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "retrieval": "DOWNLOADED",
+    "attempts": [
+      {
+        "http_status": 200
+      }
+    ],
+    "path": "data\\eod_sync\\evidence\\phase1b_20261125\\official_sources\\ssi_summary.html",
+    "bytes": 277464,
+    "sha256": "47982c714cd2b0a760672c5d3f859b227dbba21fb3118485473b9f38a26e6c97"
+  },
+  {
+    "name": "ssi_master.html",
+    "url": "https://developers.ssi.com.vn/en/docs/api-reference/data-masterData",
+    "checked_at_utc": "2026-11-25T10:43:51.735828+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "retrieval": "DOWNLOADED",
+    "attempts": [
+      {
+        "http_status": 200
+      }
+    ],
+    "path": "data\\eod_sync\\evidence\\phase1b_20261125\\official_sources\\ssi_master.html",
+    "bytes": 222502,
+    "sha256": "3d71f66e262068f8b5bec8175f3dff328345f9997e4aae687fa7e41d73aa3aaf"
+  },
+  {
+    "name": "ssi_ohlc.html",
+    "url": "https://developers.ssi.com.vn/en/docs/api-reference/data-ohlc",
+    "checked_at_utc": "2026-11-25T10:43:53.019084+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "retrieval": "DOWNLOADED",
+    "attempts": [
+      {
+        "http_status": 200
+      }
+    ],
+    "path": "data\\eod_sync\\evidence\\phase1b_20261125\\official_sources\\ssi_ohlc.html",
+    "bytes": 226780,
+    "sha256": "4688ba7cffa99c9fae358569fdb4aa1e69269d0b388e95579eb4c539d5297088"
+  },
+  {
+    "name": "AMY_first_trade.pdf",
+    "url": "https://amy.vn/pictures/files/investor/cong-bo-thong-tin/thang-11/cv-105-cong-bo-thong-tin-bat-thuong-niem-yet-va-ngay-giao-dich-dau-tien.pdf",
+    "checked_at_utc": "2026-11-25T10:43:53.075320+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "retrieval": "DOWNLOADED",
+    "attempts": [
+      {
+        "http_status": 200
+      }
+    ],
+    "path": "data\\eod_sync\\evidence\\phase1b_20261125\\official_sources\\AMY_first_trade.pdf",
+    "bytes": 1068771,
+    "sha256": "2368dabf85439c4019a52c4e0eb22720bc8b6d355c9543a47329ff989ac459e7"
+  },
+  {
+    "name": "DRH_suspension.pdf",
+    "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2502258/20261005%20-%20DRH%20-%20QD%20762%20chuyen%20CP%20tu%20HCGD%20sang%20DCGD.pdf",
+    "checked_at_utc": "2026-11-25T10:43:53.105008+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "retrieval": "DOWNLOADED",
+    "attempts": [
+      {
+        "http_status": 200
+      }
+    ],
+    "path": "data\\eod_sync\\evidence\\phase1b_20261125\\official_sources\\DRH_suspension.pdf",
+    "bytes": 538807,
+    "sha256": "6d4a1b30d09cc4d8968cf6a886a386d49edbad639cedba76baa9e5faddea44ed"
+  },
+  {
+    "name": "ECI_security.html",
+    "url": "https://www.hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-ny-eci.html",
+    "checked_at_utc": "2026-11-25T10:43:53.858384+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "attempts": [
+      {
+        "error_type": "SSLError"
+      },
+      {
+        "error_type": "SSLError"
+      }
+    ],
+    "retrieval": "UNAVAILABLE_NOT_PROOF_OF_STATUS"
+  },
+  {
+    "name": "ECI_restriction.pdf",
+    "url": "https://owa.hnx.vn/ftp/cims/2026/5_W4/000000016394675_639qd_0001.pdf",
+    "checked_at_utc": "2026-11-25T10:43:54.139133+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "attempts": [
+      {
+        "error_type": "SSLError"
+      },
+      {
+        "error_type": "SSLError"
+      }
+    ],
+    "retrieval": "UNAVAILABLE_NOT_PROOF_OF_STATUS"
+  },
+  {
+    "name": "GKM_restriction.pdf",
+    "url": "https://owa.hnx.vn/ftp/cims/2026/5_W5/000000016405590_660qd.pdf",
+    "checked_at_utc": "2026-11-25T10:43:54.749930+00:00",
+    "purpose": "Documentation/lifecycle evidence only; no prices substituted",
+    "attempts": [
+      {
+        "error_type": "SSLError"
+      },
+      {
+        "error_type": "SSLError"
+      }
+    ],
+    "retrieval": "UNAVAILABLE_NOT_PROOF_OF_STATUS"
+  }
+]

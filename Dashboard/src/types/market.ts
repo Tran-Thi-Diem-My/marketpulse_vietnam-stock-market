@@ -326,6 +326,29 @@ export interface ProvisionalMarketPayload {
     blocks_unrelated_single_day_provisional_indicators?: boolean;
     reason?: string;
   };
+  remediationAndEligible?: {
+    releaseId: string;
+    bnwQuarantineApproved: boolean;
+    bnwRegimeChanges: number;
+    unknownInstrumentTypesAfter: number;
+    qualityGateStatusAfter: string;
+    target280GatesVerified: boolean;
+    unlockedNetBreadthMa5: number | null;
+    unlockedAdLine: number | null;
+    unlockedOfficialRegime: string | null;
+    lookbackSessions: number;
+    fullMarketExpectedCount: number;
+    ineligibleCount: number;
+    frozenIlliquidExcludedCount: number;
+    activeEligibleUniverseCount: number;
+    validTradedCount: number;
+    activeNoTradeCount: number;
+    totalVerifiedNoTradeCount: number;
+    fullMarketCoveragePct: number;
+    eligibleUniverseCoveragePct: number;
+    coverageGainPp: number;
+    regimeRecalibrationStatus: string;
+  } | null;
   cloudSync?: {
     status: string;
     connected: boolean;

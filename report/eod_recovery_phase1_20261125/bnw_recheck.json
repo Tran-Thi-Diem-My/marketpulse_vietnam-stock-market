@@ -1,0 +1,18 @@
+{
+  "symbol": "BNW",
+  "day": "2026-04-14",
+  "source_rows": [
+    {
+      "symbol": "BNW",
+      "tradingDate": "2026/04/14",
+      "open": "17295.6",
+      "high": "17089.862",
+      "low": "16705.82",
+      "close": "16897.841",
+      "volume": "200",
+      "value": "3379568.2"
+    }
+  ],
+  "valid_ohlcv": false,
+  "action": "Evidence only; no historical value modified"
+}

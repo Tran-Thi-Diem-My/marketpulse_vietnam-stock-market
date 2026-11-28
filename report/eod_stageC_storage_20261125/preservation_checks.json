@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_files_checked": 244,
+  "source_files_changed": [],
+  "planned_input_files_checked": 6321,
+  "planned_input_files_changed": [],
+  "original_pointers_unchanged": true,
+  "financial_rules_and_existing_collectors_unchanged": true,
+  "raw_deleted_or_modified": false,
+  "remote_storage_created": false,
+  "ssi_data_uploaded": false
+}

@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-11-25T15:23:42.636840+00:00",
+  "files": 48331,
+  "bytes": 7530027038,
+  "categories": {
+    "OTHER_PRODUCT_DATA_NOT_IN_STAGE_C_UPLOAD_SCOPE": {
+      "files": 6320,
+      "bytes": 1024869420
+    },
+    "ORIGINAL_HISTORICAL_SOURCE_ARCHIVE_RETAIN_LOCAL": {
+      "files": 3574,
+      "bytes": 469177271
+    },
+    "SELECTED_BOOTSTRAP_CHECKPOINT_OR_ACTIVE": {
+      "files": 6317,
+      "bytes": 774250462
+    },
+    "RESEARCH_OR_UNPUBLISHED_CANDIDATE_REPRODUCIBLE": {
+      "files": 1719,
+      "bytes": 5133420728
+    },
+    "EOD_EVIDENCE_CACHE_OR_REGENERABLE_LOG": {
+      "files": 156,
+      "bytes": 18821346
+    },
+    "INACTIVE_HISTORICAL_RELEASE_RETAIN_LOCAL": {
+      "files": 10,
+      "bytes": 12565336
+    },
+    "OTHER_EOD_RUN_OR_RAW_CLONE_RETAIN_LOCAL": {
+      "files": 30235,
+      "bytes": 96922475
+    }
+  },
+  "selected_logical_bytes": 774263686,
+  "selected_unique_blob_bytes": 553558668,
+  "no_source_deleted": true,
+  "historical_2_87GB_not_used": true
+}

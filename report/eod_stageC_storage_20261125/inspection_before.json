@@ -1,0 +1,34 @@
+{
+  "checked_at_utc": "2026-11-25T15:18:20.413233+00:00",
+  "pointers": {
+    "active.json": {
+      "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+      "latest_synced_trading_date": "2026-11-17",
+      "committed_at": "2026-11-19T15:46:27.466006+00:00",
+      "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1"
+    },
+    "provisional_active.json": {
+      "channel": "PROVISIONAL",
+      "release_id": "prov_C3_COVERAGE_f2bedbf9",
+      "release": "data/eod_sync/provisional/releases/prov_C3_COVERAGE_f2bedbf9",
+      "source_candidate": "data/eod_sync/research/phase1c_20261125/C3_COVERAGE",
+      "input_run": "data/eod_sync/runs/policy1c_20261125T110738Z",
+      "policy_version": "EOD_QUALITY_1C_V1",
+      "publication_status": "PROVISIONAL",
+      "confirmed_historical_through": "2026-11-17",
+      "latest_provisional_trading_date": "2026-11-25",
+      "provisional_sessions": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ],
+      "published_at": "2026-11-25T12:39:49.208703+00:00",
+      "manifest_sha256": "d43b506a6666eca258467a5fc846ef0d1a44c6f8198cbfade8af306c16e9240c",
+      "previous_release": null
+    }
+  },
+  "source_files": 244,
+  "head": "b474c7a3e17259eeb94079371da8ada34bc8d8aa"
+}

@@ -1,0 +1,199 @@
+{
+  "created_at_utc": "2026-11-23T10:00:21.184623+00:00",
+  "implementation_status": "PASS_OFFLINE",
+  "live_performance_acceptance": "PENDING_SUPERVISED_SESSION",
+  "fifty_stock_activation_allowed": false,
+  "clock": {
+    "status": "PASS_VERIFIED_BY_EVENTS_AND_HTTP_CROSSCHECK",
+    "source": "time.windows.com,0x9",
+    "event_35_sync_confirmed": true,
+    "event_37_valid_ntp_data": true,
+    "clock_offset_http_samples_seconds": [
+      0.12149477005004883,
+      0.1464242935180664,
+      -0.34178781509399414
+    ],
+    "http_precision_note": "HTTP Date has one-second precision and RTT uncertainty; not subsecond NTP accuracy certification.",
+    "initial_status_note": "Initial immediate status snapshot had Leap Indicator 3 during transition; later Windows events confirm synchronization.",
+    "service_started": true
+  },
+  "ssi_verification": {
+    "status": "PASS",
+    "date": "2026-11-23",
+    "verified_count": 50,
+    "additional_verified_count": 30
+  },
+  "tests": {
+    "status": "PASS",
+    "tests_run": 80,
+    "errors": 0,
+    "failures": 0,
+    "modules": [
+      "tests.test_timed_trial",
+      "tests.test_stock_trial",
+      "tests.test_stock_pilot_collector",
+      "tests.test_dynamic_subscription",
+      "tests.test_stock_breadth_replay",
+      "tests.test_stock_breadth_engine",
+      "tests.test_trial_readiness"
+    ]
+  },
+  "real_replay": {
+    "status": "PASS",
+    "final_snapshot_equal": true,
+    "all_minutes_equal": true,
+    "minute_count": 370,
+    "raw_lines": 330695,
+    "raw_sha256_before": "0792b97995023303ad340acd0b21f18db31d0bcd9a4a2efaf7f8523cb5ad228c",
+    "copied_raw_sha256_after": "0792b97995023303ad340acd0b21f18db31d0bcd9a4a2efaf7f8523cb5ad228c",
+    "stats": {
+      "APPLIED": 103153,
+      "incremental_recompute_checks": 103153
+    },
+    "note": "Full real 23 November raw replay through TimedTrialStore; baseline source untouched."
+  },
+  "load_benchmark": {
+    "status": "PASS",
+    "sample_count": 1500,
+    "source": "Real saved 23 November payloads; pacing is synthetic, not a new market observation.",
+    "results": [
+      {
+        "mode": "synchronous_baseline",
+        "offered_fps": null,
+        "frames_expected": 1500,
+        "frames_durable": 1500,
+        "frame_payload_hash_match": true,
+        "stock_snapshot_match": true,
+        "elapsed_seconds": 1.3406622000002244,
+        "processed_fps": 1118.8500727474445,
+        "queue_wait_ms": null,
+        "queue": null
+      },
+      {
+        "mode": "queued_500fps",
+        "offered_fps": 500,
+        "frames_expected": 1500,
+        "frames_durable": 1500,
+        "frame_payload_hash_match": true,
+        "stock_snapshot_match": true,
+        "elapsed_seconds": 2.999695200000133,
+        "processed_fps": 500.0508051617823,
+        "queue_wait_ms": {
+          "p50": 0.1183,
+          "p95": 1.2602,
+          "max": 6.7353
+        },
+        "queue": {
+          "received": 1500,
+          "delivered": 1500,
+          "pending": 0,
+          "pending_bytes": 0,
+          "high_water_frames": 4,
+          "high_water_bytes": 1500,
+          "max_frames": 64,
+          "max_bytes": 131072,
+          "backpressure_seconds": 0.007526999932451872,
+          "oversize_uncommitted": 0,
+          "reader_done": true,
+          "reader_error": "ConnectionError"
+        }
+      },
+      {
+        "mode": "queued_2000fps",
+        "offered_fps": 2000,
+        "frames_expected": 1500,
+        "frames_durable": 1500,
+        "frame_payload_hash_match": true,
+        "stock_snapshot_match": true,
+        "elapsed_seconds": 1.454440199999226,
+        "processed_fps": 1031.3246292290314,
+        "queue_wait_ms": {
+          "p50": 61.9514,
+          "p95": 67.0465,
+          "max": 70.4751
+        },
+        "queue": {
+          "received": 1500,
+          "delivered": 1500,
+          "pending": 0,
+          "pending_bytes": 0,
+          "high_water_frames": 64,
+          "high_water_bytes": 27060,
+          "max_frames": 64,
+          "max_bytes": 131072,
+          "backpressure_seconds": 1.3063200000069628,
+          "oversize_uncommitted": 0,
+          "reader_done": true,
+          "reader_error": "ConnectionError"
+        }
+      },
+      {
+        "mode": "queued_burst",
+        "offered_fps": 0,
+        "frames_expected": 1500,
+        "frames_durable": 1500,
+        "frame_payload_hash_match": true,
+        "stock_snapshot_match": true,
+        "elapsed_seconds": 1.4487418000026082,
+        "processed_fps": 1035.3811838640256,
+        "queue_wait_ms": {
+          "p50": 62.7436,
+          "p95": 65.0314,
+          "max": 67.1869
+        },
+        "queue": {
+          "received": 1500,
+          "delivered": 1500,
+          "pending": 0,
+          "pending_bytes": 0,
+          "high_water_frames": 64,
+          "high_water_bytes": 27060,
+          "max_frames": 64,
+          "max_bytes": 131072,
+          "backpressure_seconds": 1.3576613999211986,
+          "oversize_uncommitted": 0,
+          "reader_done": true,
+          "reader_error": "ConnectionError"
+        }
+      }
+    ],
+    "limitations": [
+      "Not live SSI latency or a fifty-stock capacity certification.",
+      "Queue wait rises under sustained overload; bounded backpressure is explicit.",
+      "Per-frame fsync retained in all variants.",
+      "Host/process failure can lose volatile ingress; unclean sessions require reconciliation."
+    ]
+  },
+  "integrity": {
+    "protected_files": 32,
+    "changed": [],
+    "status": "PASS"
+  },
+  "deployment": {
+    "mode": "OPT_IN_QUEUED_INGRESS",
+    "flag": "--queued-ingress",
+    "existing_scheduled_task_modified": false,
+    "existing_twenty_stock_config_modified": false,
+    "live_websocket_opened": false,
+    "default_frames": 4096,
+    "default_bytes": 16777216,
+    "raw_commit": "flush plus per-record fsync before engine",
+    "timestamps": "processing-order received_at preserved; actual socket completion in transport_timing.recv_after"
+  },
+  "open_limits": [
+    "No live SSI performance validation of queued mode yet.",
+    "Stable durable throughput remains about 1000 frames/second in this benchmark; higher sustained load produces backpressure.",
+    "RAM ingress can be lost on process/power failure; unclean marker mandates gap reconciliation.",
+    "Current clock verification is via Windows events 35/37 and approximate HTTP Date; no retrospective rewriting of session timestamps."
+  ],
+  "changed_code": [
+    "src/intraday/queued_transport.py",
+    "src/intraday/timed_trial.py",
+    "src/intraday/stock_pilot_collector.py",
+    "scripts/run_stock_trial.py",
+    "scripts/sync_windows_time.ps1",
+    "scripts/benchmark_queued_stock_trial.py",
+    "tests/test_timed_trial.py"
+  ],
+  "documentation": "docs/stock_pipeline_timing.md"
+}

@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-11-20T12:40:33.569329+07:00",
+  "session_date": "2026-11-20",
+  "decision": "HOLD_AT_20",
+  "overall": "PARTIAL",
+  "reason": "Session ongoing; full-session replay/restart and independent closing-price reconciliation not yet evidenced for the 20-stock session.",
+  "report_checkpoint": "2026-11-20T12:40:24.952963+07:00",
+  "symbols": [
+    "FPT",
+    "HPG",
+    "SSI",
+    "TCB",
+    "VNM",
+    "ACB",
+    "BID",
+    "CTG",
+    "MBB",
+    "VPB",
+    "VCB",
+    "VHM",
+    "VIC",
+    "MWG",
+    "MSN",
+    "HDB",
+    "STB",
+    "VRE",
+    "GAS",
+    "PLX"
+  ],
+  "topic_count": 60,
+  "trade_count": 65724,
+  "quote_count": 151514,
+  "reference_count": 20,
+  "unit_verified_count": 20,
+  "unknown_count": 0,
+  "breadth_counts": {
+    "N": 20,
+    "A": 3,
+    "D": 17,
+    "U": 0,
+    "UNKNOWN": 0
+  },
+  "incremental_checks_reported": 65724,
+  "engine_anomalies": [],
+  "snapshot_count_checked": 226,
+  "minute_snapshot_count": 225,
+  "distinct_raw_lines_verified": 2676,
+  "snapshot_validation_failures": [],
+  "raw_prefix": {
+    "path": "data\\intraday\\stock_trial_20\\2026-11-20\\websocket_raw.jsonl",
+    "bytes": 125136236,
+    "lines": 218580,
+    "sha256": "a55d0a03236f327a3f22354e31aabcefe493dfe9f583fa28120a3a2df2ed8506",
+    "note": "Bounded prefix of growing journal; source is read-only. Only provenance anchors decoded in this audit."
+  },
+  "unit_evidence_level": "EMPIRICAL_VND_COMPATIBILITY_VERIFIED; not independent closing-price reconciliation",
+  "full_session_acceptance": "PENDING_REAL_TRIAL_SESSION",
+  "existing_acceptance": {
+    "connection": "PASS",
+    "exact_subscriptions": "PASS",
+    "durable_storage": "PASS",
+    "real_stock_price": "PARTIAL_PENDING_UNIT_REVIEW",
+    "net_breadth": "INCREMENTAL_ENGINE_TRIAL_ONLY"
+  },
+  "vn100_source": {
+    "url": "https://vn.tradingview.com/symbols/HOSE-VN100/components/",
+    "publicly_visible_count": 10,
+    "complete_50_verified": false
+  },
+  "subscription_changed": false,
+  "collector_restarted": false,
+  "tests": {
+    "result": "PASS",
+    "tests_run": 52,
+    "failures": 0,
+    "errors": 0,
+    "modules": [
+      "tests.test_stock_trial",
+      "tests.test_dynamic_subscription",
+      "tests.test_stock_breadth_engine",
+      "tests.test_stock_breadth_replay"
+    ],
+    "note": "Final run passed with Windows temporary-directory access. Initial sandboxed run was blocked by temporary-directory permissions. Synthetic tests do not certify real-session completeness."
+  }
+}

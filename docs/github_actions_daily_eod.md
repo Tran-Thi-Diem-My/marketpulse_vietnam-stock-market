@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả luồng vận hành 20 bước của workflow [`.github/workflows/daily_eod.yml`](../.github/workflows/daily_eod.yml), cơ chế kiểm soát publisher (`TASK-D04`), và hướng dẫn thiết lập Google Drive API cho GitHub-hosted Linux runner.
 
-Đã nghiệm thu cloud thực ở Giai đoạn E: [run 46029289868](https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868), Provisional đến 27/11, Historical giữ 17/11. Workflow đã hiện diện trên nhánh mặc định `main` khi kiểm tra chỉ đọc ở Giai đoạn F. Các sửa lỗi F hiện nằm ở workspace, chưa được đẩy lên GitHub. [Bằng chứng và giới hạn](../report/eod_stageF_acceptance_20261127/report.md).
+Đã nghiệm thu cloud thực ở Giai đoạn E: [run 46029289868](https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868), Provisional đến 27/11, Historical giữ 17/11. Workflow đã hiện diện trên nhánh mặc định `main`. Bản F ở nhánh `stage-f/linux-acceptance-20261128` đã PASS 409 test Python, SSI smoke và restore Drive chỉ đọc trên Linux: [run 46103353244](https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46103353244). Chưa merge `main`; thử tắt laptop cần chọn đúng nhánh F khi chạy tay. [Bằng chứng và giới hạn](../report/eod_stageF_acceptance_20261127/report.md).
 
 ---
 

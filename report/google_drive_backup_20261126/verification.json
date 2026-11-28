@@ -1,0 +1,100 @@
+{
+  "checked_at_utc": "2026-11-25T17:26:25.135059+00:00",
+  "status": "LOCAL_AND_DRIVE_FOLDER_VERIFIED_CLOUD_SYNC_UNVERIFIED",
+  "drive_backup": {
+    "schema_version": 1,
+    "backup_id": "20261125T163216Z_f1d16cebbf",
+    "archive_sha256": "28dad55a9fda0e8e262719cbd47a92d16c33ce051768955478bc4291770ca089",
+    "archive_bytes": 1459260608,
+    "manifest_sha256": "0859b078193eeb029eb9da1ccf6721b75a2a624df93b213f1e3cb9d6198cad7f",
+    "file_count": 48982,
+    "logical_bytes": 8173727930,
+    "status": "LOCAL_BACKUP_VERIFIED_DRIVE_SYNC_PENDING",
+    "cloud_verified": false,
+    "archive": "G:\\Drive của tôi\\MarketPulseVietnam_Backup\\archives\\20261125T163216Z_f1d16cebbf.zip",
+    "source_deleted": false,
+    "old_backups_deleted": false,
+    "local_rehearsal": false
+  },
+  "archive_entries_verified": 48982,
+  "format": "VERSIONED_FULL_ZIP64",
+  "tests": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "PASS"
+  },
+  "real_file_restore_check": {
+    "status": "PASS",
+    "files_checked": 8,
+    "mismatches": [],
+    "restore": {
+      "status": "RESTORE_VERIFIED",
+      "files_restored": 8,
+      "destination": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\.tmp\\google_drive_backup\\real_restore_c76175c5"
+    },
+    "remote_calls": false,
+    "scope": "Eight real source/config/pointer files; not full financial runtime restore"
+  },
+  "root_source_supplement": {
+    "status": "LOCAL_ROOT_SOURCE_COPY_VERIFIED_CLOUD_SYNC_PENDING",
+    "folder": "G:\\Drive của tôi\\MarketPulseVietnam_Backup\\source_root\\20261125T165044Z",
+    "files": [
+      {
+        "path": "app.py",
+        "sha256": "747c49a6a2ef118a947b679d8877b306d67b5613d19cea4eeb5d3bb545ae25ab",
+        "bytes": 6722
+      },
+      {
+        "path": "config.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "requirements-dashboard.txt",
+        "sha256": "ee47fb6465ecdf1a52c5581e2a9f0b545017f6caced1830ed5358310653abb55",
+        "bytes": 62
+      },
+      {
+        "path": "requirements-news.txt",
+        "sha256": "28ec2bc250def63afa079633de548cd1f0c0c10014e8b59a270309fbe5da5fc0",
+        "bytes": 74
+      },
+      {
+        "path": "requirements-websocket.txt",
+        "sha256": "4796ec2f5dd8a1a676dd1763515e703a03be3d33a84c34042474795c6b0c6624",
+        "bytes": 59
+      }
+    ],
+    "cloud_verified": false
+  },
+  "root_files_in_main_zip": true,
+  "resumed_entries": 48329,
+  "resume_source_hashes_from_unchanged_metadata": 22862,
+  "source_hash_provenance": {
+    "index_sha256": "5ee36095881793e0bf7eb085caa225bdc457ba19b3ae9a43e603f3a1d2229f9d",
+    "entries": 22862,
+    "sources": {
+      "data_inventory.csv": "2a092153f787fe7f8abfcdae47bc1430c0d31b875c5f7924d1340a495e6b102f",
+      "bootstrap_plan.json": "9dbdb67ff3e848319e79e60daaacd01bc644703764ef172ddffb65f0d76af807",
+      "duplicate_inventory.json": "621f724db983f94c3ae76e7eb448792a3ebf22510f0309ae48187b0fd4555f32"
+    }
+  },
+  "protected_files_checked": 9,
+  "protected_files_changed": [],
+  "google_account_capacity_gb_declared": 400,
+  "capacity_verified": false,
+  "scheduled_task": "MarketPulseVietnam_GoogleDrive_Backup",
+  "daily_time_vn": "19:00",
+  "windows_timezone": "SE Asia Standard Time",
+  "retry_count": 3,
+  "retry_minutes": 15,
+  "requires_logged_in_windows_user_and_drive_desktop": true,
+  "cloud_verified": false,
+  "source_deleted": false,
+  "old_backups_deleted": false,
+  "s3_r2_created": false,
+  "global_point_in_time_snapshot": false,
+  "cloud_eod_runner_enabled": false
+}

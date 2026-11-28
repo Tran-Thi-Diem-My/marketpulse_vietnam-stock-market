@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "tests_run": 195,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "modules": {
+    "tests.test_daily_ohlcv_sync": 28,
+    "tests.test_eod_recovery": 8,
+    "tests.test_eod_quality_audit": 11,
+    "tests.test_scoped_quality": 29,
+    "tests.test_eod_preview": 8,
+    "tests.test_eod_history": 8,
+    "tests.test_market_regime": 22,
+    "tests.test_dashboard_data": 7,
+    "tests.test_react_dashboard_data": 16,
+    "tests.test_vnindex_websocket": 19,
+    "tests.test_stock_technical": 8,
+    "tests.test_eod_object_storage": 31
+  },
+  "baseline_ids_checked": 56,
+  "baseline_ids_missing": []
+}

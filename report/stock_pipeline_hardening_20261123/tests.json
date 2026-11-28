@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "tests_run": 80,
+  "errors": 0,
+  "failures": 0,
+  "modules": [
+    "tests.test_timed_trial",
+    "tests.test_stock_trial",
+    "tests.test_stock_pilot_collector",
+    "tests.test_dynamic_subscription",
+    "tests.test_stock_breadth_replay",
+    "tests.test_stock_breadth_engine",
+    "tests.test_trial_readiness"
+  ]
+}

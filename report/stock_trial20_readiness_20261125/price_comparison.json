@@ -1,0 +1,190 @@
+{
+  "source_url": "https://banggia.vndirect.com.vn/chung-khoan/vn100",
+  "retrieved_at": "2026-11-25T09:25:09.352Z",
+  "status": "PASS",
+  "matches": 20,
+  "rows": [
+    {
+      "symbol": "FPT",
+      "ssi_raw_line": 271235,
+      "ssi_price_vnd": "46050",
+      "independent_price_vnd": "46050.00",
+      "independent_ref_vnd": "46850.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "HPG",
+      "ssi_raw_line": 272489,
+      "ssi_price_vnd": "20050",
+      "independent_price_vnd": "20050.00",
+      "independent_ref_vnd": "20400.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "SSI",
+      "ssi_raw_line": 274037,
+      "ssi_price_vnd": "19300",
+      "independent_price_vnd": "19300.00",
+      "independent_ref_vnd": "19750.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "TCB",
+      "ssi_raw_line": 274208,
+      "ssi_price_vnd": "20700",
+      "independent_price_vnd": "20700.00",
+      "independent_ref_vnd": "20750.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "VNM",
+      "ssi_raw_line": 275592,
+      "ssi_price_vnd": "52500",
+      "independent_price_vnd": "52500.00",
+      "independent_ref_vnd": "52300.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "ACB",
+      "ssi_raw_line": 270258,
+      "ssi_price_vnd": "19850",
+      "independent_price_vnd": "19850.00",
+      "independent_ref_vnd": "19750.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "BID",
+      "ssi_raw_line": 270578,
+      "ssi_price_vnd": "29800",
+      "independent_price_vnd": "29800.00",
+      "independent_ref_vnd": "30100.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "CTG",
+      "ssi_raw_line": 270708,
+      "ssi_price_vnd": "30050",
+      "independent_price_vnd": "30050.00",
+      "independent_ref_vnd": "30350.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "MBB",
+      "ssi_raw_line": 272941,
+      "ssi_price_vnd": "18100",
+      "independent_price_vnd": "18100.00",
+      "independent_ref_vnd": "18100.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "VPB",
+      "ssi_raw_line": 275357,
+      "ssi_price_vnd": "20250",
+      "independent_price_vnd": "20250.00",
+      "independent_ref_vnd": "20450.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "VCB",
+      "ssi_raw_line": 274818,
+      "ssi_price_vnd": "50000",
+      "independent_price_vnd": "50000.00",
+      "independent_ref_vnd": "50300.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "VHM",
+      "ssi_raw_line": 274956,
+      "ssi_price_vnd": "61100",
+      "independent_price_vnd": "61100.00",
+      "independent_ref_vnd": "61500.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "VIC",
+      "ssi_raw_line": 274431,
+      "ssi_price_vnd": "245400",
+      "independent_price_vnd": "245400.00",
+      "independent_ref_vnd": "245700.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "MWG",
+      "ssi_raw_line": 272777,
+      "ssi_price_vnd": "69900",
+      "independent_price_vnd": "69900.00",
+      "independent_ref_vnd": "70900.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "MSN",
+      "ssi_raw_line": 272640,
+      "ssi_price_vnd": "68800",
+      "independent_price_vnd": "68800.00",
+      "independent_ref_vnd": "69100.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "HDB",
+      "ssi_raw_line": 271435,
+      "ssi_price_vnd": "21700",
+      "independent_price_vnd": "21700.00",
+      "independent_ref_vnd": "21800.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "STB",
+      "ssi_raw_line": 273823,
+      "ssi_price_vnd": "69300",
+      "independent_price_vnd": "69300.00",
+      "independent_ref_vnd": "69700.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "VRE",
+      "ssi_raw_line": 275446,
+      "ssi_price_vnd": "23450",
+      "independent_price_vnd": "23450.00",
+      "independent_ref_vnd": "23450.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "GAS",
+      "ssi_raw_line": 271292,
+      "ssi_price_vnd": "69500",
+      "independent_price_vnd": "69500.00",
+      "independent_ref_vnd": "69300.00",
+      "price_match": true,
+      "reference_match": true
+    },
+    {
+      "symbol": "PLX",
+      "ssi_raw_line": 273073,
+      "ssi_price_vnd": "30250",
+      "independent_price_vnd": "30250.00",
+      "independent_ref_vnd": "30700.00",
+      "price_match": true,
+      "reference_match": true
+    }
+  ],
+  "mapping": "Matched price column 12, reference column 2; x1000 VND per captured VNDIRECT legend.",
+  "limitation": "Independent displayed last prices, not exchange-certified closing file or proof of all source ticks."
+}

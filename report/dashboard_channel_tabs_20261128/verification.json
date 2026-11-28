@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "browser_full_before_fix": {
+    "startTime": "2026-11-28T03:54:44.779Z",
+    "duration": 414440.98199999996,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "browser_targeted_after_fix": {
+    "startTime": "2026-11-28T04:02:33.244Z",
+    "duration": 51611.199,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "latest_unique_browser_cases": 14,
+  "latest_browser_failures": [],
+  "latest_browser_case_statuses": {
+    "dashboard.spec.ts::stored real RSS, independent date, filters and original publisher link::": "passed",
+    "dashboard.spec.ts::actual project EOD data, board/date controls, legacy ICB and independent intraday::": "passed",
+    "dashboard.spec.ts::stock details, sector foreign coverage, RSS status and mobile layout::": "passed",
+    "dashboard.spec.ts::methodology tabs expose current formulas and date-specific official evidence on desktop and mobile::": "passed",
+    "eodPreview.spec.ts::opt-in 18\u201319 November preview shows real prices, UNKNOWN gaps, and restores confirmed data::": "passed",
+    "newsImages.spec.ts::article images load with skeleton, fixed media, lazy loading and isolated 403 fallback::": "passed",
+    "provisionalAnalytics.spec.ts::provisional analytics follows the committed release across all scopes and retains blocked values::": "passed",
+    "provisionalAnalytics.spec.ts::an unavailable provisional channel never displays verified content as its fallback::": "passed",
+    "regimeExplainability.spec.ts::real session evidence, six verified cases, exact-date navigation, export and mobile layout::": "passed",
+    "regimeReference.spec.ts::ALL regime uses HOSE reference and latest confirmed Quiet with contrary confirmations::": "passed",
+    "sectorTooltips.spec.ts::sector charts show exact hovered session values and preserve sector selection::": "passed",
+    "syncStatus.spec.ts::EOD synchronization dates and partial warning stay visible with usable historical charts::": "passed",
+    "technical.spec.ts::real local OHLCV, causal cutoff, weekly candles, hover, zoom, CSV and mobile layout::": "passed",
+    "technical.spec.ts::stock detail opens the matching technical symbol and empty history is explicit::": "passed"
+  },
+  "browser_fix": "Use a div tabpanel wrapper so sector section selectors retain their chart scope.",
+  "node_tests": 26,
+  "typescript": "PASS",
+  "production_build": "PASS",
+  "protected_code_and_active_pointers_changed": [],
+  "protected_reference": "report/eod_stageF_acceptance_20261127/preservation.json",
+  "screenshots": [
+    "provisional-analytics.png",
+    "provisional-channel-tabs-mobile.png",
+    "verified-channel-tabs.png"
+  ],
+  "default_channel": "verified",
+  "separate_scope_and_date": true,
+  "production_cloud_autosync_during_browser_tests": false
+}

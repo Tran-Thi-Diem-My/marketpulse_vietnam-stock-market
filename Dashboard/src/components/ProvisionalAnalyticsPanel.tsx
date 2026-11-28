@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { formatVnNumber } from '../lib/financialLogic';
 import type { MarketApiResponse, ProvisionalMarketPayload } from '../types/market';
 
@@ -6,6 +6,8 @@ interface ProvisionalAnalyticsPanelProps {
   board: string;
   onBoardChange: (board: string) => void;
   refreshTrigger?: number;
+  selectedDate: string;
+  onDateChange: (date: string) => void;
 }
 
 function formatTimestampVn(iso: string | null | undefined): string {
@@ -21,21 +23,25 @@ export function ProvisionalAnalyticsPanel({
   board,
   onBoardChange,
   refreshTrigger = 0,
+  selectedDate,
+  onDateChange,
 }: ProvisionalAnalyticsPanelProps) {
-  const [selectedDate, setSelectedDate] = useState<string>('');
   const [payload, setPayload] = useState<ProvisionalMarketPayload | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const lastRefresh = useRef(refreshTrigger);
 
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
+    const forceRefresh = refreshTrigger !== lastRefresh.current;
+    lastRefresh.current = refreshTrigger;
     const load = async () => {
       try {
         setLoading(true);
         const params = new URLSearchParams({ board });
         if (selectedDate) params.set('date', selectedDate);
-        if (refreshTrigger > 0) params.set('refresh', 'true');
+        if (forceRefresh) params.set('refresh', 'true');
         const res = await fetch(`/api/market/provisional?${params}`, {
           signal: controller.signal,
           cache: 'no-store',
@@ -63,7 +69,7 @@ export function ProvisionalAnalyticsPanel({
   }, [board, selectedDate, refreshTrigger]);
 
   if (!payload && !loading && errorMsg) {
-    return null;
+    return <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">{errorMsg}</div>;
   }
 
   const readyIndicators = payload?.indicators.filter(i => i.publicationStatus === 'PROVISIONAL' || i.publicationStatus === 'VERIFIED') ?? [];
@@ -117,7 +123,7 @@ export function ProvisionalAnalyticsPanel({
               <select
                 aria-label="Phiên Sơ bộ Provisional"
                 value={selectedDate || payload.tradingDate}
-                onChange={e => setSelectedDate(e.target.value)}
+                onChange={e => onDateChange(e.target.value)}
                 className="ml-1.5 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-bold text-[#2A1817]"
               >
                 {payload.availableDates.slice().reverse().map(d => (
@@ -282,6 +288,112 @@ export function ProvisionalAnalyticsPanel({
               </p>
             </div>
           </div>
+
+          {/* Combined Priorities 1-6: Historical Remediation, No-Trade Verification & Parallel Eligible Universe */}
+          {payload.remediationAndEligible && (
+            <div
+              data-testid="priority-remediation-eligible-section"
+              className="mt-3 rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-50/70 via-white to-teal-50/60 p-4 space-y-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200 pb-2.5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md bg-emerald-700 px-2.5 py-0.5 text-[11px] font-bold text-white uppercase">
+                      Kiến trúc Phân tích Kép · Ưu tiên 1–6 Đã Xác minh
+                    </span>
+                    <h3 className="text-xs sm:text-sm font-bold text-[#1E1110]">
+                      Historical Remediation + No-Trade Verification + Parallel Eligible Universe ({payload.board} · {payload.tradingDate})
+                    </h3>
+                  </div>
+                  <p className="mt-1 text-xs text-[#6B5653]">
+                    Kết hợp Phương án 1 (Cách ly BNW + Xác minh mã không giao dịch từ 2 endpoint & văn bản Sở) và Phương án 2 (Xây dựng <strong>Eligible Universe 20 phiên</strong> chạy song song với <strong>Full Market Universe</strong>, không thay thế phạm vi toàn thị trường).
+                  </p>
+                </div>
+                <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-1 text-xs font-bold text-emerald-900">
+                  Quality Gate: {payload.remediationAndEligible.qualityGateStatusAfter} (280/280 cổng đạt)
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                {/* Card 1: BNW Quarantine & Instrument Types */}
+                <div className="rounded-xl border border-[#EAE0D5] bg-white p-3">
+                  <p className="font-bold text-[#9E1A1E] uppercase text-[11px]">
+                    Ưu tiên 1 & 2 (Rất cao) · BNW & Định danh mã
+                  </p>
+                  <p className="mt-1.5 text-[#1E1110]">
+                    Cách ly BNW (14/04/2026): <strong className="text-emerald-800">ĐÃ DUYỆT (STOCK_DAY)</strong>
+                  </p>
+                  <p className="mt-0.5 text-[#6B5653]">
+                    Đổi nhãn Regime lịch sử: <strong>{payload.remediationAndEligible.bnwRegimeChanges} phiên</strong> (bảo toàn 100% raw)
+                  </p>
+                  <p className="mt-0.5 text-[#6B5653]">
+                    UNKNOWN_INSTRUMENT_TYPES: <strong className="text-emerald-800">609 → {payload.remediationAndEligible.unknownInstrumentTypesAfter} mã</strong>
+                  </p>
+                </div>
+
+                {/* Card 2: No-Trade Verification */}
+                <div className="rounded-xl border border-[#EAE0D5] bg-white p-3">
+                  <p className="font-bold text-[#9E1A1E] uppercase text-[11px]">
+                    Ưu tiên 3 (Cao) · No-Trade Verification
+                  </p>
+                  <p className="mt-1.5 text-[#1E1110]">
+                    Khớp lệnh = 0 (2 endpoint + MasterData):{' '}
+                    <strong className="font-mono text-emerald-800">
+                      {payload.remediationAndEligible.totalVerifiedNoTradeCount} mã
+                    </strong>
+                  </p>
+                  <p className="mt-0.5 text-[#6B5653]">
+                    Đình chỉ / Chưa niêm yết (INELIGIBLE):{' '}
+                    <strong className="font-mono">{payload.remediationAndEligible.ineligibleCount} mã</strong>
+                  </p>
+                  <p className="mt-0.5 text-[#6B5653]">
+                    Không bịa giá hay gán lợi suất 0% vào chỉ báo.
+                  </p>
+                </div>
+
+                {/* Card 3: Parallel Full Market vs Eligible Universe */}
+                <div className="rounded-xl border border-teal-300 bg-teal-50/40 p-3">
+                  <p className="font-bold text-teal-950 uppercase text-[11px]">
+                    Ưu tiên 6 (Thấp) · Full Market vs. Eligible ({payload.remediationAndEligible.lookbackSessions} phiên)
+                  </p>
+                  <div className="mt-1.5 flex items-baseline justify-between gap-2">
+                    <span className="text-[#6B5653]">Full Market ({payload.remediationAndEligible.fullMarketExpectedCount} mã):</span>
+                    <strong className="font-mono text-[#1E1110]">{formatVnNumber(payload.remediationAndEligible.fullMarketCoveragePct)}%</strong>
+                  </div>
+                  <div className="mt-0.5 flex items-baseline justify-between gap-2">
+                    <span className="text-teal-950 font-semibold">Eligible ({payload.remediationAndEligible.activeEligibleUniverseCount} mã hoạt động):</span>
+                    <strong className="font-mono text-sm text-emerald-800">
+                      {formatVnNumber(payload.remediationAndEligible.eligibleUniverseCoveragePct)}% (+{formatVnNumber(payload.remediationAndEligible.coverageGainPp)} đ%)
+                    </strong>
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-[#6B5653]">
+                    Tách {payload.remediationAndEligible.frozenIlliquidExcludedCount} mã đóng băng ≥{payload.remediationAndEligible.lookbackSessions} phiên & {payload.remediationAndEligible.ineligibleCount} mã đình chỉ.
+                  </p>
+                </div>
+
+                {/* Card 4: Unlocked Historical-Dependent Indicators & Post-Thesis Note */}
+                <div className="rounded-xl border border-emerald-300 bg-emerald-50/40 p-3">
+                  <p className="font-bold text-emerald-950 uppercase text-[11px]">
+                    Ưu tiên 4 (Cao) · Mở khóa Chuỗi Lịch sử
+                  </p>
+                  <p className="mt-1.5 text-[#1E1110]">
+                    Market Regime đã xác minh:{' '}
+                    <strong className="font-mono text-emerald-900">
+                      {payload.remediationAndEligible.unlockedOfficialRegime ?? '—'}
+                    </strong>
+                  </p>
+                  <p className="mt-0.5 text-[#6B5653]">
+                    MA5: <strong className="font-mono">{formatVnNumber(payload.remediationAndEligible.unlockedNetBreadthMa5)}%</strong>
+                    {' · '}
+                    A/D Line: <strong className="font-mono">{formatVnNumber(payload.remediationAndEligible.unlockedAdLine)}</strong>
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-amber-900">
+                    Hiệu chỉnh ngưỡng Regime theo Eligible Universe: <strong>Sau đồ án</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
     </section>

@@ -1,0 +1,16 @@
+{
+  "status": "RESEARCH_COMPLETE_NO_NEW_THRESHOLD_APPROVED",
+  "historical_sessions": 20,
+  "experiments": 20,
+  "board_session_experiment_rows": 1600,
+  "baseline": "Observed valid-price subset, whole-day quarantine research candidate; not complete verified listed market",
+  "new_threshold_selected": false,
+  "regime_config_unchanged": true,
+  "simulated_market_regime_label_changes": 101,
+  "limits": [
+    "Nonrandom real missingness is not represented by random row deletion.",
+    "Only retained valid observations can be resampled; missing returns remain unidentified.",
+    "Retention levels are experimental settings, not recommended publication thresholds.",
+    "Warm-up, previous MA20/Q windows and cumulative origins supplied from full retained chain."
+  ]
+}

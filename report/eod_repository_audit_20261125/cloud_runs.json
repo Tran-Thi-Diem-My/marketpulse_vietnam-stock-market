@@ -1,0 +1,12 @@
+[
+  {
+    "id": 45588090265,
+    "name": "SSI connectivity audit (no EOD publication)",
+    "status": "in_progress",
+    "conclusion": null,
+    "html_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/45588090265",
+    "head_sha": "21e59bbe54784da417863daf3097898c4921bc10",
+    "event": "push",
+    "run_attempt": 1
+  }
+]

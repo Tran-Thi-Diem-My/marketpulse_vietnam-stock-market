@@ -1,0 +1,19 @@
+{
+  "data_sizes": {
+    "data/eod_sync": {
+      "files": 19465,
+      "bytes": 2868353044
+    },
+    "data/processed": {
+      "files": 94,
+      "bytes": 290262871
+    },
+    "data/raw": {
+      "files": 5902,
+      "bytes": 31876881
+    }
+  },
+  "working_tree_tracked_changes": 29,
+  "untracked_files": 201,
+  "cloud_bootstrap_git_data": "Only data/.gitkeep is tracked"
+}

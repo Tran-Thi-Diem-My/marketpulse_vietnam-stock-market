@@ -1,0 +1,228 @@
+# QUYẾT ĐỊNH CHÍNH SÁCH VÀ YÊU CẦU TRIỂN KHAI GIAI ĐOẠN 1C
+
+Căn cứ kết quả Giai đoạn 1B và bốn tài liệu:
+
+- verification_policy_options.md
+- data_coverage_policy.md
+- quarantine_policy.md
+- quality_gate_review.md
+
+Tiếp tục triển khai Giai đoạn 1C theo bản yêu cầu đã cung cấp trước đó, với các quyết định và giới hạn bổ sung sau.
+
+## 1. Chính sách Availability Classification
+
+Phê duyệt triển khai các quy tắc xác minh dữ liệu được đề xuất trong verification_policy_options.md.
+
+Yêu cầu:
+
+- Giữ UNKNOWN hoặc EMPTY_UNRESOLVED nếu chưa đủ bằng chứng.
+- Không mặc định HTTP 200 rỗng là không giao dịch.
+- Không tự loại mã khỏi universe vì dữ liệu rỗng.
+- Phân biệt effective_at và observed_at.
+- Lưu provenance, checksum, policy version và supersession.
+- Giữ tương thích với EXPLICIT_NO_TRADE hiện có.
+- Không tự động thay đổi ý nghĩa tài chính của no-trade.
+
+Cho phép phát triển bounded fallback và negative checkpoint dựa trên DailySSI hiện có.
+
+Không thực hiện retry hàng loạt 3.247 stock-days nếu không có bằng chứng hoặc giả thuyết kỹ thuật mới.
+
+## 2. Chính sách Data Coverage
+
+Phê duyệt triển khai Coverage Sidecar theo data_coverage_policy.md.
+
+Cần phân biệt:
+
+- Expected universe.
+- Listed universe.
+- Eligible universe.
+- Observed universe.
+- Valid observations.
+- Verified no-trade.
+- Unresolved observations.
+- Quarantined observations.
+
+Không sử dụng cùng một mẫu số cho mọi chỉ báo.
+
+Nếu chưa có căn cứ xác định eligible universe hoặc trading value benchmark, giữ UNKNOWN hoặc null.
+
+Không đặt ngưỡng coverage mới nhằm giúp candidate hiện tại vượt gate.
+
+Chưa thay đổi công thức và mẫu số chính thức của indicator engine.
+
+## 3. Tích hợp dữ liệu ALT
+
+Cho phép kiểm định và tích hợp pair ALT, HNX, ngày 25/11/2026 vào candidate mới.
+
+Tái sử dụng native supplement hiện có.
+
+Không ghi đè raw, candidate cũ hoặc active release.
+
+Nếu không có thay đổi dữ liệu khác, kỳ vọng VALID tăng từ 4.343 lên 4.344 và EMPTY_UNRESOLVED giảm từ 3.248 xuống 3.247.
+
+## 4. Chính sách BNW
+
+Ưu tiên phương án A nếu có correction adjusted chính thức từ SSI.
+
+Trong trường hợp chưa có correction, cho phép triển khai Whole-stock-day Quarantine theo phương án B trên candidate thử nghiệm, với mục tiêu đánh giá khả năng áp dụng chính thức.
+
+Không lựa chọn Field-level Quarantine làm phương án production mặc định vì chưa đủ bằng chứng độc lập xác nhận các trường còn lại.
+
+Yêu cầu đối với Whole-stock-day Quarantine:
+
+- Giữ nguyên toàn bộ raw và lịch sử nguồn.
+- Xây dựng Quarantine Registry có provenance đầy đủ.
+- Không hard-code ngoại lệ cho riêng BNW.
+- Áp dụng chính sách cách ly có tính tổng quát.
+- Giữ BNW trong completeness ledger.
+- Không làm tăng coverage giả tạo.
+- Tính lại toàn bộ chỉ báo và đặc trưng lịch sử bị ảnh hưởng.
+- Kiểm định lại Market Regime.
+- Đối chiếu với kết quả nghiên cứu 346 thay đổi metric đã ghi nhận.
+- Cho phép replay và phục hồi khi có correction chính thức.
+
+Chưa cho phép ghi đè active release bằng candidate đã quarantine cho đến khi kết quả nghiệm thu và phạm vi ảnh hưởng được xem xét.
+
+## 5. Scoped Quality Gate
+
+Phê duyệt phát triển và kiểm thử kiến trúc quality gate nhiều tầng:
+
+1. Raw Integrity Gate.
+2. Stock-day and Field Validation Gate.
+3. Board/Session Readiness Gate.
+4. Indicator Readiness Gate.
+5. Market Regime Readiness Gate.
+6. Scoped Publication Gate.
+
+Xây dựng dependency map cho từng chỉ báo.
+
+ALL Market Regime không được xác nhận chỉ vì một sàn đạt chất lượng.
+
+Không sử dụng HOSE coverage để che giấu thiếu hụt HNX hoặc UPCOM.
+
+Các chỉ báo MA5, Cumulative A/D Line, liquidity MA20 và các đặc trưng phân vị phải được kiểm tra dependency lịch sử đầy đủ.
+
+## 6. Tách hai lớp công bố dữ liệu
+
+Phát triển kiến trúc hỗ trợ hai lớp:
+
+### Verified Analytics
+
+- Chỉ chứa kết quả vượt quality gate.
+- Là chuỗi dữ liệu phân tích đã kiểm định.
+- Có active manifest riêng.
+- Không sử dụng dữ liệu provisional để tự động nối tiếp verified history.
+
+### Provisional Analytics
+
+- Chứa kết quả sơ bộ được tính trên tập quan sát hợp lệ.
+- Có coverage sidecar.
+- Có metadata ngày dữ liệu và phạm vi.
+- Có manifest hoặc release identifier riêng.
+- Không ghi đè verified active release.
+- Không trình bày như kết quả đầy đủ của toàn thị trường.
+
+Đối với Market Regime chưa đủ bằng chứng, ưu tiên hiển thị trạng thái INDETERMINATE hoặc BLOCKED thay vì gán nhãn chính thức.
+
+Không sử dụng Provisional Analytics như cơ chế né quality gate.
+
+Giai đoạn này chỉ triển khai và kiểm thử trên candidate/research environment. Chưa kích hoạt publication production.
+
+## 7. Đánh giá tác động tài chính
+
+Tận dụng dữ liệu nghiên cứu đã có trong Giai đoạn 1B.
+
+Thực hiện comparative candidate analysis cho:
+
+- Candidate phục hồi hiện tại.
+- Candidate bổ sung ALT.
+- Candidate có Availability Classification và Coverage Sidecar.
+- Candidate Whole-stock-day Quarantine BNW.
+- Candidate có Scoped Quality Gate.
+
+Đánh giá:
+
+- Coverage theo từng sàn và phiên.
+- Net Breadth.
+- Median Return.
+- Equal-Weighted Return.
+- Advance/Decline Ratio.
+- Average Absolute Return.
+- Up/Down Trading Value.
+- Net Breadth MA5.
+- Cumulative A/D Line.
+- Return Dispersion.
+- Market Regime.
+
+Không tạo dữ liệu tài chính giả để giải quyết unresolved observations.
+
+Các kịch bản missingness mô phỏng chỉ phục vụ kiểm thử độ nhạy và phải được ghi rõ.
+
+## 8. Giới hạn khối lượng công việc
+
+Không tiếp tục mở rộng nghiên cứu nguồn dữ liệu vô thời hạn.
+
+Ưu tiên sử dụng các bằng chứng đã thu thập trong Giai đoạn 1B.
+
+Chỉ gọi API bổ sung khi có mục tiêu xác minh cụ thể hoặc dữ liệu mới cần kiểm định.
+
+Không mở rộng Net Breadth Realtime.
+
+Không thay đổi WebSocket VN-Index collector.
+
+Không xây dựng lại indicator engine hoặc Market Regime engine.
+
+Không triển khai thêm mô hình tài chính ngoài phạm vi đã chốt.
+
+## 9. Cho phép triển khai Giai đoạn 2 song song
+
+Không cần đợi toàn bộ Data Quality Resolution hoàn thành mới phát triển hạ tầng.
+
+Cho phép triển khai song song trên môi trường kiểm thử:
+
+- Session Ledger.
+- Auto Backfill.
+- Phát hiện missing sessions giữa chuỗi.
+- Trading Calendar.
+- Tách scheduler trigger khỏi cutoff.
+- Windows/Linux path normalization.
+- Storage Adapter interface.
+
+Không upload dữ liệu SSI lên cloud, tạo dịch vụ có chi phí hoặc kích hoạt production scheduler khi chưa có phê duyệt riêng.
+
+## 10. Kiểm thử và bàn giao
+
+Chạy lại toàn bộ 100 bài kiểm thử hiện có và các test mới.
+
+Báo cáo kết quả theo từng acceptance criterion.
+
+Cung cấp:
+
+- phase1c_report.md.
+- availability_policy.md.
+- coverage_sidecar.
+- indicator_dependency_map.json.
+- quarantine_registry.json.
+- bnw_quarantine_comparison.json.
+- scoped_quality_gate_policy.md.
+- comparative_candidate_results.csv.
+- publication_policy_proposal.md.
+- acceptance_results.json.
+- Test report.
+- Danh sách source file được tạo hoặc chỉnh sửa.
+
+Phải trả lời rõ:
+
+1. Phạm vi nào đủ điều kiện VERIFIED?
+2. Phạm vi nào chỉ đủ điều kiện PROVISIONAL?
+3. Phạm vi nào vẫn BLOCKED?
+4. Những chỉ báo nào có thể công bố mà không gây hiểu nhầm?
+5. Quarantine BNW ảnh hưởng thế nào đến lịch sử?
+6. Những quyết định nào còn cần người dùng phê duyệt?
+7. Những công việc hạ tầng nào có thể tiếp tục ngay?
+
+Không đánh dấu production PASS nếu chưa thực hiện nghiệm thu production.
+
+Không cập nhật active pointer hoặc công bố candidate nghiên cứu thành release chính thức.
+
+Mục tiêu cuối cùng là kết thúc giai đoạn nghiên cứu chính sách, tiến tới một sản phẩm có khả năng cập nhật dữ liệu liên tục, minh bạch về chất lượng và sẵn sàng tích hợp GitHub Actions cùng Cloud Storage.

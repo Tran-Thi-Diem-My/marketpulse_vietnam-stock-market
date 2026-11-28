@@ -1,0 +1,33 @@
+{
+  "status": "HOLD",
+  "activation_allowed": false,
+  "planned_session": "2026-11-23",
+  "evaluated_against": "20 November saved evidence; no 23 November evidence yet",
+  "pre_activation_evidence": {
+    "ssi_50_same_session": false,
+    "control_20_healthy": false,
+    "coverage_complete": false,
+    "incremental_recompute_match": true,
+    "replay_restart_match": true,
+    "volume_reconciled": false,
+    "disconnect_reconciled": false,
+    "independent_prices_match": false,
+    "resources_acceptable": false,
+    "session_23_opening_checked": false
+  },
+  "pre_activation_blockers": [
+    "ssi_50_same_session",
+    "control_20_healthy",
+    "coverage_complete",
+    "volume_reconciled",
+    "disconnect_reconciled",
+    "independent_prices_match",
+    "resources_acceptable",
+    "session_23_opening_checked"
+  ],
+  "post_connect_additional_requirements": [
+    "exact_150_topics",
+    "trial_50_trade_coverage_complete"
+  ],
+  "note": "First gate checks control20 coverage and readiness. Exact150 and fifty-trade coverage are assessed after supervised connection, before accepting the trial. No circular requirement to receive fifty prices before connecting."
+}

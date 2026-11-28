@@ -1,0 +1,86 @@
+{
+  "checked_at_client_date": "2026-11-27",
+  "default_branch_workflow": {
+    "content": "name: Daily EOD Market Analytics Pipeline\n\non:\n  push:\n    branches:\n      - stage-d/github-actions-linux\n  schedule:\n    # 17:30 Vietnam Time (UTC+7) -> 10:30 UTC\n    - cron: '30 10 * * 1-5'\n    # 20:30 Vietnam Time (UTC+7) -> 13:30 UTC\n    - cron: '30 13 * * 1-5'\n    # 07:30 Vietnam Time (UTC+7) -> 00:30 UTC (Morning backfill for prior closed sessions)\n    - cron: '30 0 * * 1-6'\n  workflow_dispatch:\n    inputs:\n      mode:\n        description: 'Execution mode: auto (cloud storage if configured, else Linux acceptance), cloud-run, or linux-acceptance'\n        required: false\n        default: 'auto'\n        type: choice\n        options:\n          - auto\n          - cloud-run\n          - linux-acceptance\n      live_ssi_smoke_date:\n        description: 'Trading date (YYYY-MM-DD) for live authenticated SSI verification during linux-acceptance'\n        required: false\n        default: '2026-11-25'\n        type: string\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: marketpulse-daily-eod-production\n  cancel-in-progress: false\n\njobs:\n  daily-eod:\n    runs-on: ubuntu-24.04",
+    "encoding": "utf-8",
+    "sha": "73b9cd241c116785dbc4e0a53acb4a63b75c4bea",
+    "display_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/blob/main/.github/workflows/daily_eod.yml",
+    "display_title": "daily_eod.yml"
+  },
+  "real_cloud_run_jobs": {
+    "jobs": [
+      {
+        "id": 140608665191,
+        "name": "daily-eod",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46029289868,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout controlled repository source (Step 1)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Set up Python 3.12 (Step 2a)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install locked EOD dependencies & verify timezone (Step 2b)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run Regression & Windows-Linux Compatibility Suite (TASK-D01)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Execute 20-step EOD Cloud Pipeline & Linux Acceptance (Steps 3-20)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Upload execution evidence receipt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Set up Python 3.12 (Step 2a)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Checkout controlled repository source (Step 1)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      }
+    ]
+  },
+  "read_only": true,
+  "workflow_dispatch_performed": false
+}

@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-11-25T11:39:52.414573+00:00",
+  "active_unchanged": true,
+  "original_phase1_raw": {
+    "entries": 6100,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "new_supplement_raw": {
+    "entries": 6100,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "existing_source_files_checked": 253,
+  "existing_files_changed_during_shared_workspace_work": [
+    "configs/daily_ohlcv_sync.json",
+    "configs/hose_collection_calendar.json",
+    "scripts/sync_daily_ohlcv.py",
+    "src/eod_active.py",
+    "src/eod_preview.py",
+    "src/eod_sync/collect.py",
+    "src/eod_sync/core.py",
+    "src/eod_sync/pipeline.py",
+    "src/eod_sync/recovery.py",
+    "tests/test_daily_ohlcv_sync.py"
+  ],
+  "financial_source_unchanged": true,
+  "financial_source_sha256": {
+    "src/market_indicators.py": "6a9d1ef88ad83f5ab91b011c205454873ce24e1839203a4fba393de0a3b96429",
+    "src/market_regime_classifier.py": "a52e469d66b56aa6601c477e2ba56fb6c214e7e0b8774bdff34863675dd22753",
+    "configs/market_regime.json": "d97976282957090f01789e64d96fa48ea6d0a1cbf477a98bf76c79cadf8e57be"
+  },
+  "raw_root_input_copies_match_source": {
+    "universe_daily.csv": true,
+    "universe_audit.json": true,
+    "plan.json": true,
+    "rule_config.json": true
+  },
+  "candidates": {
+    "C2": true,
+    "C3": true,
+    "C4A": true,
+    "C4B": true,
+    "C5": true,
+    "C0": true,
+    "C1": true
+  },
+  "phase1b_native_probe_mismatches": [],
+  "api_calls_phase1c": 0,
+  "production_publication_called": false,
+  "availability_replay_stock_days": 383266,
+  "availability_replay_exact": true,
+  "scoped_gate_replay_exact": true,
+  "quarantine_replay_exact": true,
+  "full_indicator_regime_replay_exact": true,
+  "status": "PASS"
+}

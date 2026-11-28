@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "architecture_independence_verified": true,
+  "no_local_drive_letter_dependency": true,
+  "github_hosted_linux_runs": {
+    "live_cloud_publication_run": {
+      "run_id": 46029289868,
+      "url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868",
+      "runner_os": "Linux (ubuntu-24.04)",
+      "ssi_requests_executed_on_cloud": 3060,
+      "published_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "cloud_revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0"
+    },
+    "stage_f_linux_full_suite_and_cold_restore_run": {
+      "run_id": "46103353244",
+      "url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46103353244",
+      "commit_sha": "44e80157c88e71cbed436215edc29721e25e6f50",
+      "python_unique_tests_passed_on_linux": 409,
+      "google_drive_cold_restore_status": "PASS"
+    }
+  },
+  "simulated_laptop_off_to_wakeup_cycle": {
+    "cloud_publish_while_laptop_off": "PASS",
+    "committed_revision_id": "68752e02d88c425b95b22a051fde0844",
+    "laptop_wakeup_sync_status": "SYNCED",
+    "laptop_provisional_action": "SWITCHED_TO_NEW_RELEASE",
+    "laptop_active_release_after_wakeup": "prov_laptop_off_verified_2026-11-27"
+  },
+  "stage_e_real_laptop_sync_status": "PASS"
+}

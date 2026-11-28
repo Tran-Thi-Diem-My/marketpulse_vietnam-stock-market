@@ -1,0 +1,33 @@
+{
+  "rows": 1000,
+  "historical_prefixes_checked": 7,
+  "validated_data_dir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4\\processed",
+  "regimes_sha256": "042ea318ff65314eec3a5bde583b34bfec3ed4f5fbe552aa60acdf92fc4071f2",
+  "features_sha256": "8c2637af6c3fc2dc3b676dcadf1a22556eef37d862f11e2b5f3f6da08fe49879",
+  "total_sessions": 250,
+  "prefix_check_mode": "sampled warm-up/middle/end boundaries",
+  "no_future_leakage": true,
+  "priority_and_quality_checks": "passed",
+  "independent_rolling_feature_checks": "passed",
+  "config": {
+    "history_window": 20,
+    "min_history": 20,
+    "low_quantile": 0.25,
+    "high_quantile": 0.75,
+    "min_coverage_pct": 95.0,
+    "min_valid_stocks": 2,
+    "neutral_breadth_pct": 5.0,
+    "neutral_ew_return_pct": 0.1,
+    "neutral_median_return_pct": 0.1,
+    "low_liquidity_ratio": 0.8,
+    "min_sign_changes_5": 2
+  },
+  "label_counts": {
+    "NARROW_RALLY": 441,
+    "UNCLASSIFIED": 310,
+    "BROAD_SELL_OFF": 107,
+    "BROAD_RALLY": 81,
+    "QUIET": 33,
+    "CHOPPY": 28
+  }
+}

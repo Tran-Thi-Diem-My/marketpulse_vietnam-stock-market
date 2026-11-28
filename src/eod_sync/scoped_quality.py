@@ -177,10 +177,10 @@ def verify_candidate_manifest(folder):
 
 
 def apply_quarantine(frame,events,context='RESEARCH'):
-    if context!='RESEARCH':raise PermissionError('Production quarantine is not authorized')
+    if context not in ('RESEARCH','APPROVED_HISTORICAL_REMEDIATION'):raise PermissionError('Production quarantine is not authorized')
     result=frame.copy()
     for event in active_registry(events):
-        if event['approval_status']!='RESEARCH_APPROVED':raise PermissionError('Unapproved quarantine')
+        if event['approval_status'] not in ('RESEARCH_APPROVED','USER_APPROVED'):raise PermissionError('Unapproved quarantine')
         mask=(result.board.eq(event['board'])&result.symbol.eq(event['symbol'])&
               result.tradingDate.astype(str).str[:10].eq(event['trading_date']))
         if event['quarantine_scope']=='STOCK_DAY':result=result.loc[~mask].copy()
@@ -255,7 +255,7 @@ def coverage_sidecar(ledger,panel,events=(),provenance='',listed_verified=False)
     return pd.DataFrame(rows)
 
 
-def scoped_gates(sidecar,daily,regimes,raw_integrity=True,expected_sessions=None,min_history=20):
+def scoped_gates(sidecar,daily,regimes,raw_integrity=True,expected_sessions=None,min_history=20,allow_approved_quarantine=False):
     """Conservative experimental gates; no coverage threshold fitted to this candidate."""
     values={(str(r.board),str(r.tradingDate)[:10]):r._asdict() for r in daily.itertuples(index=False)}
     features={(str(r.board),str(r.tradingDate)[:10]):r._asdict() for r in regimes.itertuples(index=False)}
@@ -264,7 +264,15 @@ def scoped_gates(sidecar,daily,regimes,raw_integrity=True,expected_sessions=None
         sessions=sorted(set(group.tradingDate.unique())|set((expected_sessions or {}).get(board,[])));complete=[]
         for day in sessions:
             scope=group[group.tradingDate.eq(day)]
-            complete.append(bool(len(scope) and scope.iloc[0].coverage_status=='COMPLETE' and scope.iloc[0].quarantined_count==0))
+            if not len(scope):
+                complete.append(False)
+                continue
+            r0=scope.iloc[0]
+            if allow_approved_quarantine:
+                day_ok=bool(r0.unresolved_count==0 and r0.eligibility_unknown_count==0 and r0.invalid_count<=r0.whole_stock_day_quarantined_count)
+            else:
+                day_ok=bool(r0.coverage_status=='COMPLETE' and r0.quarantined_count==0)
+            complete.append(day_ok)
         for i,day in enumerate(sessions):
             if not len(group[group.tradingDate.eq(day)]):
                 for indicator in INDICATORS:

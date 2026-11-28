@@ -24,6 +24,7 @@ def read(name):
 def main():
     before, python = read('before.json'), read('python.json')
     browser, real, cycles = read('browser.json'), read('real_data_evidence.json'), read('e2e_cycles.json')
+    linux_receipt = read('linux/linux_receipt.json') if (OUT / 'linux/linux_receipt.json').is_file() else None
     raw = raw_metadata()
     changed_raw = sorted(k for k, v in before['raw_size_mtime'].items() if raw.get(k) != v)
     added_raw = sorted(set(raw) - before['raw_size_mtime'].keys())
@@ -70,6 +71,11 @@ def main():
         {'criterion': 'Laptop off', 'evidence_level': 'architecture_and_prior_hosted_runner',
          'physical_shutdown_trial_in_F': False, 'status': 'NOT_PHYSICALLY_TESTED'},
     ]
+    if linux_receipt:
+        matrix.append({'criterion': 'Current F Linux acceptance', 'evidence_level': 'current_F_github_hosted',
+                       'receipt': 'linux/linux_receipt.json', 'run_id': linux_receipt['run_id'],
+                       'commit_sha': linux_receipt['commit_sha'], 'status': linux_receipt['status'],
+                       'production_cloud_writes': 0, 'physical_shutdown_trial_in_F': False})
     (OUT / 'e2e_matrix.json').write_text(json.dumps(matrix, indent=2) + '\n', encoding='utf-8')
     node = read_text('node.log')
     node_pass = 'pass 26' in node and 'fail 0' in node
@@ -85,7 +91,8 @@ def main():
     report = {'scope': ['TASK-F01', 'TASK-F02', 'TASK-F03'], 'excluded': ['TASK-F04'],
               'checked_at_utc': datetime.now(timezone.utc).isoformat(),
               'F01': 'PASS' if regression_pass else 'FAIL',
-              'F02': 'PARTIAL_PHYSICAL_SHUTDOWN_AND_CURRENT_F_LINUX_ROLLOUT_NOT_TESTED',
+              'F02': 'PARTIAL_PHYSICAL_SHUTDOWN_NOT_TESTED' if linux_receipt and linux_receipt['status'] == 'PASS'
+                     else 'PARTIAL_PHYSICAL_SHUTDOWN_AND_CURRENT_F_LINUX_ROLLOUT_NOT_TESTED',
               'F03': 'PASS' if all((ROOT / f).is_file() for f in docs) else 'FAIL',
               'preservation': preservation['status'],
               'python_unique_tests': python['unique_test_ids'], 'python_seconds': python['seconds'],
@@ -96,7 +103,9 @@ def main():
               'runtime': {'os': platform.platform(), 'python': platform.python_version(),
                           'dependencies': {p: importlib.metadata.version(p) for p in
                                            ('pandas', 'numpy', 'requests', 'python-dotenv', 'tzdata')}},
-              'new_live_ssi_requests': 0, 'cloud_data_writes': 0, 'production_head_changes': 0,
+              'linux_acceptance': linux_receipt,
+              'new_live_ssi_requests': linux_receipt['live_ssi_requests'] if linux_receipt else 0,
+              'cloud_data_writes': 0, 'production_head_changes': 0,
               'documentation': docs}
     (OUT / 'verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({k: report[k] for k in ('F01', 'F02', 'F03', 'preservation', 'python_unique_tests')}))

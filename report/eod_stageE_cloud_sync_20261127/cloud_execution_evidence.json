@@ -1,0 +1,403 @@
+{
+  "workflow_execution_success": true,
+  "provisional_publication_success": true,
+  "verified_publication_success": false,
+  "action": "COLLECT_AND_BUILD",
+  "operational_status": "PARTIAL",
+  "publication_status": "PROVISIONAL",
+  "run_id": "46029289868",
+  "run_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868",
+  "commit_sha": "0469bdd1380fb55fe87e58fb213c6b566fd30bd0",
+  "runner_environment": "github-hosted",
+  "runner_os": "Linux",
+  "python_version": "3.12.16",
+  "execution_time_seconds": 1013.26,
+  "api_request_count": 3060,
+  "expected_trading_date": "2026-11-27",
+  "latest_synced_historical_date": "2026-11-17",
+  "latest_available_trading_date": "2026-11-27",
+  "release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+  "historical_release_id": "data/eod_sync/releases/all_vnindex_confirmed_ea470857f4",
+  "provisional_release_id": "data/eod_sync/provisional/releases/prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+  "retry_count": 1,
+  "retry_eligibility": "COOLDOWN_ACTIVE",
+  "quality_gate_reasons": [
+    "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+    "UNKNOWN_INSTRUMENT_TYPES",
+    "UNRESOLVED_STOCK_DAYS"
+  ],
+  "availability_counts": {
+    "VALID": 6129,
+    "EMPTY_UNRESOLVED": 4499
+  },
+  "scoped_publication_counts": {
+    "PROVISIONAL": 196,
+    "BLOCKED": 84
+  },
+  "coverage": [
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-18",
+      "eligible": 299,
+      "valid_prices": 190,
+      "explicit_no_trade": 0,
+      "unresolved": 109,
+      "price_coverage_pct": 63.5452
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-19",
+      "eligible": 299,
+      "valid_prices": 186,
+      "explicit_no_trade": 0,
+      "unresolved": 113,
+      "price_coverage_pct": 62.2074
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-20",
+      "eligible": 299,
+      "valid_prices": 184,
+      "explicit_no_trade": 0,
+      "unresolved": 115,
+      "price_coverage_pct": 61.5385
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-23",
+      "eligible": 299,
+      "valid_prices": 183,
+      "explicit_no_trade": 0,
+      "unresolved": 116,
+      "price_coverage_pct": 61.204
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-25",
+      "eligible": 299,
+      "valid_prices": 200,
+      "explicit_no_trade": 0,
+      "unresolved": 99,
+      "price_coverage_pct": 66.8896
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-26",
+      "eligible": 299,
+      "valid_prices": 187,
+      "explicit_no_trade": 0,
+      "unresolved": 112,
+      "price_coverage_pct": 62.5418
+    },
+    {
+      "board": "HNX",
+      "trading_date": "2026-11-27",
+      "eligible": 299,
+      "valid_prices": 188,
+      "explicit_no_trade": 0,
+      "unresolved": 111,
+      "price_coverage_pct": 62.8763
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-18",
+      "eligible": 410,
+      "valid_prices": 385,
+      "explicit_no_trade": 0,
+      "unresolved": 25,
+      "price_coverage_pct": 93.9024
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-19",
+      "eligible": 410,
+      "valid_prices": 379,
+      "explicit_no_trade": 0,
+      "unresolved": 31,
+      "price_coverage_pct": 92.439
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-20",
+      "eligible": 412,
+      "valid_prices": 380,
+      "explicit_no_trade": 0,
+      "unresolved": 32,
+      "price_coverage_pct": 92.233
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-23",
+      "eligible": 412,
+      "valid_prices": 368,
+      "explicit_no_trade": 0,
+      "unresolved": 44,
+      "price_coverage_pct": 89.3204
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-25",
+      "eligible": 412,
+      "valid_prices": 381,
+      "explicit_no_trade": 0,
+      "unresolved": 31,
+      "price_coverage_pct": 92.4757
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-26",
+      "eligible": 412,
+      "valid_prices": 372,
+      "explicit_no_trade": 0,
+      "unresolved": 40,
+      "price_coverage_pct": 90.2913
+    },
+    {
+      "board": "HOSE",
+      "trading_date": "2026-11-27",
+      "eligible": 412,
+      "valid_prices": 369,
+      "explicit_no_trade": 0,
+      "unresolved": 43,
+      "price_coverage_pct": 89.5631
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-18",
+      "eligible": 808,
+      "valid_prices": 299,
+      "explicit_no_trade": 0,
+      "unresolved": 509,
+      "price_coverage_pct": 37.005
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-19",
+      "eligible": 808,
+      "valid_prices": 284,
+      "explicit_no_trade": 0,
+      "unresolved": 524,
+      "price_coverage_pct": 35.1485
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-20",
+      "eligible": 808,
+      "valid_prices": 355,
+      "explicit_no_trade": 0,
+      "unresolved": 453,
+      "price_coverage_pct": 43.9356
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-23",
+      "eligible": 808,
+      "valid_prices": 296,
+      "explicit_no_trade": 0,
+      "unresolved": 512,
+      "price_coverage_pct": 36.6337
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-25",
+      "eligible": 808,
+      "valid_prices": 285,
+      "explicit_no_trade": 0,
+      "unresolved": 523,
+      "price_coverage_pct": 35.2723
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-26",
+      "eligible": 808,
+      "valid_prices": 300,
+      "explicit_no_trade": 0,
+      "unresolved": 508,
+      "price_coverage_pct": 37.1287
+    },
+    {
+      "board": "UPCOM",
+      "trading_date": "2026-11-27",
+      "eligible": 807,
+      "valid_prices": 358,
+      "explicit_no_trade": 0,
+      "unresolved": 449,
+      "price_coverage_pct": 44.3618
+    }
+  ],
+  "next_bootstrap_bundle": {
+    "key": "bootstrap/boot-20261127T225747Z-60d350/storage-manifest.json",
+    "sha256": "832d4f6603baacb65831746daddf0181d20f399edb21d9f822c260ff93d964ee"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "checkout_controlled_source",
+      "status": "PASS",
+      "os": "Linux",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    },
+    {
+      "step": 2,
+      "name": "verify_dependencies_and_timezone",
+      "status": "PASS",
+      "python_version": "3.12.16",
+      "pandas_version": "3.1.1",
+      "numpy_version": "2.5.5",
+      "timezone": "Asia/Ho_Chi_Minh",
+      "utc_offset_hours": 7.0
+    },
+    {
+      "step": 3,
+      "name": "restore_bootstrap",
+      "status": "PASS",
+      "files_restored": 6321,
+      "bytes_restored": 774293892,
+      "manifest_sha256": "db45f803c3a823220feeaa4f44ba0a747b7766c6d0e9b26d67b30ecb658be83b"
+    },
+    {
+      "step": 4,
+      "name": "restore_session_ledger",
+      "status": "PASS",
+      "schema_version": 2,
+      "active_release": "data/eod_sync/releases/all_vnindex_confirmed_ea470857f4",
+      "provisional_active_release": "data/eod_sync/provisional/releases/prov_C3_COVERAGE_f2bedbf9"
+    },
+    {
+      "step": 5,
+      "name": "restore_and_verify_checkpoints",
+      "status": "PASS",
+      "checkpoint_count": 1,
+      "windows_legacy_active_pointer_resolved": true,
+      "derived_closures": 1
+    },
+    {
+      "step": 6,
+      "name": "determine_expected_eod_trading_date",
+      "status": "PASS",
+      "expected_eod_trading_date": "2026-11-27",
+      "current_session_state": "CLOSED_EOD_READY",
+      "backfill_eligible_through": "2026-11-27"
+    },
+    {
+      "step": 7,
+      "name": "build_update_plan",
+      "status": "PASS",
+      "action": "COLLECT_AND_BUILD",
+      "target_sessions": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "deferred_retry_sessions": []
+    },
+    {
+      "step": 8,
+      "name": "no_op_check",
+      "status": "PASS",
+      "action": "COLLECT_AND_BUILD",
+      "short_circuit": false
+    },
+    {
+      "step": 9,
+      "name": "authenticate_ssi",
+      "status": "PASS",
+      "api_health": "OK",
+      "api_requests": 3060
+    },
+    {
+      "step": 10,
+      "name": "collect_incremental_data",
+      "status": "PASS",
+      "run": "data/eod_sync/runs/2026-11-18_2026-11-27",
+      "api_requests": 3060
+    },
+    {
+      "step": 11,
+      "name": "availability_classification",
+      "status": "PASS",
+      "availability_counts": {
+        "VALID": 6129,
+        "EMPTY_UNRESOLVED": 4499
+      }
+    },
+    {
+      "step": 12,
+      "name": "coverage_sidecar",
+      "status": "PASS",
+      "coverage_entries": 21
+    },
+    {
+      "step": 13,
+      "name": "scoped_quality_gate",
+      "status": "PASS",
+      "publication_status": "PROVISIONAL",
+      "scoped_counts": {
+        "PROVISIONAL": 196,
+        "BLOCKED": 84
+      },
+      "reasons": [
+        "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+        "UNKNOWN_INSTRUMENT_TYPES",
+        "UNRESOLVED_STOCK_DAYS"
+      ]
+    },
+    {
+      "step": 14,
+      "name": "compute_indicators_and_regime",
+      "status": "PASS",
+      "latest_available_trading_date": "2026-11-27"
+    },
+    {
+      "step": 15,
+      "name": "create_release",
+      "status": "PASS",
+      "channel": "provisional",
+      "release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "parity_verified": null
+    },
+    {
+      "step": 16,
+      "name": "upload_release",
+      "status": "PASS",
+      "channel": "provisional",
+      "bundle": {
+        "key": "provisional/releases/prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f/storage-manifest.json",
+        "sha256": "dc84abcb115ccccb675fe8125dfc7c09891d19c27cbe5255815524d326e0f9c4"
+      }
+    },
+    {
+      "step": 17,
+      "name": "update_manifest_cas",
+      "status": "PASS",
+      "channel": "provisional",
+      "revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0",
+      "etag": "1aJJFt0wTUO0z2Ai7MDPbwFMz25O_LLUE:6cab6c333b164a58b7b1471b126270b6"
+    },
+    {
+      "step": 18,
+      "name": "update_session_ledger",
+      "status": "PASS",
+      "ledger_bundle": {
+        "key": "ledgers/ledger-20261127T225747Z-e890d8/storage-manifest.json",
+        "sha256": "ef7132ca7f4ccc2e590649538404d1c057d11a8d5fffa362719fa3596b5c77f5"
+      }
+    },
+    {
+      "step": 19,
+      "name": "record_operational_status",
+      "status": "PASS",
+      "status_key": "status/status-20261127T225747Z-1c778c/storage-manifest.json"
+    },
+    {
+      "step": 20,
+      "name": "release_publisher_lease_and_finish",
+      "status": "PASS",
+      "holder_id": "46029289868-9d156148"
+    }
+  ]
+}

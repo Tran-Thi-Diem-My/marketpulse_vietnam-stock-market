@@ -1,0 +1,14 @@
+{
+  "policy_version": "EOD_QUALITY_1C_V1",
+  "created_at": "2026-11-25T11:16:30.331500+00:00",
+  "expected_basis": "Same-date MasterData intersect current/legacy stock identities, union retained source rows; not certified PIT listed universe",
+  "source_observed_at_note": "Decision observed_at is compilation time, not claimed historical information availability",
+  "files": {
+    "data\\eod_sync\\research\\phase1c_20261125\\C2_ALT\\manifest.json": "3dcd759b9125746e4040359f63d4a7f7ffdcacd182bc0b95406d8794ff40b1dd",
+    "data\\eod_sync\\runs\\policy1c_20261125T110738Z\\raw_manifest.json": "a340b0fcd8f11d81af5b5f9760cec57b3a5d9ebe49d488495a5387a83a4b5866",
+    "data\\eod_sync\\runs\\policy1c_20261125T110738Z\\universe_daily.csv": "2db66a9c93c6008dd1f705df8bd6dfba24e19aa6c84a278b5bbbadd344cf5144",
+    "data\\eod_sync\\research\\phase1c_20261125\\C2_ALT\\raw\\masterdata.csv": "2293a437c54c5873eb14a3e13e2f44913ccc6cfe3a2508b2374946addbc5ab21",
+    "data\\eod_sync\\research\\phase1c_20261125\\C2_ALT\\processed\\market_ohlcv_full.csv": "8b1d9b5721662fc86d6a85857932773d713939ed7de6baea2e9bd2153f81f087",
+    "data\\eod_sync\\research\\phase1c_20261125\\C2_ALT\\processed\\securities_summary_full.csv": "57642b5f2ff8b0468935783703c5b44ac0141925fad8c416b0c538d43bbe9bcb"
+  }
+}

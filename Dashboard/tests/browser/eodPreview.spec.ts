@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('opt-in 18–19 November preview shows real prices, UNKNOWN gaps, and restores confirmed data', async ({ page, request }) => {
+test('saved preview remains auditable while the dashboard uses only the two published channels', async ({ page, request }) => {
   const confirmed = await (await request.get('/api/market/overview?board=HOSE')).json();
   expect(confirmed.data.lastUpdated).toBe('2026-11-17');
   const preview = await (await request.get('/api/market/preview?board=HOSE&date=2026-11-19')).json();
@@ -17,31 +17,21 @@ test('opt-in 18–19 November preview shows real prices, UNKNOWN gaps, and resto
   expect(missing.data.bars.at(-1)).toMatchObject({ date: '2026-11-19', reason: 'UNKNOWN', close: null, volume: null, ma20: null });
   expect((await request.get('/api/market/technical/history?dataset=../../data')).status()).toBe(400);
   await page.goto('/');
-  await page.getByLabel('Nguồn dữ liệu EOD').selectOption('preview');
-  await expect(page.getByLabel('Phiên EOD')).toContainText('2026-11-19', { timeout: 60000 });
-  await page.getByLabel('Phiên EOD').selectOption('2026-11-19');
   const notice = page.getByRole('region', { name: 'Dữ liệu xem trước chưa xác nhận' });
-  await expect(notice).toContainText('379/410');
-  await page.getByLabel('Phiên EOD').selectOption('2026-11-18');
-  await expect(notice).toContainText('385/410', { timeout: 60000 });
-  await page.getByLabel('Phiên EOD').selectOption('2026-11-19');
-  await expect(notice).toContainText('31 UNKNOWN', { timeout: 60000 });
-  await notice.getByText('Danh sách mã UNKNOWN (31)', { exact: true }).click();
-  await page.getByLabel('Tìm mã UNKNOWN').fill('ABR');
-  await expect(notice.getByRole('row').filter({ hasText: 'ABR' })).toContainText('UNKNOWN');
-  await page.screenshot({ path: 'test-results/eod-preview-desktop.png', fullPage: true });
+  await expect(page.getByLabel('Nguồn dữ liệu EOD')).toHaveCount(0);
+  await expect(notice).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: 'Verified Analytics', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('historical-analytics-section')).toContainText('2026-11-17', { timeout: 60000 });
+  await page.getByRole('tab', { name: 'Provisional Analytics', exact: true }).click();
+  await expect(page.getByTestId('provisional-analytics-section')).toBeVisible({ timeout: 60000 });
+  await expect(page.getByLabel('Nguồn dữ liệu EOD')).toHaveCount(0);
+  await expect(notice).toHaveCount(0);
   await page.getByRole('button', { name: 'Biểu đồ kỹ thuật', exact: true }).click();
   await expect(page.getByRole('img', { name: /^Biểu đồ nến FPT/ })).toBeVisible({ timeout: 60000 });
-  await expect(page.getByText('Dữ liệu tới 19/11/2026')).toBeVisible();
-  await page.getByLabel('Mã biểu đồ kỹ thuật').selectOption('HOSE:ABR');
-  await expect(page.getByRole('region', { name: 'Phân tích kỹ thuật cổ phiếu' })).toContainText('UNKNOWN · Chưa có giá hợp lệ', { timeout: 60000 });
-  await page.getByLabel('Nguồn dữ liệu EOD').selectOption('confirmed');
-  await expect(notice).toHaveCount(0);
-  await page.getByLabel('Mã biểu đồ kỹ thuật').selectOption('HOSE:FPT');
   await expect(page.getByText('Dữ liệu tới 17/11/2026')).toBeVisible({ timeout: 60000 });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByLabel('Nguồn dữ liệu EOD').selectOption('preview');
-  await expect(notice).toBeVisible();
+  await expect(page.getByLabel('Nguồn dữ liệu EOD')).toHaveCount(0);
+  await expect(notice).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect((await (await request.get('/api/market/overview?board=HOSE')).json()).data.lastUpdated).toBe('2026-11-17');
 });

@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "data_dir": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4\\processed",
+  "rows": 1000,
+  "latest_confirmed_date": "2026-11-17",
+  "stock_rows": 229914,
+  "eight_indicators": [
+    "net_breadth_pct",
+    "ad_ratio",
+    "ew_return_pct",
+    "median_return_pct",
+    "avg_absolute_return_pct",
+    "up_down_value_ratio",
+    "net_breadth_ma5",
+    "ad_line"
+  ],
+  "additional_indicator": "return_dispersion_pct",
+  "checks": {
+    "net_breadth_pct": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "ad_ratio": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "ew_return_pct": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "median_return_pct": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "avg_absolute_return_pct": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "up_down_value_ratio": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "net_breadth_ma5": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 16
+    },
+    "ad_line": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    },
+    "return_dispersion_pct": {
+      "rows": 1000,
+      "mismatches": 0,
+      "missing_saved": 0
+    }
+  },
+  "notes": [
+    "Full stored panel recomputation using unchanged production formulas.",
+    "Not a claim that realtime 20/50 stocks supply market-wide indicators.",
+    "MA5 initial missing values are retained; no filling."
+  ],
+  "independent_q25_q75_checks": 6000,
+  "source_hashes": {
+    "market_stock_daily.csv": "1c4271453a8d6d269f799dda1f7517c2388d4aabdfc6a9a77c297c31d2982d10",
+    "market_indicators_daily.csv": "e3bdf82bb098f09b0c975129aba20484f494316db2e49a3086dea4ac381e9835"
+  }
+}

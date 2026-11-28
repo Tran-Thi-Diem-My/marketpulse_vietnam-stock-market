@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "sample_count": 1500,
+  "source": "Real saved 23 November payloads; pacing is synthetic, not a new market observation.",
+  "results": [
+    {
+      "mode": "synchronous_baseline",
+      "offered_fps": null,
+      "frames_expected": 1500,
+      "frames_durable": 1500,
+      "frame_payload_hash_match": true,
+      "stock_snapshot_match": true,
+      "elapsed_seconds": 1.3406622000002244,
+      "processed_fps": 1118.8500727474445,
+      "queue_wait_ms": null,
+      "queue": null
+    },
+    {
+      "mode": "queued_500fps",
+      "offered_fps": 500,
+      "frames_expected": 1500,
+      "frames_durable": 1500,
+      "frame_payload_hash_match": true,
+      "stock_snapshot_match": true,
+      "elapsed_seconds": 2.999695200000133,
+      "processed_fps": 500.0508051617823,
+      "queue_wait_ms": {
+        "p50": 0.1183,
+        "p95": 1.2602,
+        "max": 6.7353
+      },
+      "queue": {
+        "received": 1500,
+        "delivered": 1500,
+        "pending": 0,
+        "pending_bytes": 0,
+        "high_water_frames": 4,
+        "high_water_bytes": 1500,
+        "max_frames": 64,
+        "max_bytes": 131072,
+        "backpressure_seconds": 0.007526999932451872,
+        "oversize_uncommitted": 0,
+        "reader_done": true,
+        "reader_error": "ConnectionError"
+      }
+    },
+    {
+      "mode": "queued_2000fps",
+      "offered_fps": 2000,
+      "frames_expected": 1500,
+      "frames_durable": 1500,
+      "frame_payload_hash_match": true,
+      "stock_snapshot_match": true,
+      "elapsed_seconds": 1.454440199999226,
+      "processed_fps": 1031.3246292290314,
+      "queue_wait_ms": {
+        "p50": 61.9514,
+        "p95": 67.0465,
+        "max": 70.4751
+      },
+      "queue": {
+        "received": 1500,
+        "delivered": 1500,
+        "pending": 0,
+        "pending_bytes": 0,
+        "high_water_frames": 64,
+        "high_water_bytes": 27060,
+        "max_frames": 64,
+        "max_bytes": 131072,
+        "backpressure_seconds": 1.3063200000069628,
+        "oversize_uncommitted": 0,
+        "reader_done": true,
+        "reader_error": "ConnectionError"
+      }
+    },
+    {
+      "mode": "queued_burst",
+      "offered_fps": 0,
+      "frames_expected": 1500,
+      "frames_durable": 1500,
+      "frame_payload_hash_match": true,
+      "stock_snapshot_match": true,
+      "elapsed_seconds": 1.4487418000026082,
+      "processed_fps": 1035.3811838640256,
+      "queue_wait_ms": {
+        "p50": 62.7436,
+        "p95": 65.0314,
+        "max": 67.1869
+      },
+      "queue": {
+        "received": 1500,
+        "delivered": 1500,
+        "pending": 0,
+        "pending_bytes": 0,
+        "high_water_frames": 64,
+        "high_water_bytes": 27060,
+        "max_frames": 64,
+        "max_bytes": 131072,
+        "backpressure_seconds": 1.3576613999211986,
+        "oversize_uncommitted": 0,
+        "reader_done": true,
+        "reader_error": "ConnectionError"
+      }
+    }
+  ],
+  "limitations": [
+    "Not live SSI latency or a fifty-stock capacity certification.",
+    "Queue wait rises under sustained overload; bounded backpressure is explicit.",
+    "Per-frame fsync retained in all variants.",
+    "Host/process failure can lose volatile ingress; unclean sessions require reconciliation."
+  ]
+}

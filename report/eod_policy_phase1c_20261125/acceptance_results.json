@@ -1,0 +1,127 @@
+{
+  "research_implementation_status": "PASS",
+  "production_acceptance": "NOT_PERFORMED",
+  "production_publication_status": "BLOCKED",
+  "active_date": "2026-11-17",
+  "policy_version": "EOD_QUALITY_1C_V1",
+  "approval_reference": "policy_approval.json",
+  "stock_day_counts": {
+    "VALID": 4344,
+    "EMPTY_UNRESOLVED": 3247
+  },
+  "acceptance": {
+    "AC-CQ01": {
+      "status": "PASS",
+      "evidence": "alt_integration.json; alt_transition.csv; new raw manifest"
+    },
+    "AC-CQ02": {
+      "status": "PASS",
+      "evidence": "availability_policy.md; stock_day_resolution.csv; deterministic full-ledger replay"
+    },
+    "AC-CQ03": {
+      "status": "PASS",
+      "evidence": "coverage_sidecar.csv; expected=7591 on target dates; eligible null; quarantine-inflation tests"
+    },
+    "AC-CQ04": {
+      "status": "PASS",
+      "evidence": "indicator_dependency_map.json"
+    },
+    "AC-CQ05": {
+      "status": "PASS",
+      "evidence": "bnw_quarantine_comparison.json; C4A/C4B independent research artifacts"
+    },
+    "AC-CQ06": {
+      "status": "PASS",
+      "evidence": "quarantine_registry.json; generic replay and verified-correction tests"
+    },
+    "AC-CQ07": {
+      "status": "PASS",
+      "evidence": "scoped_quality_gate_policy.md; target_scoped_readiness.csv; raw/board/indicator/history tests"
+    },
+    "AC-CQ08": {
+      "status": "PASS",
+      "evidence": "separate C5/layers/verified and provisional manifests; no provisional history seeding"
+    },
+    "AC-CQ09": {
+      "status": "PASS",
+      "evidence": "financial_sensitivity_analysis.csv; missingness experiments; INDETERMINATE where unidentified"
+    },
+    "AC-CQ10": {
+      "status": "DEFERRED",
+      "evidence": "coverage_threshold_analysis.md; no numeric threshold proposed without adequate basis"
+    },
+    "AC-CQ11": {
+      "status": "PASS",
+      "evidence": "comparative_candidate_results.csv; comparative_metric_changes.csv"
+    },
+    "AC-CQ12": {
+      "status": "PASS",
+      "evidence": "preservation_and_replay.json; old manifests and active unchanged"
+    },
+    "AC-CQ13": {
+      "status": "PASS",
+      "evidence": "native supplement only; experimental row deletion labelled; no return/value filling"
+    },
+    "AC-CQ14": {
+      "status": "PASS",
+      "evidence": "tests.json; baseline 100 IDs explicitly checked"
+    },
+    "AC-CQ15": {
+      "status": "PASS",
+      "evidence": "publication_policy_proposal.md; production approval not inferred"
+    }
+  },
+  "tests": {
+    "status": "PASS",
+    "tests_run": 134,
+    "failures": 0,
+    "errors": 0,
+    "modules": [
+      "tests.test_eod_recovery",
+      "tests.test_daily_ohlcv_sync",
+      "tests.test_eod_history",
+      "tests.test_eod_preview",
+      "tests.test_market_regime",
+      "tests.test_dashboard_data",
+      "tests.test_react_dashboard_data",
+      "tests.test_eod_quality_audit",
+      "tests.test_scoped_quality"
+    ],
+    "tests_by_module": {
+      "tests.test_eod_recovery": 8,
+      "tests.test_daily_ohlcv_sync": 25,
+      "tests.test_eod_history": 8,
+      "tests.test_eod_preview": 8,
+      "tests.test_market_regime": 22,
+      "tests.test_dashboard_data": 7,
+      "tests.test_react_dashboard_data": 16,
+      "tests.test_eod_quality_audit": 11,
+      "tests.test_scoped_quality": 29
+    },
+    "baseline_test_ids": 100,
+    "baseline_ids_missing": []
+  },
+  "new_source_files": [
+    "src/eod_sync/scoped_quality.py",
+    "src/eod_sync/bounded_fallback.py",
+    "scripts/build_eod_phase1c.py",
+    "scripts/analyze_eod_phase1c.py",
+    "tests/test_scoped_quality.py"
+  ],
+  "shared_core_file_touched": "src/eod_sync/core.py (path compatibility helper; concurrent infrastructure work replaced/expanded this shared file)",
+  "concurrent_existing_file_changes": [
+    "configs/daily_ohlcv_sync.json",
+    "configs/hose_collection_calendar.json",
+    "scripts/sync_daily_ohlcv.py",
+    "src/eod_active.py",
+    "src/eod_preview.py",
+    "src/eod_sync/collect.py",
+    "src/eod_sync/core.py",
+    "src/eod_sync/pipeline.py",
+    "src/eod_sync/recovery.py",
+    "tests/test_daily_ohlcv_sync.py"
+  ],
+  "new_verified_scopes": [],
+  "production_activation_attempted": false,
+  "api_calls_phase1c": 0
+}

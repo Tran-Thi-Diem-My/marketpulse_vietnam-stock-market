@@ -1,0 +1,249 @@
+{
+  "status": "PASS",
+  "runs_audited": 12,
+  "total_unresolved_before": 609,
+  "total_unresolved_after": 0,
+  "unique_previously_unresolved_symbols": 607,
+  "resolved_by_instrument_type": {
+    "Bond": 104,
+    "CW Product": 477,
+    "ETF Product": 21,
+    "Investment Fund": 3,
+    "Stock": 2
+  },
+  "resolved_by_tier_source": {
+    "HOSE_CW_TICKER_GRAMMAR": 45,
+    "REFERENCE_CATALOG_METADATA": 2,
+    "REFERENCE_SECURITIES_CATALOG": 560
+  },
+  "runs": [
+    {
+      "run": "2026-11-18_2026-11-19",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1559,
+      "nonstocks_count": 604
+    },
+    {
+      "run": "2026-11-18_2026-11-19_20261119T201658",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1559,
+      "nonstocks_count": 604
+    },
+    {
+      "run": "2026-11-18_2026-11-20",
+      "unresolved_before": 1,
+      "unresolved_after": 0,
+      "resolved_breakdown": {
+        "ETF Product": 1
+      },
+      "known_stocks_count": 1559,
+      "nonstocks_count": 622
+    },
+    {
+      "run": "2026-11-18_2026-11-20_20261122T163015",
+      "unresolved_before": 1,
+      "unresolved_after": 0,
+      "resolved_breakdown": {
+        "ETF Product": 1
+      },
+      "known_stocks_count": 1559,
+      "nonstocks_count": 622
+    },
+    {
+      "run": "2026-11-18_2026-11-23",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 622
+    },
+    {
+      "run": "2026-11-18_2026-11-23_20261124T163020",
+      "unresolved_before": 607,
+      "unresolved_after": 0,
+      "resolved_breakdown": {
+        "Stock": 2,
+        "Bond": 104,
+        "CW Product": 477,
+        "ETF Product": 21,
+        "Investment Fund": 3
+      },
+      "known_stocks_count": 1560,
+      "nonstocks_count": 620
+    },
+    {
+      "run": "2026-11-18_2026-11-25",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 622
+    },
+    {
+      "run": "2026-11-18_2026-11-26",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 640
+    },
+    {
+      "run": "2026-11-27_2026-11-27",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 641
+    },
+    {
+      "run": "policy1c_20261125T110738Z",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 622
+    },
+    {
+      "run": "recovery_2026-11-18_2026-11-25_20261125T100432Z",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 622
+    },
+    {
+      "run": "recovery_2026-11-25_20261125T102434Z",
+      "unresolved_before": 0,
+      "unresolved_after": 0,
+      "resolved_breakdown": {},
+      "known_stocks_count": 1560,
+      "nonstocks_count": 622
+    }
+  ],
+  "sample_resolutions": {
+    "AMY": {
+      "stockType": "Stock",
+      "resolution_source": "REFERENCE_CATALOG_METADATA"
+    },
+    "ASSC12601": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "ASSC12602": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "ASSC12603": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAB124016": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAB124026": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAB125022": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAB125023": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAB126029": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAB126030": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BAF126003": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BCG122006": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID122005": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID123004": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID126007": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID126008": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID126009": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID126022": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID126023": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BID126024": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BIDC12625": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BIDC12626": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BIDC12627": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "BMJ": {
+      "stockType": "Stock",
+      "resolution_source": "REFERENCE_CATALOG_METADATA"
+    },
+    "BVB125003": {
+      "stockType": "Bond",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "CACB2515": {
+      "stockType": "CW Product",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "CACB2517": {
+      "stockType": "CW Product",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "CACB2603": {
+      "stockType": "CW Product",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "CACB2604": {
+      "stockType": "CW Product",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    },
+    "CACB2606": {
+      "stockType": "CW Product",
+      "resolution_source": "REFERENCE_SECURITIES_CATALOG"
+    }
+  }
+}

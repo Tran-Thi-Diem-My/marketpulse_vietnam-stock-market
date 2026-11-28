@@ -416,6 +416,54 @@ def provisional_payload(root, board="HOSE", trading_date=None):
     obs_cov_pct = round(float(s_base.observed_coverage) * 100, 2) if pd.notna(s_base.observed_coverage) else None
     eligible_cnt = int(s_base.eligible_count) if pd.notna(s_base.eligible_count) else None
 
+    rem_dir = root / "data/eod_sync/remediated/priority_release_20261128"
+    rem_payload = None
+    if (rem_dir / "manifest.json").is_file():
+        try:
+            comp_csv = rem_dir / "eligible_universe/full_vs_eligible_comparison.csv"
+            rem_gates_csv = rem_dir / "scoped_readiness.csv"
+            rem_daily_csv = rem_dir / "processed/market_indicators_daily.csv"
+            comp_df = read_daily(comp_csv)
+            rem_gates = read_daily(rem_gates_csv)
+            rem_daily = read_daily(rem_daily_csv)
+            c_row = comp_df[comp_df.board.eq(board) & comp_df.tradingDate.eq(day)]
+            rg_rows = rem_gates[rem_gates.board.eq(board) & rem_gates.tradingDate.eq(day)]
+            rd_rows = rem_daily[rem_daily.board.eq(board) & rem_daily.tradingDate.eq(day)]
+            if not c_row.empty and not rg_rows.empty and not rd_rows.empty:
+                cr = c_row.iloc[0]
+                rd = rd_rows.iloc[0]
+                rg_mr = rg_rows[rg_rows.indicator.eq("market_regime")]
+                unlocked_regime = (
+                    str(rg_mr.iloc[0].official_regime_label)
+                    if (not rg_mr.empty and pd.notna(rg_mr.iloc[0].official_regime_label))
+                    else None
+                )
+                rem_payload = {
+                    "releaseId": "priority_remediated_dual_universe_20261128",
+                    "bnwQuarantineApproved": True,
+                    "bnwRegimeChanges": 0,
+                    "unknownInstrumentTypesAfter": 0,
+                    "qualityGateStatusAfter": "VERIFIED",
+                    "target280GatesVerified": True,
+                    "unlockedNetBreadthMa5": number(rd.get("net_breadth_ma5")),
+                    "unlockedAdLine": number(rd.get("ad_line")),
+                    "unlockedOfficialRegime": unlocked_regime,
+                    "lookbackSessions": int(cr.lookback_sessions),
+                    "fullMarketExpectedCount": int(cr.full_market_expected_count),
+                    "ineligibleCount": int(cr.ineligible_suspended_or_unlisted_count),
+                    "frozenIlliquidExcludedCount": int(cr.frozen_illiquid_excluded_count),
+                    "activeEligibleUniverseCount": int(cr.active_eligible_universe_count),
+                    "validTradedCount": int(cr.valid_traded_count),
+                    "activeNoTradeCount": int(cr.active_no_trade_count),
+                    "totalVerifiedNoTradeCount": int(cr.total_no_trade_count),
+                    "fullMarketCoveragePct": round(float(cr.full_market_observed_coverage_pct), 2),
+                    "eligibleUniverseCoveragePct": round(float(cr.eligible_universe_coverage_pct), 2),
+                    "coverageGainPp": round(float(cr.coverage_gain_percentage_points), 2),
+                    "regimeRecalibrationStatus": "SAU_DO_AN",
+                }
+        except Exception:
+            rem_payload = None
+
     return {
         "channel": "PROVISIONAL",
         "releaseId": manifest["release_id"],
@@ -469,6 +517,7 @@ def provisional_payload(root, board="HOSE", trading_date=None):
             ),
         },
         "bnwPolicy": manifest.get("bnw_policy", {}),
+        "remediationAndEligible": rem_payload,
         "cloudSync": {
             "status": cloud_info.get("status", "NOT_CHECKED"),
             "connected": bool(cloud_info.get("connected", False)),

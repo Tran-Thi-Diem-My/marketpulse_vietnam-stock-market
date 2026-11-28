@@ -1,0 +1,111 @@
+{
+  "dated_stock_days": 7591,
+  "dated_symbols": 1519,
+  "daily_counts": [
+    {
+      "tradingDate": "2026-11-18",
+      "board": "HNX",
+      "symbols": 299
+    },
+    {
+      "tradingDate": "2026-11-18",
+      "board": "HOSE",
+      "symbols": 410
+    },
+    {
+      "tradingDate": "2026-11-18",
+      "board": "UPCOM",
+      "symbols": 808
+    },
+    {
+      "tradingDate": "2026-11-19",
+      "board": "HNX",
+      "symbols": 299
+    },
+    {
+      "tradingDate": "2026-11-19",
+      "board": "HOSE",
+      "symbols": 410
+    },
+    {
+      "tradingDate": "2026-11-19",
+      "board": "UPCOM",
+      "symbols": 808
+    },
+    {
+      "tradingDate": "2026-11-20",
+      "board": "HNX",
+      "symbols": 299
+    },
+    {
+      "tradingDate": "2026-11-20",
+      "board": "HOSE",
+      "symbols": 412
+    },
+    {
+      "tradingDate": "2026-11-20",
+      "board": "UPCOM",
+      "symbols": 808
+    },
+    {
+      "tradingDate": "2026-11-23",
+      "board": "HNX",
+      "symbols": 299
+    },
+    {
+      "tradingDate": "2026-11-23",
+      "board": "HOSE",
+      "symbols": 412
+    },
+    {
+      "tradingDate": "2026-11-23",
+      "board": "UPCOM",
+      "symbols": 808
+    },
+    {
+      "tradingDate": "2026-11-25",
+      "board": "HNX",
+      "symbols": 299
+    },
+    {
+      "tradingDate": "2026-11-25",
+      "board": "HOSE",
+      "symbols": 412
+    },
+    {
+      "tradingDate": "2026-11-25",
+      "board": "UPCOM",
+      "symbols": 808
+    }
+  ],
+  "current_catalog_stock_symbols": 1519,
+  "universe_symbols_not_in_stock_or_legacy": [],
+  "nonstock_rows_in_universe": 0,
+  "dated_universe_without_current_catalog": 0,
+  "symbols_with_first_trade_metadata": 42,
+  "symbols_with_last_trade_metadata": 0,
+  "historical_only_symbols_absent_current_catalog": [],
+  "new_symbols": [
+    "AMY",
+    "BMJ"
+  ],
+  "point_in_time_eligibility_proven": false,
+  "construction": "Same-date MasterData AND (current SSI Stock catalog OR legacy stock universe)",
+  "limitations": [
+    "Catalog observed later than target date; first/last fields often absent.",
+    "MasterData presence is reference-price availability, not trading permission.",
+    "Legacy/current type union cannot prove past delistings or suspended/restricted status.",
+    "No missing/empty response excludes a symbol."
+  ],
+  "catalog_observed_at_utc": {
+    "HNX_page1.json": "2026-11-25T09:30:07.935949+00:00",
+    "HOSE_page1.json": "2026-11-25T09:30:07.447629+00:00",
+    "UPCOM_page1.json": "2026-11-25T09:30:08.541092+00:00"
+  },
+  "dated_universe_observed_at_utc": [
+    "2026-11-25T09:30:15.158022+00:00"
+  ],
+  "historical_validation": "Existing OHLC and Summary pair rules rechecked; no rewrite",
+  "historical_pairs_valid": 229913,
+  "historical_ohlcv_rows": 229914
+}

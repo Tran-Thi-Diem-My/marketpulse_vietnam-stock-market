@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "final_snapshot_equal": true,
+  "all_minutes_equal": true,
+  "minute_count": 370,
+  "raw_lines": 330695,
+  "raw_sha256_before": "0792b97995023303ad340acd0b21f18db31d0bcd9a4a2efaf7f8523cb5ad228c",
+  "copied_raw_sha256_after": "0792b97995023303ad340acd0b21f18db31d0bcd9a4a2efaf7f8523cb5ad228c",
+  "stats": {
+    "APPLIED": 103153,
+    "incremental_recompute_checks": 103153
+  },
+  "note": "Full real 23 November raw replay through TimedTrialStore; baseline source untouched."
+}

@@ -1,0 +1,20 @@
+{
+  "repository": "Tran-Thi-Diem-My/marketpulse_vietnam-stock-market",
+  "default_branch": "main",
+  "base_main_sha": "b474c7a3e17259eeb94079371da8ada34bc8d8aa",
+  "secrets": [
+    {
+      "name": "SSI_API_KEY",
+      "http_status": 201,
+      "encrypted_with": "GitHub public-key sealed box"
+    },
+    {
+      "name": "SSI_API_SECRET",
+      "http_status": 201,
+      "encrypted_with": "GitHub public-key sealed box"
+    }
+  ],
+  "secret_values_logged": false,
+  "application_source_modified": false,
+  "authorization": "Explicit user approval in this conversation for these two names and this repository."
+}

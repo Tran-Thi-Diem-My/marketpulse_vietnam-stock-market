@@ -1,0 +1,263 @@
+{
+  "sample": [
+    {
+      "board": "HOSE",
+      "symbol": "ABR",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "single_days": [
+        "2026-11-18",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HOSE",
+      "symbol": "ACL",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "single_days": [
+        "2026-11-20",
+        "2026-11-23"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HNX",
+      "symbol": "LCD",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "single_days": [
+        "2026-11-18",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HNX",
+      "symbol": "ALT",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "single_days": [
+        "2026-11-18",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HNX",
+      "symbol": "ADC",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "single_days": [
+        "2026-11-18",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "UPCOM",
+      "symbol": "ART",
+      "groups": [
+        "A_WITHOUT_HISTORY"
+      ],
+      "single_days": [
+        "2026-11-18",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "UPCOM",
+      "symbol": "ANI",
+      "groups": [
+        "C_WITH_HISTORY"
+      ],
+      "single_days": [
+        "2026-11-18",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "UPCOM",
+      "symbol": "A32",
+      "groups": [
+        "B_INTERMITTENT"
+      ],
+      "single_days": [
+        "2026-11-19",
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HOSE",
+      "symbol": "AMY",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "single_days": [
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HOSE",
+      "symbol": "BMJ",
+      "groups": [
+        "D_NEW_TO_ACTIVE_CATALOG"
+      ],
+      "single_days": [
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HOSE",
+      "symbol": "FPT",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "single_days": [
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "HNX",
+      "symbol": "SHS",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "single_days": [
+        "2026-11-25"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    },
+    {
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "groups": [
+        "CONTROL_OR_BNW"
+      ],
+      "single_days": [
+        "2026-11-20",
+        "2026-11-23"
+      ],
+      "range_from": "2026-11-18",
+      "range_to": "2026-11-25",
+      "dates_in_universe": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25"
+      ]
+    }
+  ],
+  "sampling": "Deterministic first symbol per board/cohort, plus new identities and positive controls",
+  "rate_rps": 2,
+  "max_attempts_per_request": 2,
+  "max_logical_requests": 110,
+  "max_symbols": 15,
+  "selection_fixed_before_fetch": true,
+  "not_a_random_population_estimate": true
+}

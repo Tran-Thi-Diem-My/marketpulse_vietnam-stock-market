@@ -1,0 +1,75 @@
+{
+  "stage": "AUDIT_REPOSITORY_AND_GITHUB_HOSTED_SSI_CONNECTIVITY",
+  "stage_status": "PASS_AUDIT_COMPLETE_WITH_IMPLEMENTATION_GAPS",
+  "cloud_connectivity_status": "PASS_CONNECTIVITY_ONLY",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "run": {
+    "id": 45588090265,
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/45588090265",
+    "head_sha": "21e59bbe54784da417863daf3097898c4921bc10",
+    "event": "push",
+    "run_attempt": 1,
+    "created_at": "2026-11-25T09:43:22Z",
+    "updated_at": "2026-11-25T09:43:45Z"
+  },
+  "runner": "GitHub-hosted Ubuntu 24.04.5 / Azure Central US",
+  "branch": "audit/ssi-connectivity-20261125",
+  "workflow_path": ".github/workflows/ssi-connectivity-audit.yml",
+  "main_unchanged": true,
+  "application_source_unchanged": true,
+  "application_source_files_checked": 273,
+  "secrets_created": [
+    "SSI_API_KEY",
+    "SSI_API_SECRET"
+  ],
+  "secret_values_in_saved_logs": false,
+  "tests": {
+    "tests_run": 81,
+    "errors": 0,
+    "failures": 0,
+    "status": "PASS",
+    "modules": [
+      "tests.test_daily_ohlcv_sync",
+      "tests.test_eod_history",
+      "tests.test_eod_preview",
+      "tests.test_market_regime",
+      "tests.test_dashboard_data",
+      "tests.test_react_dashboard_data"
+    ]
+  },
+  "inventory": {
+    "data_sizes": {
+      "data/eod_sync": {
+        "files": 19465,
+        "bytes": 2868353044
+      },
+      "data/processed": {
+        "files": 94,
+        "bytes": 290262871
+      },
+      "data/raw": {
+        "files": 5902,
+        "bytes": 31876881
+      }
+    },
+    "working_tree_tracked_changes": 29,
+    "untracked_files": 201,
+    "cloud_bootstrap_git_data": "Only data/.gitkeep is tracked"
+  },
+  "implementation_gaps": [
+    "Cloud bootstrap/durable private storage and cloud-to-dashboard delivery absent.",
+    "Default max-date start misses internal historical gaps.",
+    "Windows-style manifest paths not Linux-portable.",
+    "Calendar expires 2026-11-30; 24 November is a declared and externally supported closure, not a missing trading date.",
+    "Current --scheduled guard skips pre-16:30, incompatible with proposed morning cloud check.",
+    "Filesystem lock does not coordinate Windows and cloud against shared remote storage.",
+    "Statuses SYNCING/ERROR require compatibility mapping to requested UPDATING/FAILED/PENDING.",
+    "Local working-tree source updates must be reviewed/versioned before cloud EOD deployment."
+  ],
+  "production_eod_workflow_installed": false,
+  "eod_data_published_by_probe": false,
+  "acceptance_note": "No blanket PASS of AC-EOD-01..20. Existing unit coverage and cloud connectivity are evidence for their limited scopes only."
+}

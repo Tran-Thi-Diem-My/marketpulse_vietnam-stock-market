@@ -1,0 +1,183 @@
+{
+  "source_run": "data\\eod_sync\\runs\\recovery_2026-11-18_2026-11-25_20261125T100432Z",
+  "recovery_run": "data\\eod_sync\\runs\\recovery_2026-11-25_20261125T102434Z",
+  "result": {
+    "status": "PARTIAL",
+    "latest_available_trading_date": "2026-11-25",
+    "coverage": [
+      {
+        "board": "HNX",
+        "trading_date": "2026-11-18",
+        "eligible": 299,
+        "valid_prices": 190,
+        "explicit_no_trade": 0,
+        "unresolved": 109,
+        "price_coverage_pct": 63.5452
+      },
+      {
+        "board": "HNX",
+        "trading_date": "2026-11-19",
+        "eligible": 299,
+        "valid_prices": 186,
+        "explicit_no_trade": 0,
+        "unresolved": 113,
+        "price_coverage_pct": 62.2074
+      },
+      {
+        "board": "HNX",
+        "trading_date": "2026-11-20",
+        "eligible": 299,
+        "valid_prices": 184,
+        "explicit_no_trade": 0,
+        "unresolved": 115,
+        "price_coverage_pct": 61.5385
+      },
+      {
+        "board": "HNX",
+        "trading_date": "2026-11-23",
+        "eligible": 299,
+        "valid_prices": 183,
+        "explicit_no_trade": 0,
+        "unresolved": 116,
+        "price_coverage_pct": 61.204
+      },
+      {
+        "board": "HNX",
+        "trading_date": "2026-11-25",
+        "eligible": 299,
+        "valid_prices": 198,
+        "explicit_no_trade": 0,
+        "unresolved": 101,
+        "price_coverage_pct": 66.2207
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-11-18",
+        "eligible": 410,
+        "valid_prices": 385,
+        "explicit_no_trade": 0,
+        "unresolved": 25,
+        "price_coverage_pct": 93.9024
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-11-19",
+        "eligible": 410,
+        "valid_prices": 379,
+        "explicit_no_trade": 0,
+        "unresolved": 31,
+        "price_coverage_pct": 92.439
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-11-20",
+        "eligible": 412,
+        "valid_prices": 380,
+        "explicit_no_trade": 0,
+        "unresolved": 32,
+        "price_coverage_pct": 92.233
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-11-23",
+        "eligible": 412,
+        "valid_prices": 368,
+        "explicit_no_trade": 0,
+        "unresolved": 44,
+        "price_coverage_pct": 89.3204
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-11-25",
+        "eligible": 412,
+        "valid_prices": 380,
+        "explicit_no_trade": 0,
+        "unresolved": 32,
+        "price_coverage_pct": 92.233
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-11-18",
+        "eligible": 808,
+        "valid_prices": 299,
+        "explicit_no_trade": 0,
+        "unresolved": 509,
+        "price_coverage_pct": 37.005
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-11-19",
+        "eligible": 808,
+        "valid_prices": 284,
+        "explicit_no_trade": 0,
+        "unresolved": 524,
+        "price_coverage_pct": 35.1485
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-11-20",
+        "eligible": 808,
+        "valid_prices": 355,
+        "explicit_no_trade": 0,
+        "unresolved": 453,
+        "price_coverage_pct": 43.9356
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-11-23",
+        "eligible": 808,
+        "valid_prices": 296,
+        "explicit_no_trade": 0,
+        "unresolved": 512,
+        "price_coverage_pct": 36.6337
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-11-25",
+        "eligible": 808,
+        "valid_prices": 276,
+        "explicit_no_trade": 0,
+        "unresolved": 532,
+        "price_coverage_pct": 34.1584
+      }
+    ],
+    "reasons": [
+      "INVALID_RETAINED_HISTORY_REQUIRES_REFRESH",
+      "UNRESOLVED_STOCK_DAYS"
+    ],
+    "candidate": "data\\eod_sync\\candidates\\recovery_2026-11-25_20261125T102434Z_0e8b7bdfe2"
+  },
+  "before_counts": {
+    "VALID": 4118,
+    "EMPTY_UNRESOLVED": 3248,
+    "UNPAIRED_OR_CONFLICTING": 225
+  },
+  "after_counts": {
+    "VALID": 4343,
+    "EMPTY_UNRESOLVED": 3248
+  },
+  "refresh_failures": [],
+  "original_manifest_after": {
+    "entries": 5650,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "active_before": {
+    "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+    "latest_synced_trading_date": "2026-11-17",
+    "committed_at": "2026-11-19T15:46:27.466006+00:00",
+    "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1"
+  },
+  "active_after": {
+    "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+    "latest_synced_trading_date": "2026-11-17",
+    "committed_at": "2026-11-19T15:46:27.466006+00:00",
+    "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1"
+  },
+  "active_unchanged": true,
+  "notes": [
+    "Native response replaces copied checkpoint only when every previous row remains identical.",
+    "No missing source row is filled; no candle price or financial threshold modified.",
+    "Default sync status is left to Windows scheduler; this recovery has its own status/evidence."
+  ]
+}

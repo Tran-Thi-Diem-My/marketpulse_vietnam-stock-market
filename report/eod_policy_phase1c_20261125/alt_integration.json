@@ -1,0 +1,32 @@
+{
+  "source_run": "data\\eod_sync\\runs\\recovery_2026-11-25_20261125T102434Z",
+  "run": "data\\eod_sync\\runs\\policy1c_20261125T110738Z",
+  "C1": "data\\eod_sync\\candidates\\recovery_2026-11-25_20261125T102434Z_0e8b7bdfe2",
+  "C2": "data\\eod_sync\\research\\phase1c_20261125\\C2_ALT",
+  "counts_before": {
+    "VALID": 4343,
+    "EMPTY_UNRESOLVED": 3248
+  },
+  "counts_after": {
+    "VALID": 4344,
+    "EMPTY_UNRESOLVED": 3247
+  },
+  "native_refs": {
+    "ohlcv": [
+      {
+        "path": "_daily/phase1c_alt/ALT_2026-11-25_page1.json",
+        "sha256": "7154aaab0fcff26bed1e52f8d83c6187b3299b7c4ba2c956e078ad7587917579",
+        "trading_date": "2026-11-25"
+      }
+    ],
+    "summary": [
+      {
+        "path": "_daily/phase1c_alt/ALT_2026-11-25_page1.json",
+        "sha256": "c77817749d3a3ab5d570f3dc35e2aa917c9c80857494856fd2f4bd2f9c0c7cc2",
+        "trading_date": "2026-11-25"
+      }
+    ]
+  },
+  "existing_quality_gate_not_called_or_changed": true,
+  "active_unchanged": true
+}

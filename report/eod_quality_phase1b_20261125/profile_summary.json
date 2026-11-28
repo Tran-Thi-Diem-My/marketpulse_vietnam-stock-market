@@ -1,0 +1,20 @@
+{
+  "stock_days": 7591,
+  "counts": {
+    "VALID": 4343,
+    "EMPTY_UNRESOLVED": 3248
+  },
+  "empty_symbols": 868,
+  "group_counts": {
+    "group_A": 394,
+    "group_B": 474,
+    "group_C": 339,
+    "group_D": 0,
+    "group_E": 868
+  },
+  "groups_overlap": true,
+  "input_run": "data\\eod_sync\\runs\\recovery_2026-11-25_20261125T102434Z",
+  "active": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+  "candidate": "data\\eod_sync\\candidates\\recovery_2026-11-25_20261125T102434Z_0e8b7bdfe2",
+  "replay_matches_stored_audit": true
+}

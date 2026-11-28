@@ -1,0 +1,12 @@
+﻿{
+    "task_name":  "MarketPulseVietnam_GoogleDrive_Backup",
+    "state":  "Ready",
+    "last_exit_code":  0,
+    "last_run_vn":  "2026-11-26 00:19:34",
+    "next_run_vn":  "2026-11-26 19:00:00",
+    "execute":  "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\.venv\\Scripts\\pythonw.exe",
+    "arguments":  "-X utf8 \"D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\scripts\\backup_google_drive.py\" run --config \"D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\configs\\google_drive_backup.json\"",
+    "retry_count":  3,
+    "retry_interval":  "PT15M",
+    "timezone":  "SE Asia Standard Time"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "RESEARCH_ONLY_NOT_FOR_PUBLICATION",
+  "baseline_candidate": "data\\eod_sync\\candidates\\recovery_2026-11-25_20261125T102434Z_0e8b7bdfe2",
+  "raw_run": "data\\eod_sync\\runs\\recovery_2026-11-25_20261125T102434Z",
+  "scenario": "Omit BNW UPCOM 2026-04-14 from copied analytical inputs; not approved quarantine",
+  "output_sha256": {
+    "report\\eod_quality_phase1b_20261125\\bnw_research_only\\whole_day_omission_indicators.csv": "c755277006e8197c5c58be2b5bc7937cb7a0726094a823eb16836dbec04beeff",
+    "report\\eod_quality_phase1b_20261125\\bnw_research_only\\whole_day_omission_regimes.csv": "be31041b5ad821a2797ad51f836a9ea35c875285d737b088808db76db29047a8"
+  }
+}

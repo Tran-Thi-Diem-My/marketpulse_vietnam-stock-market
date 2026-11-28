@@ -1,0 +1,775 @@
+﻿
+> react-example@0.0.0 test:e2e
+> playwright test --reporter=json
+
+{
+  "config": {
+    "argv": [
+      "D:\\Program Files\\nodejs\\node.exe",
+      "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\playwright.config.ts",
+    "rootDir": "D:/CKy GPM1/marketpulse_vietnam-stock-market/Dashboard/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/CKy GPM1/marketpulse_vietnam-stock-market/Dashboard/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/CKy GPM1/marketpulse_vietnam-stock-market/Dashboard/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser",
+        "snapshotDir": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3317",
+          "channel": "msedge",
+          "headless": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.ts --port 3317",
+      "url": "http://127.0.0.1:3317/api/market/health",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "NODE_ENV": "production",
+        "VIETPULSE_NEWS_AUTOCOLLECT": "false",
+        "VIETPULSE_CLOUD_AUTOSYNC": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "dashboard.spec.ts",
+      "file": "dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "stored real RSS, independent date, filters and original publisher link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:47:06.043Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-c2e9d79399d7f5d006d2",
+          "file": "dashboard.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "actual project EOD data, board/date controls, legacy ICB and independent intraday",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24934,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:47:17.320Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-539dec5e0c7a5001fc80",
+          "file": "dashboard.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "stock details, sector foreign coverage, RSS status and mobile layout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5574,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\dashboard.spec.ts:120:96",
+                    "location": {
+                      "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\dashboard.spec.ts",
+                      "column": 96,
+                      "line": 120
+                    },
+                    "snippet": " \u001b[90m 118 |\u001b[39m   \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'complementary'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/VietPulse/\u001b[39m })\u001b[33m.\u001b[39mevaluate(el \u001b[33m=>\u001b[39m el\u001b[33m.\u001b[39mgetBoundingClientRect()\u001b[33m.\u001b[39mright))\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 119 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/mobile-eod.png'\u001b[39m\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m animations\u001b[33m:\u001b[39m \u001b[32m'disabled'\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 120 |\u001b[39m   expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m window\u001b[33m.\u001b[39minnerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 121 |\u001b[39m   expect(errors)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m 122 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 123 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\dashboard.spec.ts",
+                        "column": 96,
+                        "line": 120
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  118 |   await expect.poll(() => page.getByRole('complementary', { name: /VietPulse/ }).evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(1);\n  119 |   await page.screenshot({ path: 'test-results/mobile-eod.png', fullPage: true, animations: 'disabled' });\n> 120 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);\n      |                                                                                                ^\n  121 |   expect(errors).toEqual([]);\n  122 | });\n  123 |\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\dashboard.spec.ts:120:96"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:47:42.300Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results\\dashboard-stock-details-se-f4022-SS-status-and-mobile-layout\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\dashboard.spec.ts",
+                    "column": 96,
+                    "line": 120
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-b007311a32ef6d2059f2",
+          "file": "dashboard.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "methodology tabs expose current formulas and date-specific official evidence on desktop and mobile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:47:49.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "90cda532ab82d274b30b-5a7ac7a8dcd002328702",
+          "file": "dashboard.spec.ts",
+          "line": 124,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "eodPreview.spec.ts",
+      "file": "eodPreview.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "opt-in 18–19 November preview shows real prices, UNKNOWN gaps, and restores confirmed data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4475,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m379\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m379\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\eodPreview.spec.ts:9:50",
+                    "location": {
+                      "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\eodPreview.spec.ts",
+                      "column": 50,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   expect(preview\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[32m'available'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  8 |\u001b[39m   expect(preview\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mmetadata\u001b[33m.\u001b[39misPreview)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m   expect(preview\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mmetadata\u001b[33m.\u001b[39mvalidPriceStocks)\u001b[33m.\u001b[39mtoBe(\u001b[35m379\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m   expect(preview\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mmetadata\u001b[33m.\u001b[39munknownStockCount)\u001b[33m.\u001b[39mtoBe(\u001b[35m31\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m   expect(preview\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mmarketStatus\u001b[33m.\u001b[39mregime)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Unclassified'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m   expect(preview\u001b[33m.\u001b[39mdata\u001b[33m.\u001b[39mmetadata\u001b[33m.\u001b[39munknownStocks\u001b[33m.\u001b[39mfind((row\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m row\u001b[33m.\u001b[39msymbol \u001b[33m===\u001b[39m \u001b[32m'ABR'\u001b[39m))\u001b[33m.\u001b[39mtoMatchObject({ state\u001b[33m:\u001b[39m \u001b[32m'UNKNOWN'\u001b[39m\u001b[33m,\u001b[39m price\u001b[33m:\u001b[39m \u001b[36mnull\u001b[39m })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\eodPreview.spec.ts",
+                        "column": 50,
+                        "line": 9
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m379\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n   7 |   expect(preview.status).toBe('available');\n   8 |   expect(preview.data.metadata.isPreview).toBe(true);\n>  9 |   expect(preview.data.metadata.validPriceStocks).toBe(379);\n     |                                                  ^\n  10 |   expect(preview.data.metadata.unknownStockCount).toBe(31);\n  11 |   expect(preview.data.marketStatus.regime).toBe('Unclassified');\n  12 |   expect(preview.data.metadata.unknownStocks.find((row: any) => row.symbol === 'ABR')).toMatchObject({ state: 'UNKNOWN', price: null });\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\eodPreview.spec.ts:9:50"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:47:54.730Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results\\eodPreview-opt-in-18–19-No-a3f6f-and-restores-confirmed-data\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\eodPreview.spec.ts",
+                    "column": 50,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c79fc7005cb584ea4b1f-8bbe84eb2337fa145ebb",
+          "file": "eodPreview.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "newsImages.spec.ts",
+      "file": "newsImages.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "article images load with skeleton, fixed media, lazy loading and isolated 403 fallback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:48:00.719Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6eb5e7f8cf17c52060b2-a5d885e01f3d43f283c7",
+          "file": "newsImages.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "provisionalAnalytics.spec.ts",
+      "file": "provisionalAnalytics.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "provisional analytics follows the committed release across all scopes and retains blocked values",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8966,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('provisional-counts')\nExpected substring: \u001b[32m\"\u001b[7mnull\u001b[27m / 369 / 43\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m412\u001b[27m / 369 / 43\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('provisional-counts') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('provisional-counts')\u001b[22m\n\u001b[2m    13 × locator resolved to <p data-testid=\"provisional-counts\" class=\"mt-1 text-sm font-mono font-bold text-[#2A1817]\">412 / 369 / 43</p>\u001b[22m\n\u001b[2m       - unexpected value \"412 / 369 / 43\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('provisional-counts')\nExpected substring: \u001b[32m\"\u001b[7mnull\u001b[27m / 369 / 43\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m412\u001b[27m / 369 / 43\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('provisional-counts') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('provisional-counts')\u001b[22m\n\u001b[2m    13 × locator resolved to <p data-testid=\"provisional-counts\" class=\"mt-1 text-sm font-mono font-bold text-[#2A1817]\">412 / 369 / 43</p>\u001b[22m\n\u001b[2m       - unexpected value \"412 / 369 / 43\"\u001b[22m\n\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\provisionalAnalytics.spec.ts:54:56",
+                    "location": {
+                      "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\provisionalAnalytics.spec.ts",
+                      "column": 56,
+                      "line": 54
+                    },
+                    "snippet": " \u001b[90m 52 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'provisional-analytics-section'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m`Phiên: ${latest} · Phạm vi: HOSE`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m   \u001b[36mconst\u001b[39m counts \u001b[33m=\u001b[39m (scope\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m { \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m snapshots[scope]\u001b[33m.\u001b[39mcoverage\u001b[33m;\u001b[39m \u001b[36mreturn\u001b[39m \u001b[32m`${c.eligibleCount} / ${c.validCount} / ${c.unresolvedCount}`\u001b[39m\u001b[33m;\u001b[39m }\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'provisional-counts'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(counts(\u001b[32m'HOSE'\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m\n \u001b[90m 56 |\u001b[39m   \u001b[90m// Verify 7 ready indicators and 2 blocked indicators + Market Regime Official label: null\u001b[39m\n \u001b[90m 57 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'provisional-ready-indicators'\u001b[39m)\u001b[33m.\u001b[39mlocator(\u001b[32m'> div'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m7\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\provisionalAnalytics.spec.ts",
+                        "column": 56,
+                        "line": 54
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('provisional-counts')\nExpected substring: \u001b[32m\"\u001b[7mnull\u001b[27m / 369 / 43\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m412\u001b[27m / 369 / 43\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('provisional-counts') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('provisional-counts')\u001b[22m\n\u001b[2m    13 × locator resolved to <p data-testid=\"provisional-counts\" class=\"mt-1 text-sm font-mono font-bold text-[#2A1817]\">412 / 369 / 43</p>\u001b[22m\n\u001b[2m       - unexpected value \"412 / 369 / 43\"\u001b[22m\n\n\n  52 |   await expect(page.getByTestId('provisional-analytics-section')).toContainText(`Phiên: ${latest} · Phạm vi: HOSE`);\n  53 |   const counts = (scope: string) => { const c = snapshots[scope].coverage; return `${c.eligibleCount} / ${c.validCount} / ${c.unresolvedCount}`; };\n> 54 |   await expect(page.getByTestId('provisional-counts')).toContainText(counts('HOSE'));\n     |                                                        ^\n  55 |\n  56 |   // Verify 7 ready indicators and 2 blocked indicators + Market Regime Official label: null\n  57 |   await expect(page.getByTestId('provisional-ready-indicators').locator('> div')).toHaveCount(7);\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\provisionalAnalytics.spec.ts:54:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:48:06.199Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results\\provisionalAnalytics-provi-a2858--and-retains-blocked-values\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\provisionalAnalytics.spec.ts",
+                    "column": 56,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "38d0c5b22ba788b3312e-ecf3a53833656a84d357",
+          "file": "provisionalAnalytics.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "regimeExplainability.spec.ts",
+      "file": "regimeExplainability.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real session evidence, six verified cases, exact-date navigation, export and mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:48:16.259Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b89475b274790f45f074-0285b0da9e7954cd0ca7",
+          "file": "regimeExplainability.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "regimeReference.spec.ts",
+      "file": "regimeReference.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ALL regime uses HOSE reference and latest confirmed Quiet with contrary confirmations",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 63134,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByLabel('Phiên EOD')\nExpected substring: \u001b[32m\"2026-11-19\"\u001b[39m\nReceived string:    \u001b[31m\"Mới nhất2026-11-272026-11-172026-11-162026-11-132026-11-122026-11-112026-11-102026-11-092026-11-062026-11-052026-11-042026-11-032026-11-022026-10-302026-10-292026-10-282026-10-272026-10-262026-10-232026-10-222026-10-212026-10-202026-10-192026-10-162026-10-152026-10-142026-10-132026-10-122026-10-092026-10-082026-10-072026-10-062026-10-052026-10-022026-10-012026-09-302026-09-292026-09-282026-09-252026-09-242026-09-232026-09-222026-09-212026-09-182026-09-172026-09-162026-09-152026-09-142026-09-112026-09-102026-09-092026-09-082026-09-072026-09-042026-09-032026-08-282026-08-272026-08-262026-08-252026-08-242026-08-212026-08-202026-08-192026-08-182026-08-172026-08-142026-08-132026-08-122026-08-112026-08-102026-08-072026-08-062026-08-052026-08-042026-08-032026-07-312026-07-302026-07-292026-07-282026-07-272026-07-242026-07-232026-07-222026-07-212026-07-202026-07-172026-07-162026-07-152026-07-142026-07-132026-07-102026-07-092026-07-082026-07-072026-07-062026-07-032026-07-022026-07-012026-06-302026-06-292026-06-262026-06-252026-06-242026-06-232026-06-222026-06-192026-06-182026-06-172026-06-162026-06-152026-06-122026-06-112026-06-102026-06-092026-06-082026-06-052026-06-042026-06-032026-06-022026-06-012026-05-292026-05-282026-05-272026-05-262026-05-252026-05-222026-05-212026-05-202026-05-192026-05-182026-05-152026-05-142026-05-132026-05-122026-05-112026-05-082026-05-072026-05-062026-05-052026-05-042026-04-292026-04-282026-04-242026-04-232026-04-222026-04-212026-04-202026-04-172026-04-162026-04-152026-04-142026-04-132026-04-102026-04-092026-04-082026-04-072026-04-062026-04-032026-04-022026-04-012026-03-312026-03-302026-03-272026-03-262026-03-252026-03-242026-03-232026-03-202026-03-192026-03-182026-03-172026-03-162026-03-132026-03-122026-03-112026-03-102026-03-092026-03-062026-03-052026-03-042026-03-032026-03-022026-02-272026-02-262026-02-252026-02-242026-02-232026-02-132026-02-122026-02-112026-02-102026-02-092026-02-062026-02-052026-02-042026-02-032026-02-022026-01-302026-01-292026-01-282026-01-272026-01-262026-01-232026-01-222026-01-212026-01-202026-01-192026-01-162026-01-152026-01-142026-01-132026-01-122026-01-092026-01-082026-01-072026-01-062026-01-052025-12-312025-12-302025-12-292025-12-262025-12-252025-12-242025-12-232025-12-222025-12-192025-12-182025-12-172025-12-162025-12-152025-12-122025-12-112025-12-102025-12-092025-12-082025-12-052025-12-042025-12-032025-12-022025-12-012025-11-282025-11-272025-11-262025-11-252025-11-242025-11-212025-11-202025-11-192025-11-182025-11-172025-11-14\"\u001b[39m\nTimeout: 60000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByLabel('Phiên EOD') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('Phiên EOD')\u001b[22m\n\u001b[2m    15 × locator resolved to <select aria-label=\"Phiên EOD\" class=\"border rounded-lg p-2 ml-2 bg-white\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"Mới nhất\"\u001b[22m\n\u001b[2m    100 × locator resolved to <select aria-label=\"Phiên EOD\" class=\"border rounded-lg p-2 ml-2 bg-white\">…</select>\u001b[22m\n\u001b[2m        - unexpected value \"Mới nhất2026-11-272026-11-172026-11-162026-11-132026-11-122026-11-112026-11-102026-11-092026-11-062026-11-052026-11-042026-11-032026-11-022026-10-302026-10-292026-10-282026-10-272026-10-262026-10-232026-10-222026-10-212026-10-202026-10-192026-10-162026-10-152026-10-142026-10-132026-10-122026-10-092026-10-082026-10-072026-10-062026-10-052026-10-022026-10-012026-09-302026-09-292026-09-282026-09-252026-09-242026-09-232026-09-222026-09-212026-09-182026-09-172026-09-162026-09-152026-09-142026-09-112026-09-102026-09-092026-09-082026-09-072026-09-042026-09-032026-08-282026-08-272026-08-262026-08-252026-08-242026-08-212026-08-202026-08-192026-08-182026-08-172026-08-142026-08-132026-08-122026-08-112026-08-102026-08-072026-08-062026-08-052026-08-042026-08-032026-07-312026-07-302026-07-292026-07-282026-07-272026-07-242026-07-232026-07-222026-07-212026-07-202026-07-172026-07-162026-07-152026-07-142026-07-132026-07-102026-07-092026-07-082026-07-072026-07-062026-07-032026-07-022026-07-012026-06-302026-06-292026-06-262026-06-252026-06-242026-06-232026-06-222026-06-192026-06-182026-06-172026-06-162026-06-152026-06-122026-06-112026-06-102026-06-092026-06-082026-06-052026-06-042026-06-032026-06-022026-06-012026-05-292026-05-282026-05-272026-05-262026-05-252026-05-222026-05-212026-05-202026-05-192026-05-182026-05-152026-05-142026-05-132026-05-122026-05-112026-05-082026-05-072026-05-062026-05-052026-05-042026-04-292026-04-282026-04-242026-04-232026-04-222026-04-212026-04-202026-04-172026-04-162026-04-152026-04-142026-04-132026-04-102026-04-092026-04-082026-04-072026-04-062026-04-032026-04-022026-04-012026-03-312026-03-302026-03-272026-03-262026-03-252026-03-242026-03-232026-03-202026-03-192026-03-182026-03-172026-03-162026-03-132026-03-122026-03-112026-03-102026-03-092026-03-062026-03-052026-03-042026-03-032026-03-022026-02-272026-02-262026-02-252026-02-242026-02-232026-02-132026-02-122026-02-112026-02-102026-02-092026-02-062026-02-052026-02-042026-02-032026-02-022026-01-302026-01-292026-01-282026-01-272026-01-262026-01-232026-01-222026-01-212026-01-202026-01-192026-01-162026-01-152026-01-142026-01-132026-01-122026-01-092026-01-082026-01-072026-01-062026-01-052025-12-312025-12-302025-12-292025-12-262025-12-252025-12-242025-12-232025-12-222025-12-192025-12-182025-12-172025-12-162025-12-152025-12-122025-12-112025-12-102025-12-092025-12-082025-12-052025-12-042025-12-032025-12-022025-12-012025-11-282025-11-272025-11-262025-11-252025-11-242025-11-212025-11-202025-11-192025-11-182025-11-172025-11-14\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByLabel('Phiên EOD')\nExpected substring: \u001b[32m\"2026-11-19\"\u001b[39m\nReceived string:    \u001b[31m\"Mới nhất2026-11-272026-11-172026-11-162026-11-132026-11-122026-11-112026-11-102026-11-092026-11-062026-11-052026-11-042026-11-032026-11-022026-10-302026-10-292026-10-282026-10-272026-10-262026-10-232026-10-222026-10-212026-10-202026-10-192026-10-162026-10-152026-10-142026-10-132026-10-122026-10-092026-10-082026-10-072026-10-062026-10-052026-10-022026-10-012026-09-302026-09-292026-09-282026-09-252026-09-242026-09-232026-09-222026-09-212026-09-182026-09-172026-09-162026-09-152026-09-142026-09-112026-09-102026-09-092026-09-082026-09-072026-09-042026-09-032026-08-282026-08-272026-08-262026-08-252026-08-242026-08-212026-08-202026-08-192026-08-182026-08-172026-08-142026-08-132026-08-122026-08-112026-08-102026-08-072026-08-062026-08-052026-08-042026-08-032026-07-312026-07-302026-07-292026-07-282026-07-272026-07-242026-07-232026-07-222026-07-212026-07-202026-07-172026-07-162026-07-152026-07-142026-07-132026-07-102026-07-092026-07-082026-07-072026-07-062026-07-032026-07-022026-07-012026-06-302026-06-292026-06-262026-06-252026-06-242026-06-232026-06-222026-06-192026-06-182026-06-172026-06-162026-06-152026-06-122026-06-112026-06-102026-06-092026-06-082026-06-052026-06-042026-06-032026-06-022026-06-012026-05-292026-05-282026-05-272026-05-262026-05-252026-05-222026-05-212026-05-202026-05-192026-05-182026-05-152026-05-142026-05-132026-05-122026-05-112026-05-082026-05-072026-05-062026-05-052026-05-042026-04-292026-04-282026-04-242026-04-232026-04-222026-04-212026-04-202026-04-172026-04-162026-04-152026-04-142026-04-132026-04-102026-04-092026-04-082026-04-072026-04-062026-04-032026-04-022026-04-012026-03-312026-03-302026-03-272026-03-262026-03-252026-03-242026-03-232026-03-202026-03-192026-03-182026-03-172026-03-162026-03-132026-03-122026-03-112026-03-102026-03-092026-03-062026-03-052026-03-042026-03-032026-03-022026-02-272026-02-262026-02-252026-02-242026-02-232026-02-132026-02-122026-02-112026-02-102026-02-092026-02-062026-02-052026-02-042026-02-032026-02-022026-01-302026-01-292026-01-282026-01-272026-01-262026-01-232026-01-222026-01-212026-01-202026-01-192026-01-162026-01-152026-01-142026-01-132026-01-122026-01-092026-01-082026-01-072026-01-062026-01-052025-12-312025-12-302025-12-292025-12-262025-12-252025-12-242025-12-232025-12-222025-12-192025-12-182025-12-172025-12-162025-12-152025-12-122025-12-112025-12-102025-12-092025-12-082025-12-052025-12-042025-12-032025-12-022025-12-012025-11-282025-11-272025-11-262025-11-252025-11-242025-11-212025-11-202025-11-192025-11-182025-11-172025-11-14\"\u001b[39m\nTimeout: 60000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByLabel('Phiên EOD') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('Phiên EOD')\u001b[22m\n\u001b[2m    15 × locator resolved to <select aria-label=\"Phiên EOD\" class=\"border rounded-lg p-2 ml-2 bg-white\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"Mới nhất\"\u001b[22m\n\u001b[2m    100 × locator resolved to <select aria-label=\"Phiên EOD\" class=\"border rounded-lg p-2 ml-2 bg-white\">…</select>\u001b[22m\n\u001b[2m        - unexpected value \"Mới nhất2026-11-272026-11-172026-11-162026-11-132026-11-122026-11-112026-11-102026-11-092026-11-062026-11-052026-11-042026-11-032026-11-022026-10-302026-10-292026-10-282026-10-272026-10-262026-10-232026-10-222026-10-212026-10-202026-10-192026-10-162026-10-152026-10-142026-10-132026-10-122026-10-092026-10-082026-10-072026-10-062026-10-052026-10-022026-10-012026-09-302026-09-292026-09-282026-09-252026-09-242026-09-232026-09-222026-09-212026-09-182026-09-172026-09-162026-09-152026-09-142026-09-112026-09-102026-09-092026-09-082026-09-072026-09-042026-09-032026-08-282026-08-272026-08-262026-08-252026-08-242026-08-212026-08-202026-08-192026-08-182026-08-172026-08-142026-08-132026-08-122026-08-112026-08-102026-08-072026-08-062026-08-052026-08-042026-08-032026-07-312026-07-302026-07-292026-07-282026-07-272026-07-242026-07-232026-07-222026-07-212026-07-202026-07-172026-07-162026-07-152026-07-142026-07-132026-07-102026-07-092026-07-082026-07-072026-07-062026-07-032026-07-022026-07-012026-06-302026-06-292026-06-262026-06-252026-06-242026-06-232026-06-222026-06-192026-06-182026-06-172026-06-162026-06-152026-06-122026-06-112026-06-102026-06-092026-06-082026-06-052026-06-042026-06-032026-06-022026-06-012026-05-292026-05-282026-05-272026-05-262026-05-252026-05-222026-05-212026-05-202026-05-192026-05-182026-05-152026-05-142026-05-132026-05-122026-05-112026-05-082026-05-072026-05-062026-05-052026-05-042026-04-292026-04-282026-04-242026-04-232026-04-222026-04-212026-04-202026-04-172026-04-162026-04-152026-04-142026-04-132026-04-102026-04-092026-04-082026-04-072026-04-062026-04-032026-04-022026-04-012026-03-312026-03-302026-03-272026-03-262026-03-252026-03-242026-03-232026-03-202026-03-192026-03-182026-03-172026-03-162026-03-132026-03-122026-03-112026-03-102026-03-092026-03-062026-03-052026-03-042026-03-032026-03-022026-02-272026-02-262026-02-252026-02-242026-02-232026-02-132026-02-122026-02-112026-02-102026-02-092026-02-062026-02-052026-02-042026-02-032026-02-022026-01-302026-01-292026-01-282026-01-272026-01-262026-01-232026-01-222026-01-212026-01-202026-01-192026-01-162026-01-152026-01-142026-01-132026-01-122026-01-092026-01-082026-01-072026-01-062026-01-052025-12-312025-12-302025-12-292025-12-262025-12-252025-12-242025-12-232025-12-222025-12-192025-12-182025-12-172025-12-162025-12-152025-12-122025-12-112025-12-102025-12-092025-12-082025-12-052025-12-042025-12-032025-12-022025-12-012025-11-282025-11-272025-11-262025-11-252025-11-242025-11-212025-11-202025-11-192025-11-182025-11-172025-11-14\"\u001b[22m\n\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\regimeReference.spec.ts:20:46",
+                    "location": {
+                      "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\regimeReference.spec.ts",
+                      "column": 46,
+                      "line": 20
+                    },
+                    "snippet": " \u001b[90m 18 |\u001b[39m   \u001b[36mawait\u001b[39m card\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/all-regime-vnindex-reference.png'\u001b[39m\u001b[33m,\u001b[39m animations\u001b[33m:\u001b[39m \u001b[32m'disabled'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Nguồn dữ liệu EOD'\u001b[39m)\u001b[33m.\u001b[39mselectOption(\u001b[32m'preview'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Phiên EOD'\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'2026-11-19'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m expect(card)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Đã xác nhận mới nhất · 2026-11-17 · ALL'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(card\u001b[33m.\u001b[39mlocator(\u001b[32m'span.truncate'\u001b[39m)\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[35m/^Quiet$/\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\regimeReference.spec.ts",
+                        "column": 46,
+                        "line": 20
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByLabel('Phiên EOD')\nExpected substring: \u001b[32m\"2026-11-19\"\u001b[39m\nReceived string:    \u001b[31m\"Mới nhất2026-11-272026-11-172026-11-162026-11-132026-11-122026-11-112026-11-102026-11-092026-11-062026-11-052026-11-042026-11-032026-11-022026-10-302026-10-292026-10-282026-10-272026-10-262026-10-232026-10-222026-10-212026-10-202026-10-192026-10-162026-10-152026-10-142026-10-132026-10-122026-10-092026-10-082026-10-072026-10-062026-10-052026-10-022026-10-012026-09-302026-09-292026-09-282026-09-252026-09-242026-09-232026-09-222026-09-212026-09-182026-09-172026-09-162026-09-152026-09-142026-09-112026-09-102026-09-092026-09-082026-09-072026-09-042026-09-032026-08-282026-08-272026-08-262026-08-252026-08-242026-08-212026-08-202026-08-192026-08-182026-08-172026-08-142026-08-132026-08-122026-08-112026-08-102026-08-072026-08-062026-08-052026-08-042026-08-032026-07-312026-07-302026-07-292026-07-282026-07-272026-07-242026-07-232026-07-222026-07-212026-07-202026-07-172026-07-162026-07-152026-07-142026-07-132026-07-102026-07-092026-07-082026-07-072026-07-062026-07-032026-07-022026-07-012026-06-302026-06-292026-06-262026-06-252026-06-242026-06-232026-06-222026-06-192026-06-182026-06-172026-06-162026-06-152026-06-122026-06-112026-06-102026-06-092026-06-082026-06-052026-06-042026-06-032026-06-022026-06-012026-05-292026-05-282026-05-272026-05-262026-05-252026-05-222026-05-212026-05-202026-05-192026-05-182026-05-152026-05-142026-05-132026-05-122026-05-112026-05-082026-05-072026-05-062026-05-052026-05-042026-04-292026-04-282026-04-242026-04-232026-04-222026-04-212026-04-202026-04-172026-04-162026-04-152026-04-142026-04-132026-04-102026-04-092026-04-082026-04-072026-04-062026-04-032026-04-022026-04-012026-03-312026-03-302026-03-272026-03-262026-03-252026-03-242026-03-232026-03-202026-03-192026-03-182026-03-172026-03-162026-03-132026-03-122026-03-112026-03-102026-03-092026-03-062026-03-052026-03-042026-03-032026-03-022026-02-272026-02-262026-02-252026-02-242026-02-232026-02-132026-02-122026-02-112026-02-102026-02-092026-02-062026-02-052026-02-042026-02-032026-02-022026-01-302026-01-292026-01-282026-01-272026-01-262026-01-232026-01-222026-01-212026-01-202026-01-192026-01-162026-01-152026-01-142026-01-132026-01-122026-01-092026-01-082026-01-072026-01-062026-01-052025-12-312025-12-302025-12-292025-12-262025-12-252025-12-242025-12-232025-12-222025-12-192025-12-182025-12-172025-12-162025-12-152025-12-122025-12-112025-12-102025-12-092025-12-082025-12-052025-12-042025-12-032025-12-022025-12-012025-11-282025-11-272025-11-262025-11-252025-11-242025-11-212025-11-202025-11-192025-11-182025-11-172025-11-14\"\u001b[39m\nTimeout: 60000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByLabel('Phiên EOD') with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('Phiên EOD')\u001b[22m\n\u001b[2m    15 × locator resolved to <select aria-label=\"Phiên EOD\" class=\"border rounded-lg p-2 ml-2 bg-white\">…</select>\u001b[22m\n\u001b[2m       - unexpected value \"Mới nhất\"\u001b[22m\n\u001b[2m    100 × locator resolved to <select aria-label=\"Phiên EOD\" class=\"border rounded-lg p-2 ml-2 bg-white\">…</select>\u001b[22m\n\u001b[2m        - unexpected value \"Mới nhất2026-11-272026-11-172026-11-162026-11-132026-11-122026-11-112026-11-102026-11-092026-11-062026-11-052026-11-042026-11-032026-11-022026-10-302026-10-292026-10-282026-10-272026-10-262026-10-232026-10-222026-10-212026-10-202026-10-192026-10-162026-10-152026-10-142026-10-132026-10-122026-10-092026-10-082026-10-072026-10-062026-10-052026-10-022026-10-012026-09-302026-09-292026-09-282026-09-252026-09-242026-09-232026-09-222026-09-212026-09-182026-09-172026-09-162026-09-152026-09-142026-09-112026-09-102026-09-092026-09-082026-09-072026-09-042026-09-032026-08-282026-08-272026-08-262026-08-252026-08-242026-08-212026-08-202026-08-192026-08-182026-08-172026-08-142026-08-132026-08-122026-08-112026-08-102026-08-072026-08-062026-08-052026-08-042026-08-032026-07-312026-07-302026-07-292026-07-282026-07-272026-07-242026-07-232026-07-222026-07-212026-07-202026-07-172026-07-162026-07-152026-07-142026-07-132026-07-102026-07-092026-07-082026-07-072026-07-062026-07-032026-07-022026-07-012026-06-302026-06-292026-06-262026-06-252026-06-242026-06-232026-06-222026-06-192026-06-182026-06-172026-06-162026-06-152026-06-122026-06-112026-06-102026-06-092026-06-082026-06-052026-06-042026-06-032026-06-022026-06-012026-05-292026-05-282026-05-272026-05-262026-05-252026-05-222026-05-212026-05-202026-05-192026-05-182026-05-152026-05-142026-05-132026-05-122026-05-112026-05-082026-05-072026-05-062026-05-052026-05-042026-04-292026-04-282026-04-242026-04-232026-04-222026-04-212026-04-202026-04-172026-04-162026-04-152026-04-142026-04-132026-04-102026-04-092026-04-082026-04-072026-04-062026-04-032026-04-022026-04-012026-03-312026-03-302026-03-272026-03-262026-03-252026-03-242026-03-232026-03-202026-03-192026-03-182026-03-172026-03-162026-03-132026-03-122026-03-112026-03-102026-03-092026-03-062026-03-052026-03-042026-03-032026-03-022026-02-272026-02-262026-02-252026-02-242026-02-232026-02-132026-02-122026-02-112026-02-102026-02-092026-02-062026-02-052026-02-042026-02-032026-02-022026-01-302026-01-292026-01-282026-01-272026-01-262026-01-232026-01-222026-01-212026-01-202026-01-192026-01-162026-01-152026-01-142026-01-132026-01-122026-01-092026-01-082026-01-072026-01-062026-01-052025-12-312025-12-302025-12-292025-12-262025-12-252025-12-242025-12-232025-12-222025-12-192025-12-182025-12-172025-12-162025-12-152025-12-122025-12-112025-12-102025-12-092025-12-082025-12-052025-12-042025-12-032025-12-022025-12-012025-11-282025-11-272025-11-262025-11-252025-11-242025-11-212025-11-202025-11-192025-11-182025-11-172025-11-14\"\u001b[22m\n\n\n  18 |   await card.screenshot({ path: 'test-results/all-regime-vnindex-reference.png', animations: 'disabled' });\n  19 |   await page.getByLabel('Nguồn dữ liệu EOD').selectOption('preview');\n> 20 |   await expect(page.getByLabel('Phiên EOD')).toContainText('2026-11-19', { timeout: 60000 });\n     |                                              ^\n  21 |   await expect(card).toContainText('Đã xác nhận mới nhất · 2026-11-17 · ALL');\n  22 |   await expect(card.locator('span.truncate').filter({ hasText: /^Quiet$/ })).toBeVisible();\n  23 | });\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\regimeReference.spec.ts:20:46"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:48:40.985Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results\\regimeReference-ALL-regime-67167-with-contrary-confirmations\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\regimeReference.spec.ts",
+                    "column": 46,
+                    "line": 20
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ed27828583c8f1e9b6b3-db566488b70e62e987be",
+          "file": "regimeReference.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "sectorTooltips.spec.ts",
+      "file": "sectorTooltips.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sector charts show exact hovered session values and preserve sector selection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7358,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:49:45.044Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d9f07d69b834f1d934a3-687681daaa73f3ddf13d",
+          "file": "sectorTooltips.spec.ts",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "syncStatus.spec.ts",
+      "file": "syncStatus.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "EOD synchronization dates and partial warning stay visible with usable historical charts",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3339,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\syncStatus.spec.ts:16:96",
+                    "location": {
+                      "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\syncStatus.spec.ts",
+                      "column": 96,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m   \u001b[36mawait\u001b[39m panel\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m \u001b[32m'test-results/eod-sync-status.png'\u001b[39m\u001b[33m,\u001b[39m animations\u001b[33m:\u001b[39m \u001b[32m'disabled'\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetViewportSize({ width\u001b[33m:\u001b[39m \u001b[35m390\u001b[39m\u001b[33m,\u001b[39m height\u001b[33m:\u001b[39m \u001b[35m844\u001b[39m })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m   expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m<=\u001b[39m window\u001b[33m.\u001b[39minnerWidth))\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\syncStatus.spec.ts",
+                        "column": 96,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  14 |   await panel.screenshot({ path: 'test-results/eod-sync-status.png', animations: 'disabled' });\n  15 |   await page.setViewportSize({ width: 390, height: 844 });\n> 16 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);\n     |                                                                                                ^\n  17 | });\n  18 |\n    at D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\syncStatus.spec.ts:16:96"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:49:53.205Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\test-results\\syncStatus-EOD-synchroniza-5e3bf-th-usable-historical-charts\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\CKy GPM1\\marketpulse_vietnam-stock-market\\Dashboard\\tests\\browser\\syncStatus.spec.ts",
+                    "column": 96,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "34009b52df88bfe8953b-e6546f8fdda686db6548",
+          "file": "syncStatus.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "technical.spec.ts",
+      "file": "technical.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real local OHLCV, causal cutoff, weekly candles, hover, zoom, CSV and mobile layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29931,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:49:58.396Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f9ec34fa5d3770304f3-b1359e82c6f7cd7f042c",
+          "file": "technical.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "stock detail opens the matching technical symbol and empty history is explicit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8933,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T16:50:29.039Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6f9ec34fa5d3770304f3-8a091200f9179dcffb0c",
+          "file": "technical.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T16:47:01.371Z",
+    "duration": 217850.519,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

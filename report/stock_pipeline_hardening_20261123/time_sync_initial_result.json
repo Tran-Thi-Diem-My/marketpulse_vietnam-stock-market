@@ -1,0 +1,8 @@
+{
+  "started_utc": "2026-11-23T09:48:51.0686196Z",
+  "status": "PASS",
+  "source": "time.windows.com,0x9 ",
+  "synchronized": true,
+  "service": "Running",
+  "completed_utc": "2026-11-23T09:48:47.9023406Z"
+}

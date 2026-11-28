@@ -1,0 +1,32 @@
+[
+  {
+    "sample": 0,
+    "http_status": 401,
+    "date": "Mon, 23 Nov 2026 09:15:29 GMT",
+    "age": null,
+    "rtt_seconds": 0.5436770915985107,
+    "host_midpoint_epoch": 1795425333.2575493,
+    "host_minus_http_date_seconds": 4.257549285888672,
+    "note": "HTTP Date has second precision; current observation only, not historical NTP proof."
+  },
+  {
+    "sample": 1,
+    "http_status": 401,
+    "date": "Mon, 23 Nov 2026 09:15:30 GMT",
+    "age": null,
+    "rtt_seconds": 0.39851927757263184,
+    "host_midpoint_epoch": 1795425333.7286477,
+    "host_minus_http_date_seconds": 3.7286477088928223,
+    "note": "HTTP Date has second precision; current observation only, not historical NTP proof."
+  },
+  {
+    "sample": 2,
+    "http_status": 401,
+    "date": "Mon, 23 Nov 2026 09:15:30 GMT",
+    "age": null,
+    "rtt_seconds": 0.47080492973327637,
+    "host_midpoint_epoch": 1795425334.1633096,
+    "host_minus_http_date_seconds": 4.163309574127197,
+    "note": "HTTP Date has second precision; current observation only, not historical NTP proof."
+  }
+]

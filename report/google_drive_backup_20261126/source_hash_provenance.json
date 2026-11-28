@@ -1,0 +1,9 @@
+{
+  "index_sha256": "5ee36095881793e0bf7eb085caa225bdc457ba19b3ae9a43e603f3a1d2229f9d",
+  "entries": 22862,
+  "sources": {
+    "data_inventory.csv": "2a092153f787fe7f8abfcdae47bc1430c0d31b875c5f7924d1340a495e6b102f",
+    "bootstrap_plan.json": "9dbdb67ff3e848319e79e60daaacd01bc644703764ef172ddffb65f0d76af807",
+    "duplicate_inventory.json": "621f724db983f94c3ae76e7eb448792a3ebf22510f0309ae48187b0fd4555f32"
+  }
+}

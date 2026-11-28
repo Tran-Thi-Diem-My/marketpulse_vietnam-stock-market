@@ -1,0 +1,180 @@
+{
+  "checked_at_utc": "2026-11-25T09:43:43.526679+00:00",
+  "checks": [
+    {
+      "check": "credentials_present",
+      "status": "PASS"
+    },
+    {
+      "address_count": 2,
+      "check": "dns",
+      "status": "PASS"
+    },
+    {
+      "check": "tls",
+      "status": "PASS",
+      "version": "TLSv1.3"
+    },
+    {
+      "check": "authentication",
+      "http_status": 200,
+      "seconds": 0.9144,
+      "status": "PASS"
+    },
+    {
+      "check": "catalog_HOSE",
+      "data_availability": "OBSERVED",
+      "dates": [
+        ""
+      ],
+      "endpoint": "/api/v3/data/securitiesByBoard",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 942,
+      "seconds": 1.0928,
+      "status": "PASS"
+    },
+    {
+      "check": "catalog_HNX",
+      "data_availability": "OBSERVED",
+      "dates": [
+        ""
+      ],
+      "endpoint": "/api/v3/data/securitiesByBoard",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 421,
+      "seconds": 0.7458,
+      "status": "PASS"
+    },
+    {
+      "check": "catalog_UPCOM",
+      "data_availability": "OBSERVED",
+      "dates": [
+        ""
+      ],
+      "endpoint": "/api/v3/data/securitiesByBoard",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 846,
+      "seconds": 1.3632,
+      "status": "PASS"
+    },
+    {
+      "check": "masterdata_current",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/25"
+      ],
+      "endpoint": "/api/v3/data/masterdata",
+      "http_status": 200,
+      "require_nonempty": false,
+      "rows": 10,
+      "seconds": 1.8552,
+      "status": "PASS"
+    },
+    {
+      "check": "ohlcv_historical",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/17"
+      ],
+      "endpoint": "/api/v3/data/ohlc",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 1,
+      "seconds": 0.5982,
+      "status": "PASS"
+    },
+    {
+      "check": "summary_historical",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/17"
+      ],
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 1,
+      "seconds": 0.7453,
+      "status": "PASS"
+    },
+    {
+      "check": "index_VNINDEX",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/17"
+      ],
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 1,
+      "seconds": 2.0632,
+      "status": "PASS"
+    },
+    {
+      "check": "index_HNXINDEX",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/17"
+      ],
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 1,
+      "seconds": 0.6891,
+      "status": "PASS"
+    },
+    {
+      "check": "index_UPCOMINDEX",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/17"
+      ],
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "http_status": 200,
+      "require_nonempty": true,
+      "rows": 1,
+      "seconds": 1.3138,
+      "status": "PASS"
+    },
+    {
+      "check": "ohlcv_current",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/25"
+      ],
+      "endpoint": "/api/v3/data/ohlc",
+      "http_status": 200,
+      "require_nonempty": false,
+      "rows": 1,
+      "seconds": 0.7111,
+      "status": "PASS"
+    },
+    {
+      "check": "summary_current",
+      "data_availability": "OBSERVED",
+      "dates": [
+        "2026/11/25"
+      ],
+      "endpoint": "/api/v3/data/securitiesSummary",
+      "http_status": 200,
+      "require_nonempty": false,
+      "rows": 1,
+      "seconds": 1.7418,
+      "status": "PASS"
+    }
+  ],
+  "github_event": "push",
+  "github_run_id": "45588090265",
+  "github_sha": "21e59bbe54784da417863daf3097898c4921bc10",
+  "limitations": [
+    "Connectivity and sample data access only; no full-market EOD acceptance.",
+    "One runner IP at one time does not establish permission for all future dynamic runner IPs.",
+    "No application code checkout, data publication, trading API or websocket connection."
+  ],
+  "reason": "COMPLETE",
+  "runner_environment": "github-hosted",
+  "runner_os": "Linux",
+  "status": "PASS_CONNECTIVITY_ONLY"
+}

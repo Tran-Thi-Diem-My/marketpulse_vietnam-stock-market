@@ -1,0 +1,15 @@
+{
+  "status": "PASS_VERIFIED_BY_EVENTS_AND_HTTP_CROSSCHECK",
+  "source": "time.windows.com,0x9",
+  "event_35_sync_confirmed": true,
+  "event_37_valid_ntp_data": true,
+  "clock_offset_http_samples_seconds": [
+    0.12149477005004883,
+    0.1464242935180664,
+    -0.34178781509399414
+  ],
+  "http_precision_note": "HTTP Date has one-second precision and RTT uncertainty; not subsecond NTP accuracy certification.",
+  "initial_status_note": "Initial immediate status snapshot had Leap Indicator 3 during transition; later Windows events confirm synchronization.",
+  "service_started": true,
+  "followup_uac_status_query": "Canceled by user; verification completed from Windows Event35/37 plus independent HTTP clock samples."
+}

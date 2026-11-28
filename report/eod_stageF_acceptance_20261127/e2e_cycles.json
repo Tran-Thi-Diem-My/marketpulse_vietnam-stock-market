@@ -1,0 +1,455 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-11-27T17:20:30.482593+00:00",
+  "runner_os": "Windows",
+  "runner_platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "pandas_version": "3.1.1",
+  "numpy_version": "2.5.5",
+  "github_run_id": null,
+  "github_sha": null,
+  "cycle1_provisional_publish": {
+    "workflow_execution_success": true,
+    "provisional_publication_success": true,
+    "verified_publication_success": false,
+    "action": "REPLAY_EXISTING_RUN",
+    "operational_status": "PARTIAL",
+    "publication_status": "PROVISIONAL",
+    "run_id": "local",
+    "run_url": null,
+    "commit_sha": "local",
+    "runner_environment": "local",
+    "runner_os": "Windows",
+    "python_version": "3.12.10",
+    "execution_time_seconds": 31.625,
+    "api_request_count": 0,
+    "expected_trading_date": "2026-10-13",
+    "latest_synced_historical_date": "2026-10-12",
+    "latest_available_trading_date": "2026-10-13",
+    "release_id": "prov_test_f6b4e30eb9_f4f0501d",
+    "historical_release_id": "data/eod_sync/releases/hist_win_legacy_v1",
+    "provisional_release_id": "data/eod_sync/provisional/releases/prov_test_f6b4e30eb9_f4f0501d",
+    "retry_count": 1,
+    "retry_eligibility": "COOLDOWN_ACTIVE",
+    "quality_gate_reasons": [
+      "UNRESOLVED_STOCK_DAYS"
+    ],
+    "availability_counts": {
+      "VALID": 8,
+      "EMPTY_UNRESOLVED": 1
+    },
+    "scoped_publication_counts": {
+      "PROVISIONAL": 28,
+      "BLOCKED": 12
+    },
+    "coverage": [
+      {
+        "board": "HNX",
+        "trading_date": "2026-10-13",
+        "eligible": 3,
+        "valid_prices": 3,
+        "explicit_no_trade": 0,
+        "unresolved": 0,
+        "price_coverage_pct": 100.0
+      },
+      {
+        "board": "HOSE",
+        "trading_date": "2026-10-13",
+        "eligible": 3,
+        "valid_prices": 2,
+        "explicit_no_trade": 0,
+        "unresolved": 1,
+        "price_coverage_pct": 66.6667
+      },
+      {
+        "board": "UPCOM",
+        "trading_date": "2026-10-13",
+        "eligible": 3,
+        "valid_prices": 3,
+        "explicit_no_trade": 0,
+        "unresolved": 0,
+        "price_coverage_pct": 100.0
+      }
+    ],
+    "next_bootstrap_bundle": {
+      "key": "bootstrap/boot-20261013T173000Z-483611/storage-manifest.json",
+      "sha256": "7463b5611f7f4596bac1aff37733bb90e9ef8bcd45c9a650ad23b7e10a10606c"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "checkout_controlled_source",
+        "status": "PASS",
+        "os": "Windows",
+        "platform": "Windows-11-10.0.26300-SP0"
+      },
+      {
+        "step": 2,
+        "name": "verify_dependencies_and_timezone",
+        "status": "PASS",
+        "python_version": "3.12.10",
+        "pandas_version": "3.1.1",
+        "numpy_version": "2.5.5",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "utc_offset_hours": 7.0
+      },
+      {
+        "step": 3,
+        "name": "restore_bootstrap",
+        "status": "PASS",
+        "files_restored": 41,
+        "bytes_restored": 471158,
+        "manifest_sha256": "c2de0ef7176c41a336f016a62d13690a319fd847d04a752bd8e75d1d13a1680a"
+      },
+      {
+        "step": 4,
+        "name": "restore_session_ledger",
+        "status": "PASS",
+        "schema_version": 2,
+        "active_release": "data/eod_sync/releases/hist_win_legacy_v1",
+        "provisional_active_release": null
+      },
+      {
+        "step": 5,
+        "name": "restore_and_verify_checkpoints",
+        "status": "PASS",
+        "checkpoint_count": 1,
+        "windows_legacy_active_pointer_resolved": true,
+        "derived_closures": 1
+      },
+      {
+        "step": 6,
+        "name": "determine_expected_eod_trading_date",
+        "status": "PASS",
+        "expected_eod_trading_date": "2026-10-13",
+        "current_session_state": "CLOSED_EOD_READY",
+        "backfill_eligible_through": "2026-10-13"
+      },
+      {
+        "step": 7,
+        "name": "build_update_plan",
+        "status": "PASS",
+        "action": "REPLAY_EXISTING_RUN",
+        "target_sessions": [
+          "2026-10-13"
+        ],
+        "deferred_retry_sessions": []
+      },
+      {
+        "step": 8,
+        "name": "no_op_check",
+        "status": "PASS",
+        "action": "REPLAY_EXISTING_RUN",
+        "short_circuit": false
+      },
+      {
+        "step": 9,
+        "name": "authenticate_ssi",
+        "status": "PASS",
+        "api_health": "OFFLINE_REPLAY",
+        "api_requests": 0
+      },
+      {
+        "step": 10,
+        "name": "collect_incremental_data",
+        "status": "PASS",
+        "run": "data/eod_sync/runs/test",
+        "api_requests": 0
+      },
+      {
+        "step": 11,
+        "name": "availability_classification",
+        "status": "PASS",
+        "availability_counts": {
+          "VALID": 8,
+          "EMPTY_UNRESOLVED": 1
+        }
+      },
+      {
+        "step": 12,
+        "name": "coverage_sidecar",
+        "status": "PASS",
+        "coverage_entries": 3
+      },
+      {
+        "step": 13,
+        "name": "scoped_quality_gate",
+        "status": "PASS",
+        "publication_status": "PROVISIONAL",
+        "scoped_counts": {
+          "PROVISIONAL": 28,
+          "BLOCKED": 12
+        },
+        "reasons": [
+          "UNRESOLVED_STOCK_DAYS"
+        ]
+      },
+      {
+        "step": 14,
+        "name": "compute_indicators_and_regime",
+        "status": "PASS",
+        "latest_available_trading_date": "2026-10-13"
+      },
+      {
+        "step": 15,
+        "name": "create_release",
+        "status": "PASS",
+        "channel": "provisional",
+        "release_id": "prov_test_f6b4e30eb9_f4f0501d",
+        "parity_verified": true
+      },
+      {
+        "step": 16,
+        "name": "upload_release",
+        "status": "PASS",
+        "channel": "provisional",
+        "bundle": {
+          "key": "provisional/releases/prov_test_f6b4e30eb9_f4f0501d/storage-manifest.json",
+          "sha256": "299bbdcda79473f04327be07f9da96e8ed45d99db776f7aa95741dd03660c97c"
+        }
+      },
+      {
+        "step": 17,
+        "name": "update_manifest_cas",
+        "status": "PASS",
+        "channel": "provisional",
+        "revision_id": "c24195cb2be84389bbd524dd8fbf5fa8",
+        "etag": "094ad04c44a2cde73a53b651a50e6900457ccac48caa205e25eda29916e877b7"
+      },
+      {
+        "step": 18,
+        "name": "update_session_ledger",
+        "status": "PASS",
+        "ledger_bundle": {
+          "key": "ledgers/ledger-20261013T173000Z-802798/storage-manifest.json",
+          "sha256": "de201fa00e6826dfc2aff06e6138cc4b5ef486e6ba901dffe671834494f4e95e"
+        }
+      },
+      {
+        "step": 19,
+        "name": "record_operational_status",
+        "status": "PASS",
+        "status_key": "status/status-20261013T173000Z-cbcf7e/storage-manifest.json"
+      },
+      {
+        "step": 20,
+        "name": "release_publisher_lease_and_finish",
+        "status": "PASS",
+        "holder_id": "local-0ed8a280"
+      }
+    ]
+  },
+  "cycle2_bounded_retry_noop": {
+    "workflow_execution_success": true,
+    "provisional_publication_success": false,
+    "verified_publication_success": false,
+    "action": "NO_OP",
+    "operational_status": "STALE",
+    "publication_status": "NO_NEW_PUBLICATION",
+    "run_id": "local",
+    "run_url": null,
+    "commit_sha": "local",
+    "runner_environment": "local",
+    "runner_os": "Windows",
+    "python_version": "3.12.10",
+    "execution_time_seconds": 18.265,
+    "api_request_count": 0,
+    "expected_trading_date": "2026-10-13",
+    "latest_synced_historical_date": "2026-10-12",
+    "latest_available_trading_date": "2026-10-12",
+    "release_id": "data/eod_sync/provisional/releases/prov_test_f6b4e30eb9_f4f0501d",
+    "historical_release_id": "data/eod_sync/releases/hist_win_legacy_v1",
+    "provisional_release_id": "data/eod_sync/provisional/releases/prov_test_f6b4e30eb9_f4f0501d",
+    "retry_count": 1,
+    "retry_eligibility": "COOLDOWN_ACTIVE",
+    "quality_gate_reasons": [],
+    "availability_counts": {},
+    "scoped_publication_counts": {},
+    "coverage": [],
+    "next_bootstrap_bundle": {
+      "key": "bootstrap/boot-20261013T174000Z-0f1a5a/storage-manifest.json",
+      "sha256": "c9d6db926f0fcabd1e2fca7517ed3963397e295e4de6ef5c74a8fcc5ac4cb3d6"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "name": "checkout_controlled_source",
+        "status": "PASS",
+        "os": "Windows",
+        "platform": "Windows-11-10.0.26300-SP0"
+      },
+      {
+        "step": 2,
+        "name": "verify_dependencies_and_timezone",
+        "status": "PASS",
+        "python_version": "3.12.10",
+        "pandas_version": "3.1.1",
+        "numpy_version": "2.5.5",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "utc_offset_hours": 7.0
+      },
+      {
+        "step": 3,
+        "name": "restore_bootstrap",
+        "status": "PASS",
+        "files_restored": 80,
+        "bytes_restored": 1379955,
+        "manifest_sha256": "7463b5611f7f4596bac1aff37733bb90e9ef8bcd45c9a650ad23b7e10a10606c"
+      },
+      {
+        "step": 4,
+        "name": "restore_session_ledger",
+        "status": "PASS",
+        "schema_version": 2,
+        "active_release": "data/eod_sync/releases/hist_win_legacy_v1",
+        "provisional_active_release": "data/eod_sync/provisional/releases/prov_test_f6b4e30eb9_f4f0501d"
+      },
+      {
+        "step": 5,
+        "name": "restore_and_verify_checkpoints",
+        "status": "PASS",
+        "checkpoint_count": 1,
+        "windows_legacy_active_pointer_resolved": true,
+        "derived_closures": 0
+      },
+      {
+        "step": 6,
+        "name": "determine_expected_eod_trading_date",
+        "status": "PASS",
+        "expected_eod_trading_date": "2026-10-13",
+        "current_session_state": "CLOSED_EOD_READY",
+        "backfill_eligible_through": "2026-10-13"
+      },
+      {
+        "step": 7,
+        "name": "build_update_plan",
+        "status": "PASS",
+        "action": "NO_OP",
+        "target_sessions": [],
+        "deferred_retry_sessions": [
+          "2026-10-13"
+        ]
+      },
+      {
+        "step": 8,
+        "name": "no_op_short_circuit",
+        "status": "PASS",
+        "action": "NO_OP",
+        "api_requests": 0
+      },
+      {
+        "step": 9,
+        "name": "authenticate_ssi",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 10,
+        "name": "collect_incremental_data",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 11,
+        "name": "availability_classification",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 12,
+        "name": "coverage_sidecar",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 13,
+        "name": "scoped_quality_gate",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 14,
+        "name": "compute_indicators_and_regime",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 15,
+        "name": "create_release",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 16,
+        "name": "upload_release",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 17,
+        "name": "update_manifest_cas",
+        "status": "SKIPPED_NO_OP"
+      },
+      {
+        "step": 18,
+        "name": "update_session_ledger",
+        "status": "PASS",
+        "ledger_bundle": {
+          "key": "ledgers/ledger-20261013T174000Z-13afbe/storage-manifest.json",
+          "sha256": "92c6e43e1aaeb5dff32feb240f33531b4745600281a3b1f1ffea33bdbbfb4232"
+        }
+      },
+      {
+        "step": 19,
+        "name": "record_operational_status",
+        "status": "PASS",
+        "status_key": "status/status-20261013T174000Z-aee774/storage-manifest.json"
+      },
+      {
+        "step": 20,
+        "name": "release_publisher_lease_and_finish",
+        "status": "PASS",
+        "holder_id": "local-2176b868"
+      }
+    ]
+  },
+  "cycle3_0730_timing_check": {
+    "timezone": "Asia/Ho_Chi_Minh",
+    "trigger_time_vn": "2026-10-14T07:30:00+07:00",
+    "current_date_vn": "2026-10-14",
+    "current_day_calendar_status": "NON_TRADING_DAY",
+    "current_session_state": "NON_TRADING_DAY",
+    "session_cutoff_vietnam": "15:05",
+    "eod_ready_time_vietnam": "16:30",
+    "expected_eod_trading_date": "2026-10-13",
+    "backfill_eligible_through": "2026-10-13",
+    "backfill_eligible": true,
+    "data_readiness": "READY",
+    "scheduled_mode": true
+  },
+  "persisted_historical_pointer": {
+    "channel": "historical",
+    "committed_at": "2026-11-27T17:19:40.341985+00:00",
+    "legacy_historical_migration": false,
+    "previous_revision_id": null,
+    "previous_revision_sha256": null,
+    "producer_manifest_sha256": "0e93592dbf85f2e61efc4e3fc81b5470f2fc06aed62ba5c51096c9535133e088",
+    "release_id": "hist_win_legacy_v1",
+    "revision_id": "d6270e25485b4e1082c7784c196343f0",
+    "schema_version": 1,
+    "storage_bundle": {
+      "key": "historical/releases/hist_win_legacy_v1/storage-manifest.json",
+      "sha256": "6f780d051bcaf64783a72e70d4effc2c21da80d35faa3af19ed0a9a3bcc35788"
+    }
+  },
+  "persisted_provisional_pointer": {
+    "channel": "provisional",
+    "committed_at": "2026-11-27T17:20:08.447384+00:00",
+    "legacy_historical_migration": false,
+    "previous_revision_id": null,
+    "previous_revision_sha256": null,
+    "producer_manifest_sha256": "981efe67a9f1455ed85f53bd4bbb9ab0161fa64dded9c1d4d77f35d5ba488056",
+    "release_id": "prov_test_f6b4e30eb9_f4f0501d",
+    "revision_id": "c24195cb2be84389bbd524dd8fbf5fa8",
+    "schema_version": 1,
+    "storage_bundle": {
+      "key": "provisional/releases/prov_test_f6b4e30eb9_f4f0501d/storage-manifest.json",
+      "sha256": "299bbdcda79473f04327be07f9da96e8ed45d99db776f7aa95741dd03660c97c"
+    }
+  },
+  "ac_l03_dependencies_verified": true,
+  "ac_l04_linux_full_pipeline_verified": false,
+  "ac_l05_financial_parity_with_windows_verified": true
+}

@@ -1,0 +1,122 @@
+{
+  "stage": "Giai đoạn B — PROVISIONAL PUBLICATION & DASHBOARD",
+  "verified_at": "2026-11-25T22:08:00+07:00",
+  "overall_status": "PASS",
+  "acceptance_criteria": {
+    "AC-P01": {
+      "status": "PASS",
+      "description": "Provisional Publication Pipeline chạy hoàn chỉnh từ raw/candidate data đến release bất biến có checksum và manifest.",
+      "evidence": {
+        "release_id": "prov_C3_COVERAGE_f2bedbf9",
+        "release_path": "data/eod_sync/provisional/releases/prov_C3_COVERAGE_f2bedbf9",
+        "manifest_path": "data/eod_sync/provisional/releases/prov_C3_COVERAGE_f2bedbf9/manifest.json",
+        "manifest_sha256": "d43b506a6666eca258467a5fc846ef0d1a44c6f8198cbfade8af306c16e9240c",
+        "provisional_sessions": ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-25"]
+      }
+    },
+    "AC-P02": {
+      "status": "PASS",
+      "description": "Historical active release không bị ghi đè bởi dữ liệu Provisional.",
+      "evidence": {
+        "historical_pointer": "data/eod_sync/active.json",
+        "historical_release": "data/eod_sync/releases/all_vnindex_confirmed_ea470857f4",
+        "latest_synced_trading_date": "2026-11-17",
+        "committed_at": "2026-11-19T15:46:27.466006+00:00",
+        "untouched": true
+      }
+    },
+    "AC-P03": {
+      "status": "PASS",
+      "description": "Provisional release không làm seed lịch sử cho các chỉ báo chuỗi (MA5, Cumulative A/D Line, MA20, Market Regime).",
+      "evidence": {
+        "historical_base_resolution": "active_base() chỉ đọc data/eod_sync/active.json trong data/eod_sync/releases",
+        "provisional_base_resolution": "provisional_base() chỉ đọc data/eod_sync/provisional_active.json trong data/eod_sync/provisional/releases"
+      }
+    },
+    "AC-P04": {
+      "status": "PASS",
+      "description": "Dashboard hiển thị đồng thời dữ liệu lịch sử đã công bố (2026-11-17) và dữ liệu Provisional 18–25/11/2026 trên hai khu vực riêng biệt.",
+      "evidence": {
+        "historical_component": "Dashboard/src/components/DataContext.tsx (data-testid='historical-analytics-section')",
+        "provisional_component": "Dashboard/src/components/ProvisionalAnalyticsPanel.tsx (data-testid='provisional-analytics-section')",
+        "api_endpoints": ["/api/market/overview", "/api/market/provisional"]
+      }
+    },
+    "AC-P05": {
+      "status": "PASS",
+      "description": "Mọi chỉ báo Provisional có badge, coverage, expected/valid/unresolved counts và câu thuyết minh rõ ràng.",
+      "evidence": {
+        "ready_single_day_indicators": [
+          "net_breadth_pct",
+          "median_return_pct",
+          "ew_return_pct",
+          "ad_ratio",
+          "avg_absolute_return_pct",
+          "up_down_value_ratio",
+          "return_dispersion_pct"
+        ],
+        "ready_scope_indicator_combinations": 140,
+        "disclosure_vi": "Kết quả sơ bộ được tính trên tập cổ phiếu có dữ liệu hợp lệ, chưa xác nhận khả năng đại diện đầy đủ cho toàn thị trường.",
+        "coverage_2026_11_25": {
+          "HOSE": {"expected": 412, "valid": 380, "unresolved": 32, "observed_coverage_pct": 92.23},
+          "HNX": {"expected": 299, "valid": 199, "unresolved": 100, "observed_coverage_pct": 66.56},
+          "UPCOM": {"expected": 808, "valid": 276, "unresolved": 532, "observed_coverage_pct": 34.16},
+          "ALL": {"expected": 1519, "valid": 855, "unresolved": 664, "observed_coverage_pct": 56.29}
+        }
+      }
+    },
+    "AC-P06": {
+      "status": "PASS",
+      "description": "Market Regime không hiển thị nhãn nghiên cứu như kết luận chính thức khi readiness là INDETERMINATE; các chỉ báo chuỗi bị BLOCKED hiển thị null (không thay bằng 0).",
+      "evidence": {
+        "official_label": null,
+        "display_status": "INDETERMINATE",
+        "publication_status": "BLOCKED",
+        "blocked_indicators": {"net_breadth_ma5": null, "ad_line": null},
+        "blocked_scope_indicator_combinations": 60
+      }
+    },
+    "AC-P07": {
+      "status": "PASS",
+      "description": "Session Ledger phản ánh đúng trạng thái của cả hai kênh publication.",
+      "evidence": {
+        "ledger_path": "data/eod_sync/session_ledger.json",
+        "schema_version": 2,
+        "sessions_2026_11_18_to_25": {
+          "historical_publication_status": "NOT_PUBLISHED",
+          "provisional_publication_status": "PUBLISHED",
+          "market_regime_readiness": "INDETERMINATE",
+          "provisional_release_id": "prov_C3_COVERAGE_f2bedbf9"
+        }
+      }
+    },
+    "AC-P08": {
+      "status": "PASS",
+      "description": "Cache được invalidate đúng khi release ID thay đổi và giữ bản phát hành hợp lệ trước đó nếu tải release mới thất bại.",
+      "evidence": {
+        "implementation": "Dashboard/localData.ts (signature('provisional'), activeReleaseSignature, lastGoodByChannel)",
+        "unit_test": "Dashboard/tests/syncStatus.test.ts"
+      }
+    },
+    "AC-P09": {
+      "status": "PASS",
+      "description": "Rollback hoạt động an toàn giữa hai bản phát hành Provisional mà không chạm vào Historical active release.",
+      "evidence": {
+        "function": "src.eod_sync.pipeline.rollback_provisional_release",
+        "cli_flag": "scripts/sync_daily_ohlcv.py --rollback-provisional",
+        "unit_test": "tests.test_daily_ohlcv_sync.Stage2InfrastructureTests.test_provisional_publication_channel_isolation_bnw_policy_and_rollback"
+      }
+    },
+    "AC-P10": {
+      "status": "PASS",
+      "description": "Tất cả unit test, integration test và browser test liên quan đạt PASS.",
+      "evidence": {
+        "python_tests": "156/156 PASS",
+        "node_tests": "26/26 PASS",
+        "typescript_lint": "0 errors (tsc --noEmit)",
+        "vite_production_build": "PASS",
+        "playwright_browser_test": "1/1 PASS (tests/browser/provisionalAnalytics.spec.ts, screenshot: Dashboard/test-results/provisional-analytics.png)"
+      }
+    }
+  }
+}

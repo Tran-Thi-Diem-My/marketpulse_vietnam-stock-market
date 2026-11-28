@@ -7,8 +7,6 @@ Market Regime ALL đã dùng **VN-Index Return tham chiếu HOSE**, giữ chỉ 
 
 Cloud EOD dùng **GitHub Actions + Google Drive API**, lịch 17:30 và 20:30, backfill 07:30 giờ Việt Nam; 16:30 là mốc dữ liệu sẵn sàng. Historical giữ phiên **17/11/2026** và cảnh báo BNW; Provisional độc lập đã có đến **27/11/2026**, không thay thế Historical. Bảy chỉ báo phiên được công bố sơ bộ; MA5, A/D Line và nhãn Market Regime chính thức vẫn bị chặn khi thiếu bằng chứng. [Vận hành Actions](docs/github_actions_daily_eod.md), [kiến trúc và luồng dữ liệu](docs/system_architecture.md), [dictionary và ledger](docs/data_dictionary.md), [chính sách coverage/publication](docs/eod_quality_policies.md), [triển khai cloud và giới hạn](docs/eod_operations.md).
 
-Giai đoạn F triển khai F01–F03, loại trừ F04: [báo cáo kiểm thử và bằng chứng thực](report/eod_stageF_acceptance_20261127/report.md). Phân biệt kiểm thử offline, khôi phục cloud thực và lần công bố Linux đã nghiệm thu ở giai đoạn E; không cộng trùng số test giữa các lần chạy.
-
 Lịch sử EOD hiện có **250 phiên (14/11/2025–17/11/2026), 229.914 mã–phiên**, đã cập nhật chỉ báo, Market Regime và dashboard. Thu thập SSI có checkpoint, staging và backup: [kết quả, cách tái lập và giới hạn dữ liệu](docs/eod_history_250.md).
 
 Phương pháp chính thức cho 9 chỉ báo Tầng 1 (8 chỉ báo ban đầu và Return Dispersion): **current_reference_fallback** — ưu tiên tỷ lệ SSI, chỉ bù bằng `priceChange/refPrice × 100` khi đủ điều kiện; dữ liệu chưa xác định được giữ riêng và báo cáo coverage. Chi tiết tại [phương pháp và giới hạn dữ liệu](docs/reference_price_validation.md).

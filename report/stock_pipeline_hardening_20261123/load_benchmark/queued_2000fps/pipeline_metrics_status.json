@@ -1,0 +1,6 @@
+{
+  "dropped": 0,
+  "writer_error": null,
+  "durable_records_this_run": 1500,
+  "last_durable_raw_id": "0bd5f33acd814898b035e939258a8031"
+}

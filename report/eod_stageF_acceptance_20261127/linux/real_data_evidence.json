@@ -1,0 +1,144 @@
+{
+  "checked_at_utc": "2026-11-28T03:34:47.233172+00:00",
+  "local": {
+    "status": "NOT_REQUESTED_FRESH_RUNNER"
+  },
+  "live_ssi_requests": 0,
+  "cloud_data_writes": 0,
+  "production_pointer_updates": 0,
+  "cloud": {
+    "heads": {
+      "historical": {
+        "pointer": {
+          "channel": "historical",
+          "committed_at": "2026-11-27T15:47:45.276286+00:00",
+          "legacy_historical_migration": true,
+          "previous_revision_id": null,
+          "previous_revision_sha256": null,
+          "producer_manifest_sha256": "ef67a6ce950957cc54d40947a901af42272db9f4736b9096aac68f898fd4b9ee",
+          "release_id": "all_vnindex_confirmed_ea470857f4",
+          "revision_id": "c8fec8976d2540929f68825e28e8c15a",
+          "schema_version": 1,
+          "storage_bundle": {
+            "key": "historical/releases/all_vnindex_confirmed_ea470857f4/storage-manifest.json",
+            "sha256": "177f2d3f1d84aa74147116a99b2f35a16c0f3125ebfb64750f9daba37a6968cc"
+          }
+        },
+        "bundle_files": 104
+      },
+      "provisional": {
+        "pointer": {
+          "channel": "provisional",
+          "committed_at": "2026-11-27T16:13:56.887632+00:00",
+          "legacy_historical_migration": false,
+          "previous_revision_id": "97267515cf75496eb33bf13bf6e0dcb2",
+          "previous_revision_sha256": "fb3dae4d7f90ee69dd1faf1fe9bd5f19867551c75db78aebbf4d6e953a542f61",
+          "producer_manifest_sha256": "60eed364503208916f45d83f530a563fc0c3cb8e6e860fe351894c5a27c384e4",
+          "release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+          "revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0",
+          "schema_version": 1,
+          "storage_bundle": {
+            "key": "provisional/releases/prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f/storage-manifest.json",
+            "sha256": "dc84abcb115ccccb675fe8125dfc7c09891d19c27cbe5255815524d326e0f9c4"
+          }
+        },
+        "bundle_files": 102
+      }
+    },
+    "bootstrap_ref": {
+      "key": "bootstrap/boot-20261127T225747Z-60d350/storage-manifest.json",
+      "sha256": "832d4f6603baacb65831746daddf0181d20f399edb21d9f822c260ff93d964ee"
+    },
+    "restore": {
+      "files_restored": 9499,
+      "bytes_restored": 1194562125,
+      "destination": "/home/runner/work/marketpulse_vietnam-stock-market/marketpulse_vietnam-stock-market/.tmp/f3c6c9b2",
+      "manifest_sha256": "832d4f6603baacb65831746daddf0181d20f399edb21d9f822c260ff93d964ee",
+      "status": "PASS",
+      "unique_objects_downloaded": 8040,
+      "object_bytes_downloaded": 123764272
+    },
+    "missing_before_hydration": {
+      "historical": [
+        "processed\\dispersion_research\\aar_dispersion_scatter.png",
+        "processed\\dispersion_research\\distributions.png",
+        "processed\\dispersion_research\\distributions.svg",
+        "processed\\dispersion_research\\time_series.png",
+        "processed\\dispersion_research\\250_sessions\\aar_dispersion_scatter.png",
+        "processed\\dispersion_research\\250_sessions\\distributions.png",
+        "processed\\dispersion_research\\250_sessions\\distributions.svg",
+        "processed\\dispersion_research\\250_sessions\\time_series.png",
+        "processed\\industry_icb11\\20261118_icb11_validated_pending_source\\heatmap_net_breadth.html",
+        "processed\\industry_icb11\\20261118_pending_verified_source\\heatmap_net_breadth.html"
+      ],
+      "provisional": []
+    },
+    "hydration": {
+      "status": "UP_TO_DATE",
+      "connected": true,
+      "checked_at": "2026-11-28T03:35:14.244731+00:00",
+      "last_successful_sync_at": "2026-11-28T03:35:14.244731+00:00",
+      "historical": {
+        "channel": "historical",
+        "action": "UP_TO_DATE",
+        "local_release_id": "all_vnindex_confirmed_ea470857f4",
+        "remote_release_id": "all_vnindex_confirmed_ea470857f4",
+        "revision_id": "c8fec8976d2540929f68825e28e8c15a",
+        "provenance_files_verified": 0,
+        "updated": false
+      },
+      "provisional": {
+        "channel": "provisional",
+        "action": "UP_TO_DATE",
+        "local_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+        "remote_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+        "revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0",
+        "provenance_files_verified": 1,
+        "updated": false
+      },
+      "historical_release_id": "all_vnindex_confirmed_ea470857f4",
+      "provisional_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "any_release_switched": false,
+      "channel_errors": {},
+      "error_message": null,
+      "hosting_note": "EOD pipeline chạy tự động trên GitHub Actions độc lập với laptop; Dashboard local chạy trên laptop và tự động đồng bộ release mới từ Cloud khi mở máy."
+    },
+    "real_restored_data": {
+      "status": "PASS",
+      "historical_release": "all_vnindex_confirmed_ea470857f4",
+      "provisional_release": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "historical_through": "2026-11-17",
+      "provisional_dates": [
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "indicator_rows_checked": 1028,
+      "net_breadth_recompute": "PASS",
+      "A_D_U_invariant": "PASS",
+      "blocked_official_regime_labels": "PASS",
+      "quality_artifact_checksums": "PASS",
+      "gates": {
+        "PROVISIONAL": 7182,
+        "BLOCKED": 3098
+      },
+      "target_gates": {
+        "PROVISIONAL": 196,
+        "BLOCKED": 84
+      },
+      "quarantine_source_references": [
+        {
+          "path": "data/eod_sync/candidates/2026-11-18_2026-11-27_a7d1838f2b/processed/market_ohlcv_full.csv",
+          "exists": true,
+          "sha256_matches": true
+        }
+      ]
+    },
+    "backend": "google_drive_api",
+    "allow_remote_write": false
+  }
+}

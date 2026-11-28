@@ -1,5 +1,31 @@
 # Dashboard: tách EOD và Intraday
 
+## Hai tab phân tích EOD
+
+Các màn hình phân tích EOD dùng hai tab ngang có chiều rộng bằng nhau:
+**Verified Analytics** (mặc định) và **Provisional Analytics**. Chỉ nội dung tab đang
+chọn được hiển thị. Mỗi kênh giữ phạm vi/ngày riêng khi chuyển qua lại; tab Provisional
+không hiển thị biểu đồ, kết quả tìm kiếm hay trạng thái của Historical như dữ liệu sơ bộ.
+
+Verified giữ lịch sử đã công bố và cảnh báo chất lượng legacy. Provisional giữ coverage,
+missingness, release ID và các chỉ báo/Market Regime BLOCKED. Khi nguồn Provisional lỗi,
+hiển thị lỗi tại kênh đó, không thay bằng nội dung Verified. Hai tab hỗ trợ phím mũi tên,
+Home/End và vẫn nằm cùng hàng trên mobile; phần mô tả được rút gọn để vừa màn hình.
+
+Bộ chọn **Đã xác nhận / Xem trước** và banner preview cũ đã được bỏ khỏi Dashboard.
+Người dùng chọn luồng dữ liệu qua hai tab Verified và Provisional; biểu đồ kỹ thuật
+dùng lịch sử đã công bố. API preview vẫn được giữ cho kiểm tra dữ liệu lưu và replay.
+Intraday, tin tức và giải thích regime tiếp tục dùng các màn hình riêng. Thay đổi này
+chỉ ở UI, không sửa pipeline/gate.
+
+## Tương tác VN-Index Intraday
+
+Biểu đồ **VN-Index Intraday** hỗ trợ tooltip khi rê chuột/chạm, kèm đường dóng và
+điểm quan sát đang chọn. Tooltip lấy giá trị từ bản ghi hiển thị gần nhất theo thời
+điểm nhận, ghi riêng giờ nhận và giờ sự kiện SSI (UTC+7). Khoảng trống trên 5 phút
+được báo thiếu bản ghi, không nội suy giá. Có thể dùng ←/→ và Home/End khi focus
+biểu đồ; thao tác chạm giữ tooltip sau khi nhấc tay. Dữ liệu collector được giữ nguyên.
+
 ## Bổ sung chuỗi điểm chỉ số
 
 `scripts/build_eod_dashboard_data.py` chạy **offline** từ snapshot REST SSI hiện có trong `data/raw/regime_indices/`. Script kiểm tra endpoint, mã chỉ số, khóa ngày/sàn, giá trị điểm dương hữu hạn và xung đột giữa các snapshot; không lấy dữ liệu từ WebSocket, không suy ngược điểm chỉ số từ tỷ lệ thay đổi và không forward-fill ngày thiếu.

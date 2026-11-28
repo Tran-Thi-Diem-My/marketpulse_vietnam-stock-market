@@ -1,0 +1,1062 @@
+{
+  "completed_at_utc": "2026-11-28T07:20:52.681210+00:00",
+  "priority_1_bnw_quarantine": {
+    "status": "PASS",
+    "priority": "VERY_HIGH",
+    "quarantine_registry_path": "data/eod_sync/evidence/approved_quarantine_registry.json",
+    "quarantined_event": {
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "trading_date": "2026-04-14",
+      "quarantine_scope": "STOCK_DAY",
+      "affected_fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "value",
+        "volume"
+      ],
+      "original_values": {
+        "open": 17295.6,
+        "high": 17089.862,
+        "low": 16705.82,
+        "close": 16897.841,
+        "volume": 200.0,
+        "value": 3379568.2
+      },
+      "evidence_reference": "data/eod_sync/provisional/releases/prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f/processed/market_ohlcv_full.csv",
+      "source_sha256": "6a6037eea9a44921768c5aa95a13256086caf04221176a8420ee14acc2934033",
+      "violated_rule": "INVALID_OHLC_ENVELOPE",
+      "allowed_indicator_usage": [],
+      "prohibited_indicator_usage": [
+        "net_breadth_pct",
+        "median_return_pct",
+        "ew_return_pct",
+        "ad_ratio",
+        "avg_absolute_return_pct",
+        "return_dispersion_pct",
+        "up_down_value_ratio",
+        "net_breadth_ma5",
+        "ad_line",
+        "market_regime",
+        "OHLC_CANDLE"
+      ],
+      "policy_version": "EOD_QUALITY_1C_V1",
+      "approval_status": "USER_APPROVED",
+      "resolution_status": "OPEN",
+      "detected_at": "2026-11-28T07:20:52.681210+00:00",
+      "last_verified_at": "2026-11-28T07:20:52.681210+00:00",
+      "reason_code": "SOURCE_VALIDATION_FAILURE",
+      "scope_of_impact": "Stock-day, board+ALL, downstream historical dependencies",
+      "supersedes": null,
+      "price_basis": "SSI_ADJUSTED",
+      "quarantine_id": "302bb3b81476a248dde4a104",
+      "approved_by": "USER_PRIORITY_1_APPROVAL_2026-11-28",
+      "approved_at": "2026-11-28T07:20:52.681210+00:00"
+    },
+    "raw_rows_before": 236043,
+    "analytical_rows_after_quarantine": 236042,
+    "removed_rows_count": 1,
+    "impact_250_historical_sessions_through_2026_11_17": {
+      "sessions_evaluated": 250,
+      "board_sessions_evaluated": 1000,
+      "metric_differences": 336,
+      "affected_board_dates": 300,
+      "affected_boards": [
+        "ALL",
+        "UPCOM"
+      ],
+      "changed_metrics": [
+        "ad_line",
+        "ad_ratio",
+        "avg_absolute_return_pct",
+        "coverage_pct",
+        "ew_return_pct",
+        "n_total",
+        "n_up",
+        "n_valid",
+        "net_advance",
+        "net_breadth_ma5",
+        "net_breadth_pct",
+        "net_trading_value_share",
+        "return_dispersion_pct",
+        "up_down_value_ratio",
+        "up_value"
+      ],
+      "changes_by_metric": {
+        "ad_line": 300,
+        "ad_ratio": 2,
+        "avg_absolute_return_pct": 2,
+        "coverage_pct": 2,
+        "ew_return_pct": 2,
+        "n_total": 2,
+        "n_up": 2,
+        "n_valid": 2,
+        "net_advance": 2,
+        "net_breadth_ma5": 10,
+        "net_breadth_pct": 2,
+        "net_trading_value_share": 2,
+        "return_dispersion_pct": 2,
+        "up_down_value_ratio": 2,
+        "up_value": 2
+      },
+      "regime_label_changes": 0,
+      "classification_reason_changes": 0,
+      "origin_day_2026_04_14_changes": [
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "n_total",
+          "before": 926.0,
+          "after": 925.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "n_total",
+          "before": 330.0,
+          "after": 329.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "n_valid",
+          "before": 911.0,
+          "after": 910.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "n_valid",
+          "before": 323.0,
+          "after": 322.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "n_up",
+          "before": 394.0,
+          "after": 393.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "n_up",
+          "before": 145.0,
+          "after": 144.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_advance",
+          "before": 89.0,
+          "after": 88.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_advance",
+          "before": 48.0,
+          "after": 47.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_pct",
+          "before": 9.769484083424809,
+          "after": 9.670329670329672,
+          "delta": -0.09915441309513717
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_pct",
+          "before": 14.860681114551083,
+          "after": 14.596273291925465,
+          "delta": -0.2644078226256177
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "ew_return_pct",
+          "before": 0.26618002195389684,
+          "after": 0.263945054945055,
+          "delta": -0.0022349670088418483
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "ew_return_pct",
+          "before": 0.35526315789473684,
+          "after": 0.34922360248447204,
+          "delta": -0.006039555410264796
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_ratio",
+          "before": 1.2918032786885245,
+          "after": 1.2885245901639344,
+          "delta": -0.003278688524590123
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_ratio",
+          "before": 1.4948453608247423,
+          "after": 1.4845360824742269,
+          "delta": -0.010309278350515427
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "avg_absolute_return_pct",
+          "before": 1.9664873765093305,
+          "after": 1.9661208791208793,
+          "delta": -0.0003664973884511813
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "avg_absolute_return_pct",
+          "before": 3.0491950464396287,
+          "after": 3.0515217391304343,
+          "delta": 0.002326692690805654
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "return_dispersion_pct",
+          "before": 3.6901447510535696,
+          "after": 3.691555456618352,
+          "delta": 0.0014107055647825106
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "return_dispersion_pct",
+          "before": 5.332836376282028,
+          "after": 5.340007707528291,
+          "delta": 0.007171331246262902
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "up_value",
+          "before": 15025276460000.0,
+          "after": 15025272940000.0,
+          "delta": -3520000.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "up_value",
+          "before": 316613340000.0,
+          "after": 316609820000.0,
+          "delta": -3520000.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "up_down_value_ratio",
+          "before": 2.4147277444683666,
+          "after": 2.4147271787655202,
+          "delta": -5.657028463446068e-07
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "up_down_value_ratio",
+          "before": 1.9321530405778982,
+          "after": 1.9321315595540638,
+          "delta": -2.1481023834368784e-05
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_trading_value_share",
+          "before": 40.22473104282655,
+          "after": 40.22472142824802,
+          "delta": -9.614578530658946e-06
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_trading_value_share",
+          "before": 30.40760236542136,
+          "after": 30.40711470806898,
+          "delta": -0.0004876573523802108
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "coverage_pct",
+          "before": 98.38012958963283,
+          "after": 98.37837837837839,
+          "delta": -0.0017512112544437741
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "coverage_pct",
+          "before": 97.87878787878788,
+          "after": 97.87234042553192,
+          "delta": -0.006447453255958635
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_ma5",
+          "before": 10.93294847733008,
+          "after": 10.91311759471105,
+          "delta": -0.01983088261902921
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_ma5",
+          "before": 12.27336823266067,
+          "after": 12.220486668135546,
+          "delta": -0.0528815645251246
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_line",
+          "before": -650.0,
+          "after": -651.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_line",
+          "before": 2108.0,
+          "after": 2107.0,
+          "delta": -1.0
+        }
+      ]
+    },
+    "impact_257_all_sessions_through_2026_11_27": {
+      "sessions_evaluated": 257,
+      "board_sessions_evaluated": 1028,
+      "metric_differences": 350,
+      "affected_board_dates": 314,
+      "affected_boards": [
+        "ALL",
+        "UPCOM"
+      ],
+      "changed_metrics": [
+        "ad_line",
+        "ad_ratio",
+        "avg_absolute_return_pct",
+        "coverage_pct",
+        "ew_return_pct",
+        "n_total",
+        "n_up",
+        "n_valid",
+        "net_advance",
+        "net_breadth_ma5",
+        "net_breadth_pct",
+        "net_trading_value_share",
+        "return_dispersion_pct",
+        "up_down_value_ratio",
+        "up_value"
+      ],
+      "changes_by_metric": {
+        "ad_line": 314,
+        "ad_ratio": 2,
+        "avg_absolute_return_pct": 2,
+        "coverage_pct": 2,
+        "ew_return_pct": 2,
+        "n_total": 2,
+        "n_up": 2,
+        "n_valid": 2,
+        "net_advance": 2,
+        "net_breadth_ma5": 10,
+        "net_breadth_pct": 2,
+        "net_trading_value_share": 2,
+        "return_dispersion_pct": 2,
+        "up_down_value_ratio": 2,
+        "up_value": 2
+      },
+      "regime_label_changes": 0,
+      "classification_reason_changes": 0,
+      "origin_day_2026_04_14_changes": [
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "n_total",
+          "before": 926.0,
+          "after": 925.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "n_total",
+          "before": 330.0,
+          "after": 329.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "n_valid",
+          "before": 911.0,
+          "after": 910.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "n_valid",
+          "before": 323.0,
+          "after": 322.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "n_up",
+          "before": 394.0,
+          "after": 393.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "n_up",
+          "before": 145.0,
+          "after": 144.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_advance",
+          "before": 89.0,
+          "after": 88.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_advance",
+          "before": 48.0,
+          "after": 47.0,
+          "delta": -1.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_pct",
+          "before": 9.769484083424809,
+          "after": 9.670329670329672,
+          "delta": -0.09915441309513717
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_pct",
+          "before": 14.860681114551083,
+          "after": 14.596273291925465,
+          "delta": -0.2644078226256177
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "ew_return_pct",
+          "before": 0.26618002195389684,
+          "after": 0.263945054945055,
+          "delta": -0.0022349670088418483
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "ew_return_pct",
+          "before": 0.35526315789473684,
+          "after": 0.34922360248447204,
+          "delta": -0.006039555410264796
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_ratio",
+          "before": 1.2918032786885245,
+          "after": 1.2885245901639344,
+          "delta": -0.003278688524590123
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_ratio",
+          "before": 1.4948453608247423,
+          "after": 1.4845360824742269,
+          "delta": -0.010309278350515427
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "avg_absolute_return_pct",
+          "before": 1.9664873765093305,
+          "after": 1.9661208791208793,
+          "delta": -0.0003664973884511813
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "avg_absolute_return_pct",
+          "before": 3.0491950464396287,
+          "after": 3.0515217391304343,
+          "delta": 0.002326692690805654
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "return_dispersion_pct",
+          "before": 3.6901447510535696,
+          "after": 3.691555456618352,
+          "delta": 0.0014107055647825106
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "return_dispersion_pct",
+          "before": 5.332836376282028,
+          "after": 5.340007707528291,
+          "delta": 0.007171331246262902
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "up_value",
+          "before": 15025276460000.0,
+          "after": 15025272940000.0,
+          "delta": -3520000.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "up_value",
+          "before": 316613340000.0,
+          "after": 316609820000.0,
+          "delta": -3520000.0
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "up_down_value_ratio",
+          "before": 2.4147277444683666,
+          "after": 2.4147271787655202,
+          "delta": -5.657028463446068e-07
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "up_down_value_ratio",
+          "before": 1.9321530405778982,
+          "after": 1.9321315595540638,
+          "delta": -2.1481023834368784e-05
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_trading_value_share",
+          "before": 40.22473104282655,
+          "after": 40.22472142824802,
+          "delta": -9.614578530658946e-06
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_trading_value_share",
+          "before": 30.40760236542136,
+          "after": 30.40711470806898,
+          "delta": -0.0004876573523802108
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "coverage_pct",
+          "before": 98.38012958963283,
+          "after": 98.37837837837839,
+          "delta": -0.0017512112544437741
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "coverage_pct",
+          "before": 97.87878787878788,
+          "after": 97.87234042553192,
+          "delta": -0.006447453255958635
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_ma5",
+          "before": 10.93294847733008,
+          "after": 10.91311759471105,
+          "delta": -0.01983088261902921
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "net_breadth_ma5",
+          "before": 12.27336823266067,
+          "after": 12.220486668135546,
+          "delta": -0.0528815645251246
+        },
+        {
+          "board": "ALL",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_line",
+          "before": -650.0,
+          "after": -651.0,
+          "delta": -1.0
+        },
+        {
+          "board": "UPCOM",
+          "tradingDate": "2026-04-14",
+          "metric": "ad_line",
+          "before": 2108.0,
+          "after": 2107.0,
+          "delta": -1.0
+        }
+      ]
+    }
+  },
+  "priority_2_unknown_instrument_types": {
+    "status": "PASS",
+    "runs_audited": 12,
+    "total_unresolved_before": 609,
+    "total_unresolved_after": 0,
+    "unique_previously_unresolved_symbols": 607,
+    "resolved_by_instrument_type": {
+      "Bond": 104,
+      "CW Product": 477,
+      "ETF Product": 21,
+      "Investment Fund": 3,
+      "Stock": 2
+    },
+    "resolved_by_tier_source": {
+      "HOSE_CW_TICKER_GRAMMAR": 45,
+      "REFERENCE_CATALOG_METADATA": 2,
+      "REFERENCE_SECURITIES_CATALOG": 560
+    }
+  },
+  "priority_3_no_trade_verification": {
+    "policy_version": "EOD_QUALITY_1C_V1",
+    "all_history_total_stock_days": 386303,
+    "all_history_status_counts": {
+      "VALID": 236042,
+      "VERIFIED_NO_TRADE": 150226,
+      "INELIGIBLE": 34,
+      "INVALID_DATA": 1
+    },
+    "all_history_eligibility_counts": {
+      "ELIGIBLE": 386269,
+      "INELIGIBLE": 34
+    },
+    "target_2026_11_18_to_27_total_stock_days": 10628,
+    "target_status_counts_before": {
+      "VALID": 6129,
+      "EMPTY_UNRESOLVED": 4499
+    },
+    "target_status_counts_after": {
+      "VALID": 6129,
+      "VERIFIED_NO_TRADE": 4492,
+      "INELIGIBLE": 7
+    },
+    "target_by_board_after": {
+      "HNX": {
+        "VALID": 1318,
+        "VERIFIED_NO_TRADE": 775
+      },
+      "HOSE": {
+        "VALID": 2634,
+        "VERIFIED_NO_TRADE": 239,
+        "INELIGIBLE": 7
+      },
+      "UPCOM": {
+        "VERIFIED_NO_TRADE": 3478,
+        "VALID": 2177
+      }
+    },
+    "official_document_verifications": {
+      "DRH_HOSE_QD762_suspended_days_all_history": 34,
+      "DRH_HOSE_QD762_suspended_days_target_window": 7,
+      "AMY_HOSE_TB2216_pre_first_trade_days": 0,
+      "drh_pdf_sha256": "6d4a1b30d09cc4d8968cf6a886a386d49edbad639cedba76baa9e5faddea44ed",
+      "amy_pdf_sha256": "2368dabf85439c4019a52c4e0eb22720bc8b6d355c9543a47329ff989ac459e7"
+    },
+    "dual_endpoint_zero_match_verified_all_history": 150226,
+    "dual_endpoint_zero_match_verified_target_window": 4492,
+    "zero_return_imputation_invariant": true
+  },
+  "priority_4_quality_gate_retest": {
+    "status": "PASS",
+    "priority": "HIGH",
+    "all_257_sessions_gates_before": {
+      "PROVISIONAL": 7182,
+      "BLOCKED": 3098
+    },
+    "all_257_sessions_gates_after": {
+      "VERIFIED": 10114,
+      "BLOCKED": 166
+    },
+    "target_7_sessions_2026_11_18_to_27_before": {
+      "PROVISIONAL": 196,
+      "BLOCKED": 84
+    },
+    "target_7_sessions_2026_11_18_to_27_after": {
+      "VERIFIED": 280
+    },
+    "target_7_sessions_all_280_gates_verified": true,
+    "unlocked_historical_dependent_indicators": [
+      "net_breadth_ma5",
+      "ad_line",
+      "market_regime"
+    ],
+    "newly_verified_official_market_regimes_2026_11_18_to_27": [
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-18",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-18",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-18",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-18",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-19",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-19",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-19",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-19",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-20",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-20",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-20",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-20",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-23",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "NARROW_RALLY"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-23",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "CHOPPY"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-23",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "NARROW_RALLY"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-23",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "NARROW_RALLY"
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-25",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-25",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-25",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-25",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "NARROW_RALLY"
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-26",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-26",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-26",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-26",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_SELL_OFF"
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-27",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "NARROW_RALLY"
+      },
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-27",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "NARROW_RALLY"
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-27",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "BROAD_RALLY"
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-27",
+        "publication_status": "VERIFIED",
+        "official_regime_label": "UNCLASSIFIED"
+      }
+    ]
+  },
+  "priority_5_laptop_off_verification": {
+    "status": "PASS",
+    "architecture_independence_verified": true,
+    "no_local_drive_letter_dependency": true,
+    "github_hosted_linux_runs": {
+      "live_cloud_publication_run": {
+        "run_id": 46029289868,
+        "url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868",
+        "runner_os": "Linux (ubuntu-24.04)",
+        "ssi_requests_executed_on_cloud": 3060,
+        "published_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+        "cloud_revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0"
+      },
+      "stage_f_linux_full_suite_and_cold_restore_run": {
+        "run_id": "46103353244",
+        "url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46103353244",
+        "commit_sha": "44e80157c88e71cbed436215edc29721e25e6f50",
+        "python_unique_tests_passed_on_linux": 409,
+        "google_drive_cold_restore_status": "PASS"
+      }
+    },
+    "simulated_laptop_off_to_wakeup_cycle": {
+      "cloud_publish_while_laptop_off": "PASS",
+      "committed_revision_id": "68752e02d88c425b95b22a051fde0844",
+      "laptop_wakeup_sync_status": "SYNCED",
+      "laptop_provisional_action": "SWITCHED_TO_NEW_RELEASE",
+      "laptop_active_release_after_wakeup": "prov_laptop_off_verified_2026-11-27"
+    },
+    "stage_e_real_laptop_sync_status": "PASS"
+  },
+  "priority_6_eligible_universe": {
+    "lookback_sessions": 20,
+    "definition": "Point-in-time Eligible Universe: stocks with eligibility_status == ELIGIBLE and >= 1 valid matched trade in the trailing 20 trading sessions. Runs in parallel with Full Market Universe.",
+    "market_regime_recalibration_status": "DEFERRED_POST_THESIS_PER_USER_PRIORITY",
+    "latest_trading_date": "2026-11-27",
+    "latest_session_by_board": [
+      {
+        "board": "HNX",
+        "tradingDate": "2026-11-27",
+        "lookback_sessions": 20,
+        "full_market_expected_count": 299,
+        "ineligible_suspended_or_unlisted_count": 0,
+        "frozen_illiquid_excluded_count": 29,
+        "active_eligible_universe_count": 270,
+        "valid_traded_count": 188,
+        "active_no_trade_count": 82,
+        "total_no_trade_count": 111,
+        "full_market_observed_coverage_pct": 62.8763,
+        "eligible_universe_coverage_pct": 69.6296,
+        "coverage_gain_percentage_points": 6.7534,
+        "net_breadth_pct": 5.319148936170213,
+        "ew_return_pct": 0.10175531914893621,
+        "median_return_pct": 0.0,
+        "n_up": 69.0,
+        "n_down": 59.0,
+        "n_flat": 60.0
+      },
+      {
+        "board": "HOSE",
+        "tradingDate": "2026-11-27",
+        "lookback_sessions": 20,
+        "full_market_expected_count": 412,
+        "ineligible_suspended_or_unlisted_count": 1,
+        "frozen_illiquid_excluded_count": 3,
+        "active_eligible_universe_count": 408,
+        "valid_traded_count": 369,
+        "active_no_trade_count": 39,
+        "total_no_trade_count": 42,
+        "full_market_observed_coverage_pct": 89.5631,
+        "eligible_universe_coverage_pct": 90.4412,
+        "coverage_gain_percentage_points": 0.8781,
+        "net_breadth_pct": 34.146341463414636,
+        "ew_return_pct": 0.6180487804878049,
+        "median_return_pct": 0.36,
+        "n_up": 218.0,
+        "n_down": 92.0,
+        "n_flat": 59.0
+      },
+      {
+        "board": "UPCOM",
+        "tradingDate": "2026-11-27",
+        "lookback_sessions": 20,
+        "full_market_expected_count": 807,
+        "ineligible_suspended_or_unlisted_count": 0,
+        "frozen_illiquid_excluded_count": 183,
+        "active_eligible_universe_count": 624,
+        "valid_traded_count": 358,
+        "active_no_trade_count": 266,
+        "total_no_trade_count": 449,
+        "full_market_observed_coverage_pct": 44.3618,
+        "eligible_universe_coverage_pct": 57.3718,
+        "coverage_gain_percentage_points": 13.01,
+        "net_breadth_pct": 12.290502793296088,
+        "ew_return_pct": 0.7971229050279329,
+        "median_return_pct": 0.0,
+        "n_up": 155.0,
+        "n_down": 111.0,
+        "n_flat": 92.0
+      },
+      {
+        "board": "ALL",
+        "tradingDate": "2026-11-27",
+        "lookback_sessions": 20,
+        "full_market_expected_count": 1518,
+        "ineligible_suspended_or_unlisted_count": 1,
+        "frozen_illiquid_excluded_count": 215,
+        "active_eligible_universe_count": 1302,
+        "valid_traded_count": 915,
+        "active_no_trade_count": 387,
+        "total_no_trade_count": 602,
+        "full_market_observed_coverage_pct": 60.2767,
+        "eligible_universe_coverage_pct": 70.2765,
+        "coverage_gain_percentage_points": 9.9998,
+        "net_breadth_pct": 19.672131147540984,
+        "ew_return_pct": 0.5820327868852458,
+        "median_return_pct": 0.0,
+        "n_up": 442.0,
+        "n_down": 262.0,
+        "n_flat": 211.0
+      }
+    ],
+    "target_window_mean_coverage_by_board": {
+      "ALL": {
+        "full_market_coverage_pct": 57.67,
+        "eligible_universe_coverage_pct": 67.12,
+        "coverage_gain_pp": 9.45,
+        "mean_full_expected": 1518.3,
+        "mean_active_eligible": 1304.6,
+        "mean_frozen_excluded": 212.7
+      },
+      "HNX": {
+        "full_market_coverage_pct": 62.97,
+        "eligible_universe_coverage_pct": 69.08,
+        "coverage_gain_pp": 6.11,
+        "mean_full_expected": 299.0,
+        "mean_active_eligible": 272.6,
+        "mean_frozen_excluded": 26.4
+      },
+      "HOSE": {
+        "full_market_coverage_pct": 91.46,
+        "eligible_universe_coverage_pct": 92.16,
+        "coverage_gain_pp": 0.7,
+        "mean_full_expected": 411.4,
+        "mean_active_eligible": 408.3,
+        "mean_frozen_excluded": 2.1
+      },
+      "UPCOM": {
+        "full_market_coverage_pct": 38.5,
+        "eligible_universe_coverage_pct": 49.87,
+        "coverage_gain_pp": 11.37,
+        "mean_full_expected": 807.9,
+        "mean_active_eligible": 623.7,
+        "mean_frozen_excluded": 184.1
+      }
+    }
+  },
+  "post_thesis_deferred": {
+    "task": "Hiệu chỉnh lại toàn bộ Market Regime theo tập mã mới",
+    "priority": "SAU_DO_AN",
+    "status": "DEFERRED_BY_USER_INSTRUCTION"
+  }
+}

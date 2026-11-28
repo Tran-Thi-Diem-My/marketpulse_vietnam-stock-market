@@ -5,7 +5,7 @@ import type { SectorPeriodStat } from '../../lib/sectorAnalytics';
 
 export interface TooltipRow { label: string; value: string; color?: string }
 
-function Tooltip({ title, rows, x, y }: { title: string; rows: TooltipRow[]; x: number; y: number }) {
+export function Tooltip({ title, rows, x, y, id }: { title: string; rows: TooltipRow[]; x: number; y: number; id?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ left: 12, top: 12 });
   useLayoutEffect(() => {
@@ -17,7 +17,7 @@ function Tooltip({ title, rows, x, y }: { title: string; rows: TooltipRow[]; x: 
     });
   }, [x, y, title, rows]);
   return createPortal(
-    <div ref={ref} role="tooltip" className="fixed z-[100] pointer-events-none rounded-xl border border-[#E6DACD] bg-white/95 p-3 shadow-xl text-xs text-[#2A1817]" style={{ ...position, width: 'min(320px, calc(100vw - 24px))' }}>
+    <div ref={ref} id={id} role="tooltip" className="fixed z-[100] pointer-events-none rounded-xl border border-[#E6DACD] bg-white/95 p-3 shadow-xl text-xs text-[#2A1817]" style={{ ...position, width: 'min(320px, calc(100vw - 24px))' }}>
       <p className="font-bold mb-2">{title}</p>
       <div className="space-y-1.5">
         {rows.map((row) => <div key={row.label} className="flex items-center justify-between gap-3">

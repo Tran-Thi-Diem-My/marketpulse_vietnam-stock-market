@@ -1,0 +1,17 @@
+{
+  "unit_tests": {
+    "status": "PASS",
+    "passed": 25,
+    "failed": 0,
+    "command": "npm.cmd test"
+  },
+  "build": {
+    "status": "PASS",
+    "command": "npm.cmd run build"
+  },
+  "typescript": {
+    "status": "PASS",
+    "command": "npm.cmd run lint"
+  },
+  "note": "Command results recorded during preparation; browser initial full run and targeted rerun saved separately."
+}

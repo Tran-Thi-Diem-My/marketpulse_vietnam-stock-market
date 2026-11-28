@@ -1,0 +1,123 @@
+{
+  "final_snapshot_match": true,
+  "minute_snapshots_match": true,
+  "minute_snapshot_count": 370,
+  "recomputed_raw_lines": 394812,
+  "stats": {
+    "APPLIED": 129506,
+    "incremental_recompute_checks": 129526,
+    "APPLIED_WITH_VOLUME_GAP": 20,
+    "invalid_or_anomalous": 20
+  },
+  "anomalies": [
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 389090,
+      "raw_id": "e6fbd7a687e642aaa248dd44c0d83f89"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 389709,
+      "raw_id": "be89a56109864ce6ab2d52ec84647ee2"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 389841,
+      "raw_id": "969544390a43498fa6a8a3ff398e9ef9"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 389940,
+      "raw_id": "abc35baadba94f2fb34ca72fc1d8b69d"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 390386,
+      "raw_id": "fcf6fcba269f4040870f3dd861bceb3b"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 390525,
+      "raw_id": "bb142626215b427d9d7ef47d77f9f512"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 390716,
+      "raw_id": "bfa84e0c25c042bd8a7780065225cea2"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 390738,
+      "raw_id": "599c241576a64fc4876e83c6f393cc90"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 391094,
+      "raw_id": "35acf68b9189429e9aa812f614f7f592"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 391206,
+      "raw_id": "2506bbac32624cb9bff7e20fe35269ec"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 391672,
+      "raw_id": "ea42229c949d48279770d0d0e99bf36f"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 392249,
+      "raw_id": "498b6fb13d234c1585680cf3b9b956c4"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 392607,
+      "raw_id": "df1ecd78971b4150857656eec7d2e98a"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 393191,
+      "raw_id": "a631743ea88e4573a21043dbd9476dc0"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 393601,
+      "raw_id": "78d3e133222a40a2910ca2f28e4e2fd5"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 393688,
+      "raw_id": "b235e5492ef84545905716572cec95e3"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 394038,
+      "raw_id": "e90fb2a6a859469a95f26024f59007f7"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 394310,
+      "raw_id": "79c854205f0143e084d6b27b9adba518"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 394486,
+      "raw_id": "bc445115b6cb46efa40a83bb3b5ac61f"
+    },
+    {
+      "reason": "APPLIED_WITH_VOLUME_GAP",
+      "raw_line": 394615,
+      "raw_id": "e10bf797cce1419c81eadcba8c552667"
+    }
+  ],
+  "inputs_sha256": {
+    "websocket_raw.jsonl": "f811ef6d4aae7afdfca9461ec7902cebb9ea2f1517a4363519d5caef5d499a84",
+    "connection_events.jsonl": "c50ee730d28a2c05dd718538b30165b4ef4cfc256a2b3ded39d2d512e8802a44",
+    "references.json": "b6a602718acea4f0c1f120012ba9dac0790a1551e2d317f6baa434d18525351a",
+    "universe.json": "52f8a0a08da85ef120ff2e2b97105b37ba1cb919f4a2096f4d81fad257773b29",
+    "membership_initial.json": "440c3dbb6793b8845d8bd657ff3ac79c24cc70451971df37ab9503dda8583946"
+  },
+  "source_unchanged": true,
+  "note": "Restart from copied raw and timed references only; no prior derived snapshots loaded. Source is untouched. Not proof of upstream losslessness."
+}

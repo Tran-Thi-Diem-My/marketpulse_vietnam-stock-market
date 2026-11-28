@@ -1,0 +1,36 @@
+{
+  "error_type": "FileNotFoundError",
+  "status": "FAIL",
+  "frames": [
+    {
+      "file": "verify_stage_f_real_data.py",
+      "function": "<module>",
+      "line": 99
+    },
+    {
+      "file": "verify_stage_f_real_data.py",
+      "function": "main",
+      "line": 89
+    },
+    {
+      "file": "verify_stage_f_real_data.py",
+      "function": "local_evidence",
+      "line": 31
+    },
+    {
+      "file": "core.py",
+      "function": "digest",
+      "line": 309
+    },
+    {
+      "file": "pathlib.py",
+      "function": "read_bytes",
+      "line": 1019
+    },
+    {
+      "file": "pathlib.py",
+      "function": "open",
+      "line": 1013
+    }
+  ]
+}

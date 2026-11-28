@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-11-23T15:56:09.307469+07:00",
+  "session_date": "2026-11-23",
+  "collection_state": "CLOSED",
+  "started_at": "2026-11-23T08:55:06.390677+07:00",
+  "ended_at": "2026-11-23T15:05:00.897737+07:00",
+  "source_directory": "data\\intraday\\stock_trial_20\\2026-11-23",
+  "raw_line_count": 330695,
+  "trade_count": 103153,
+  "quotes_reported": 225347,
+  "per_symbol_trade_counts": {
+    "ACB": 2543,
+    "BID": 4081,
+    "CTG": 3035,
+    "FPT": 21566,
+    "GAS": 1180,
+    "HDB": 4083,
+    "HPG": 6540,
+    "MBB": 10792,
+    "MSN": 3010,
+    "MWG": 2563,
+    "PLX": 1195,
+    "SSI": 8877,
+    "STB": 1516,
+    "TCB": 5924,
+    "VCB": 5890,
+    "VHM": 6262,
+    "VIC": 3177,
+    "VNM": 3375,
+    "VPB": 4604,
+    "VRE": 2940
+  },
+  "symbols_with_trades": 20,
+  "same_day_references_valid": true,
+  "schema_price_timestamp_failures": [],
+  "volume_discontinuities": [],
+  "snapshot_count": 371,
+  "snapshot_failures": [],
+  "provenance_lines_expected": 4398,
+  "provenance_lines_verified": 4398,
+  "final_prices_and_states_match_raw": true,
+  "breadth_counts": {
+    "N": 20,
+    "A": 8,
+    "D": 11,
+    "U": 1,
+    "UNKNOWN": 0
+  },
+  "net_breadth": -3,
+  "incremental_recompute_checks_reported": 103153,
+  "reconnect_count": 0,
+  "collector_errors": [],
+  "lag_seconds_by_source_time": {
+    "before_1430": {
+      "count": 99659,
+      "p50": 4.223773,
+      "p95": 4.702413,
+      "p99": 21.015623,
+      "max": 125.890846
+    },
+    "from_1430": {
+      "count": 3494,
+      "p50": 16.920162,
+      "p95": 22.039999,
+      "p99": 22.53481,
+      "max": 22.616739
+    }
+  },
+  "source_unchanged": true,
+  "source_hashes": {
+    "report.json": "2cdb21fd88caacf58ca3275950321e492468169350e4e1a53f8f555a4d018fda",
+    "references.json": "28696f1fce40a5ee1e9aeffe17f8284d8509c25e775a466cc2f49236cbfa7967",
+    "breadth_latest.json": "7588d1b70cfbbe66873c606af4e0a6237248bb6565f5e9ddeb6275d72a8bb3e2",
+    "breadth_minutes.json": "d40ca0295a710a360105fb4eb7b84555e64b837fcddb426bcd8801f38bdad730",
+    "subscriptions.json": "967dc64cb47a316f7aef652b918b313d938ce059809aa137d7680f4eeab9dc1a",
+    "connection_events.jsonl": "c75af4ff27ee324c846a73403aed2f316a8c418468d038eca49a745c325a04fd",
+    "websocket_raw.jsonl": "0792b97995023303ad340acd0b21f18db31d0bcd9a4a2efaf7f8523cb5ad228c"
+  },
+  "full_session_acceptance": "PENDING_REAL_TRIAL_SESSION",
+  "limitations": [
+    "Internal raw consistency is not proof of upstream completeness.",
+    "No new independent closing-price reconciliation or live resource measurements performed in this check.",
+    "Latency is receive minus source clock, split by source 14:30; no verified session flag."
+  ],
+  "status": "PASS_INTERNAL_CONSISTENCY"
+}

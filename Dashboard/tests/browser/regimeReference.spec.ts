@@ -16,8 +16,10 @@ test('ALL regime uses HOSE reference and latest confirmed Quiet with contrary co
   await expect(card.locator('span.truncate').filter({ hasText: /^Quiet$/ })).toBeVisible();
   await expect(card).toContainText('2 tín hiệu xác nhận trái chiều');
   await card.screenshot({ path: 'test-results/all-regime-vnindex-reference.png', animations: 'disabled' });
-  await page.getByLabel('Nguồn dữ liệu EOD').selectOption('preview');
-  await expect(page.getByLabel('Phiên EOD')).toContainText('2026-11-19', { timeout: 60000 });
+  await expect(page.getByLabel('Nguồn dữ liệu EOD')).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Provisional Analytics', exact: true }).click();
+  await expect(page.getByTestId('historical-analytics-section')).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Verified Analytics', exact: true }).click();
   await expect(card).toContainText('Đã xác nhận mới nhất · 2026-11-17 · ALL');
   await expect(card.locator('span.truncate').filter({ hasText: /^Quiet$/ })).toBeVisible();
 });

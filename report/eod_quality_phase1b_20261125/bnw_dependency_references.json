@@ -1,0 +1,242 @@
+[
+  {
+    "file": "Dashboard\\technicalData.ts",
+    "line": 37,
+    "text": "const signature = ['data/processed/market_ohlcv_full.csv', 'data/processed/stock_universe.csv', 'data/eod_sync/active.json'].map(name => {"
+  },
+  {
+    "file": "Dashboard\\tests\\methodology.test.ts",
+    "line": 14,
+    "text": "assert.match(RETURN_POLICY, /priceChangePercentage/);"
+  },
+  {
+    "file": "Dashboard\\src\\components\\DataContext.tsx",
+    "line": 7,
+    "text": "up_down_value_ratio: 'Up/Down Trading Value Ratio', net_breadth_ma5: 'Net Breadth MA5 (%)', ad_line: 'Cumulative A/D Line',"
+  },
+  {
+    "file": "Dashboard\\src\\components\\Sidebar.tsx",
+    "line": 4,
+    "text": "ChartCandlestick,"
+  },
+  {
+    "file": "Dashboard\\src\\components\\Sidebar.tsx",
+    "line": 31,
+    "text": "{ id: 'technical', label: 'Biểu đồ kỹ thuật', icon: ChartCandlestick },"
+  },
+  {
+    "file": "Dashboard\\src\\lib\\methodologyContent.ts",
+    "line": 7,
+    "text": "export const RETURN_POLICY = 'Ưu tiên priceChangePercentage SSI; chỉ bù bằng priceChange / refPrice × 100 khi tỷ lệ SSI thiếu, priceChange hữu hạn và refPrice cùng ngày hữu hạn, dư"
+  },
+  {
+    "file": "Dashboard\\src\\lib\\methodologyContent.ts",
+    "line": 11,
+    "text": "up_down_value_ratio: 'Up/Down Trading Value Ratio', net_breadth_ma5: 'Net Breadth MA5 (%)',"
+  },
+  {
+    "file": "Dashboard\\src\\lib\\methodologyContent.ts",
+    "line": 37,
+    "text": "details: string[], icon: Icon, fields = ['priceChangePercentage', 'priceChange', 'refPrice']): Indicator {"
+  },
+  {
+    "file": "src\\bulk_collector.py",
+    "line": 492,
+    "text": "PROCESSED / \"market_ohlcv_full.csv\""
+  },
+  {
+    "file": "src\\eod_preview.py",
+    "line": 42,
+    "text": "dates = pd.read_csv(confirmed / 'processed/market_ohlcv_full.csv', usecols=['tradingDate'])"
+  },
+  {
+    "file": "src\\market_breadth.py",
+    "line": 57,
+    "text": "read_csv(PROCESSED / \"market_ohlcv_full.csv\")"
+  },
+  {
+    "file": "src\\market_data_merger.py",
+    "line": 148,
+    "text": "PROCESSED / \"market_ohlcv_full.csv\","
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 44,
+    "text": "KEYS + [\"priceChange\", \"priceChangePercentage\", \"totalMatchValue\"]"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 68,
+    "text": "for col in (\"close\", \"priceChange\", \"priceChangePercentage\", \"totalMatchValue\", \"refPrice\"):"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 78,
+    "text": "\"priceChangePercentage\""
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 83,
+    "text": "df[\"priceChangePercentage\"].notna(),"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 84,
+    "text": "df[\"priceChangePercentage\"].isna()"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 129,
+    "text": "df[\"priceChangePercentage\"] - df[\"reference_return_pct\"]"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 132,
+    "text": "df[\"priceChangePercentage\"] - df[\"close_reference_return_pct\"]"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 135,
+    "text": "df[\"priceChangePercentage\"] - df[\"close_to_close_return_pct\"]"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 140,
+    "text": "df[\"priceChangePercentage\"].isna(),"
+  },
+  {
+    "file": "src\\market_indicators.py",
+    "line": 260,
+    "text": "daily[\"net_breadth_ma5\"] = ("
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 115,
+    "text": "\"net_breadth_ma5\", \"ad_line\", \"coverage_pct\", \"n_valid\", \"index_return_pct\"]"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 238,
+    "text": "\"ma5_positive\": gt(\"net_breadth_ma5\", 0), \"ad_line_rising_5\": gt(\"ad_line_change_5\", 0)}"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 241,
+    "text": "\"ma5_negative\": lt(\"net_breadth_ma5\", 0), \"ad_line_falling_5\": lt(\"ad_line_change_5\", 0)}"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 244,
+    "text": "\"ma5_not_positive\": le(\"net_breadth_ma5\", 0), \"ad_line_not_rising_5\": le(\"ad_line_change_5\", 0),"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 255,
+    "text": "\"ma5_neutral\": near(\"net_breadth_ma5\", cfg.neutral_breadth_pct)}"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 262,
+    "text": "\"ma5_negative\": lt(\"net_breadth_ma5\", 0), \"ad_line_falling_5\": lt(\"ad_line_change_5\", 0)}"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 265,
+    "text": "\"ma5_positive\": gt(\"net_breadth_ma5\", 0), \"ad_line_rising_5\": gt(\"ad_line_change_5\", 0)}"
+  },
+  {
+    "file": "src\\market_regime_classifier.py",
+    "line": 268,
+    "text": "\"ma5_positive\": gt(\"net_breadth_ma5\", 0), \"ad_line_rising_5\": gt(\"ad_line_change_5\", 0)}"
+  },
+  {
+    "file": "src\\react_dashboard_data.py",
+    "line": 247,
+    "text": "\"return_dispersion_pct\", \"up_down_value_ratio\", \"net_breadth_ma5\", \"ad_line\")"
+  },
+  {
+    "file": "src\\react_dashboard_data.py",
+    "line": 299,
+    "text": "\"ad_ratio\", \"avg_absolute_return_pct\", \"return_dispersion_pct\", \"up_down_value_ratio\", \"net_breadth_ma5\", \"ad_line\")}}}"
+  },
+  {
+    "file": "src\\regime_case_studies.py",
+    "line": 36,
+    "text": "'net_breadth_ma5':float(np.mean(recent[-5:])) if len(recent)>=5 else np.nan,"
+  },
+  {
+    "file": "src\\regime_explainability.py",
+    "line": 21,
+    "text": "'ad_ratio':'A/D Ratio','net_breadth_ma5':'Net Breadth MA5','ad_line_change_5':'Thay đổi A/D Line 5 phiên',"
+  },
+  {
+    "file": "src\\regime_explainability.py",
+    "line": 53,
+    "text": "'ma5_positive':('net_breadth_ma5','GT',0),'ma5_negative':('net_breadth_ma5','LT',0),'ma5_not_positive':('net_breadth_ma5','LE',0),"
+  },
+  {
+    "file": "src\\regime_explainability.py",
+    "line": 59,
+    "text": "'ma5_neutral':('net_breadth_ma5','ABS_LE',cfg.neutral_breadth_pct),'repeated_breadth_reversals':('breadth_sign_changes_5','GE',cfg.min_sign_changes_5),"
+  },
+  {
+    "file": "src\\stock_technical.py",
+    "line": 11,
+    "text": "SOURCE = 'data/processed/market_ohlcv_full.csv'"
+  },
+  {
+    "file": "src\\stock_technical.py",
+    "line": 20,
+    "text": "data = pd.read_csv(processed_dir(root) / 'market_ohlcv_full.csv', dtype={'board': str, 'symbol': str})"
+  },
+  {
+    "file": "src\\summary_collector.py",
+    "line": 20,
+    "text": "\"priceChange\", \"priceChangePercentage\","
+  },
+  {
+    "file": "src\\summary_collector.py",
+    "line": 25,
+    "text": "\"priceChange\", \"priceChangePercentage\","
+  },
+  {
+    "file": "src\\summary_collector.py",
+    "line": 202,
+    "text": "\"priceChangePercent\": \"priceChangePercentage\","
+  },
+  {
+    "file": "src\\summary_collector.py",
+    "line": 287,
+    "text": "[\"priceChange\", \"priceChangePercentage\"]"
+  },
+  {
+    "file": "src\\summary_collector.py",
+    "line": 293,
+    "text": "!= missing_change[\"priceChangePercentage\"]"
+  },
+  {
+    "file": "src\\eod_sync\\pipeline.py",
+    "line": 21,
+    "text": "SUMMARY = ['close', 'priceChange', 'priceChangePercentage', 'totalMatch', 'totalMatchValue']"
+  },
+  {
+    "file": "src\\eod_sync\\pipeline.py",
+    "line": 110,
+    "text": "frames = {'market_ohlcv_full.csv': ohlcv, 'securities_summary_full.csv': summary,"
+  },
+  {
+    "file": "src\\eod_sync\\pipeline.py",
+    "line": 169,
+    "text": "old = normalize(pd.read_csv(base / 'processed/market_ohlcv_full.csv'), OHLC)"
+  },
+  {
+    "file": "src\\eod_sync\\pipeline.py",
+    "line": 204,
+    "text": "points, ret = float(row.close), float(row.priceChangePercentage)"
+  },
+  {
+    "file": "src\\eod_sync\\recovery.py",
+    "line": 66,
+    "text": "'source':'active release processed/market_ohlcv_full.csv; original historical raw retained',"
+  }
+]

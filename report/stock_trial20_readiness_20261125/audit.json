@@ -1,0 +1,117 @@
+{
+  "session_date": "2026-11-25",
+  "state": "CLOSED",
+  "started_at": "2026-11-25T08:58:36.666980+07:00",
+  "ended_at": "2026-11-25T15:05:00.951866+07:00",
+  "trades": 85568,
+  "quotes": 187965,
+  "symbols_with_trades": 20,
+  "per_symbol_trades": {
+    "ACB": 3388,
+    "BID": 2457,
+    "CTG": 3003,
+    "FPT": 11150,
+    "GAS": 917,
+    "HDB": 3806,
+    "HPG": 6715,
+    "MBB": 7069,
+    "MSN": 5552,
+    "MWG": 3203,
+    "PLX": 1329,
+    "SSI": 8298,
+    "STB": 1190,
+    "TCB": 4708,
+    "VCB": 3997,
+    "VHM": 4286,
+    "VIC": 2626,
+    "VNM": 4314,
+    "VPB": 4841,
+    "VRE": 2719
+  },
+  "same_day_references": true,
+  "units_verified": 20,
+  "unknown": 0,
+  "first_trade_received_at": "2026-11-25T09:15:06.003247+07:00",
+  "last_trade_received_at": "2026-11-25T14:45:32.185096+07:00",
+  "reconnect_count": 0,
+  "collector_errors": [],
+  "engine_anomalies": [],
+  "incremental_checks": 85568,
+  "volume_discontinuities": [],
+  "validation_errors": [],
+  "snapshot_count": 368,
+  "provenance_lines_verified": 4358,
+  "breadth_counts": {
+    "N": 20,
+    "A": 3,
+    "D": 15,
+    "U": 2,
+    "UNKNOWN": 0
+  },
+  "net_breadth": -12,
+  "lag_seconds": {
+    "before1430": {
+      "count": 80177,
+      "p50": 1.551638,
+      "p95": 2.434965,
+      "p99": 12.828538,
+      "max": 21.939449
+    },
+    "closing": {
+      "count": 5391,
+      "p50": 21.594467,
+      "p95": 31.342188,
+      "p99": 32.019763,
+      "max": 32.185096
+    }
+  },
+  "raw_lines": 275708,
+  "raw_sha256": "e002d4d9bfacfabf48565edc9bdd1201d759bbde143baea31c16408ba8c3a0ec",
+  "queued_ingress_telemetry_present": false,
+  "decision": "HOLD_AT_20",
+  "status": "PASS_SAVED_DATA_CHECKS_LIVE_EXPANSION_PENDING",
+  "blockers": [
+    "Scheduled collector still runs legacy mode; no live --queued-ingress telemetry, backpressure/durable-watermark or per-stage timing evidence.",
+    "No live CPU/RAM/disk measurements supporting fifty-stock load.",
+    "Clock synchronization requires fresh verification; current HTTP comparison is approximate.",
+    "Long-tail source-to-processing delay remains unexplained: p99 before14:30 about12.83s, max21.94s; closing p95 about31.34s. No retrospective clock correction applied."
+  ],
+  "ssi_current_verification": {
+    "status": "PASS",
+    "verified_count": 50,
+    "additional_verified_count": 30,
+    "session_date": "2026-11-25"
+  },
+  "current_vn100_membership": {
+    "visible_constituents": 100,
+    "candidate_missing": [],
+    "all_fifty_in_current_board": true
+  },
+  "independent_prices": {
+    "status": "PASS",
+    "matches": 20,
+    "evidence": "price_comparison.json"
+  },
+  "restart_replay": {
+    "final_match": true,
+    "minute_snapshots_match": true,
+    "minute_count": 367,
+    "raw_lines": 275708,
+    "source_raw_sha256": "e002d4d9bfacfabf48565edc9bdd1201d759bbde143baea31c16408ba8c3a0ec",
+    "copy_raw_sha256": "e002d4d9bfacfabf48565edc9bdd1201d759bbde143baea31c16408ba8c3a0ec"
+  },
+  "source_raw_unchanged": true,
+  "clock_current": {
+    "service": "Stopped",
+    "startup": "Manual",
+    "evidence": "clock_http.json",
+    "offset_samples_seconds": [
+      1.758925437927246,
+      1.321153163909912,
+      1.8303868770599365
+    ],
+    "note": "Current approximate HTTP comparison, not certified historical offset. Stopped service alone does not prove inaccurate time."
+  },
+  "activation_allowed": false,
+  "full_session_acceptance_note": "Source report remains PENDING_REAL_TRIAL_SESSION by implementation; expansion decision here is based on specific missing live performance evidence, not that constant alone."
+}

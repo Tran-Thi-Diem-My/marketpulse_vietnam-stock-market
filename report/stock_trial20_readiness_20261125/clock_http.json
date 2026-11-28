@@ -1,0 +1,23 @@
+{
+  "samples": [
+    {
+      "date": "Wed, 25 Nov 2026 09:25:31 GMT",
+      "http_status": 401,
+      "rtt_seconds": 0.6035208702087402,
+      "host_minus_http_date_seconds": 1.758925437927246
+    },
+    {
+      "date": "Wed, 25 Nov 2026 09:25:32 GMT",
+      "http_status": 401,
+      "rtt_seconds": 0.5209345817565918,
+      "host_minus_http_date_seconds": 1.321153163909912
+    },
+    {
+      "date": "Wed, 25 Nov 2026 09:25:32 GMT",
+      "http_status": 401,
+      "rtt_seconds": 0.49753284454345703,
+      "host_minus_http_date_seconds": 1.8303868770599365
+    }
+  ],
+  "note": "Current HTTP Date comparison only, with one-second precision and RTT uncertainty. Stopped W32Time alone does not prove the clock is inaccurate."
+}

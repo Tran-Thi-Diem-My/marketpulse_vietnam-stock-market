@@ -1,0 +1,18 @@
+{
+  "AMY_first_trade.pdf": {
+    "method": "Text extracted from native page 4",
+    "issuer": "HOSE, republished by AMY",
+    "notice": "2216/TB-SGDHCM",
+    "listing_effective": "2026-11-09",
+    "first_trading_date": "2026-11-20",
+    "symbol": "AMY"
+  },
+  "DRH_suspension.pdf": {
+    "method": "Native pages 1 and 2 extracted as images and visually reviewed",
+    "decision": "762/QD-SGDHCM",
+    "signed": "2026-10-05",
+    "suspension_starts": "2026-10-12",
+    "symbol": "DRH",
+    "target_interval_chain_verified": false
+  }
+}

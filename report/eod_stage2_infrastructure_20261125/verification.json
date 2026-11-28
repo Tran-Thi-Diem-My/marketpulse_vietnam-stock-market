@@ -1,0 +1,70 @@
+{
+  "stage": "STAGE_2_AND_LINUX_COMPATIBILITY_INFRASTRUCTURE",
+  "branch_role": "Nhánh B – Infrastructure",
+  "verified_at": "2026-11-25T18:22:00+07:00",
+  "tasks": {
+    "TASK-04": {
+      "title": "Xây dựng Session Ledger",
+      "status": "PASS",
+      "module": "src/eod_sync/core.py::build_session_ledger",
+      "artifact": "data/eod_sync/session_ledger.json"
+    },
+    "TASK-05": {
+      "title": "Phát hiện toàn bộ phiên thiếu & Auto Backfill",
+      "status": "PASS",
+      "module": "src/eod_sync/core.py::build_update_plan, scripts/sync_daily_ohlcv.py::execute_sync"
+    },
+    "TASK-06": {
+      "title": "Hoàn thiện Trading Calendar",
+      "status": "PASS",
+      "module": "src/eod_sync/core.py::validate_calendar, calendar_day_status, expected_sessions_in_range",
+      "config": "configs/hose_collection_calendar.json",
+      "valid_from": "2025-11-14",
+      "valid_through": "2027-01-03",
+      "verified_closed_date_2026_11_24": "NON_TRADING_DAY"
+    },
+    "TASK-07": {
+      "title": "Tách logic xác định phiên và lịch kích hoạt",
+      "status": "PASS",
+      "module": "src/eod_sync/core.py::resolve_eod_timing",
+      "config": "configs/daily_ohlcv_sync.json"
+    },
+    "TASK-13": {
+      "title": "Chuẩn hóa đường dẫn và manifest (Windows - Linux)",
+      "status": "PASS",
+      "module": "src/eod_sync/core.py::posix_relpath, resolve_manifest_path, normalize_manifest_dict; src/eod_active.py; src/eod_preview.py; src/eod_sync/pipeline.py; src/eod_sync/recovery.py"
+    },
+    "TASK-14": {
+      "title": "Hoàn thiện dependencies",
+      "status": "PASS",
+      "files": [
+        "requirements.txt",
+        "requirements-eod-lock.txt"
+      ]
+    }
+  },
+  "acceptance_criteria": {
+    "AC-B01": "PASS",
+    "AC-B02": "PASS",
+    "AC-B03": "PASS",
+    "AC-B04": "PASS",
+    "AC-B05": "PASS",
+    "AC-B06": "PASS",
+    "AC-B07": "PASS",
+    "AC-B08": "PASS",
+    "AC-B09": "PASS",
+    "AC-L01": "PASS",
+    "AC-L02": "PASS",
+    "AC-L03": "PASS",
+    "AC-L04": "IMPLEMENTED_NOT_VERIFIED",
+    "AC-L05": "PASS",
+    "AC-L06": "PASS"
+  },
+  "test_suites": {
+    "python_unittest_count": 124,
+    "python_unittest_status": "PASS",
+    "dashboard_node_test_count": 25,
+    "dashboard_node_test_status": "PASS"
+  },
+  "protected_formulas_untouched": true
+}

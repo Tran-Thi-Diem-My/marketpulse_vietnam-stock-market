@@ -1,0 +1,37 @@
+﻿[
+    {
+        "utc":  "2026-11-23T03:00:37.8550293Z",
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "id":  507,
+        "record_id":  130853,
+        "message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Touchpad."
+    },
+    {
+        "utc":  "2026-11-23T03:00:37.8552045Z",
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "id":  566,
+        "record_id":  130854,
+        "message":  "The system session has transitioned from 4 to 6.\r\n\r\nReason InputPoUserPresent \r\n\r\nBootId: 443"
+    },
+    {
+        "utc":  "2026-11-23T03:00:44.4675294Z",
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "id":  105,
+        "record_id":  130855,
+        "message":  "Power source change."
+    },
+    {
+        "utc":  "2026-11-23T03:06:05.5953056Z",
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "id":  566,
+        "record_id":  130856,
+        "message":  "The system session has transitioned from 6 to 7.\r\n\r\nReason SessionUnlock \r\n\r\nBootId: 443"
+    },
+    {
+        "utc":  "2026-11-23T03:06:05.5959007Z",
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "id":  506,
+        "record_id":  130857,
+        "message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    }
+]

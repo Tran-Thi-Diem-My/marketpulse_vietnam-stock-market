@@ -1,0 +1,434 @@
+{
+  "benchmark_policy": "ALL_VNINDEX_HOSE_REFERENCE_V1",
+  "latest_confirmed_date": "2026-11-17",
+  "before_unclassified": 459,
+  "after_unclassified": 310,
+  "changed_labels": 149,
+  "other_boards_unchanged": true,
+  "all_index_rows": 250,
+  "original_no_rule_match": 175,
+  "original_no_rule_match_still_unchanged": true,
+  "original_no_match_patterns": [
+    {
+      "breadth_sign": "NEGATIVE",
+      "median_sign": "NEGATIVE",
+      "ew_sign": "NEGATIVE",
+      "sessions": 14
+    },
+    {
+      "breadth_sign": "NEGATIVE",
+      "median_sign": "NEGATIVE",
+      "ew_sign": "POSITIVE",
+      "sessions": 1
+    },
+    {
+      "breadth_sign": "NEGATIVE",
+      "median_sign": "ZERO",
+      "ew_sign": "NEGATIVE",
+      "sessions": 83
+    },
+    {
+      "breadth_sign": "NEGATIVE",
+      "median_sign": "ZERO",
+      "ew_sign": "POSITIVE",
+      "sessions": 14
+    },
+    {
+      "breadth_sign": "NEUTRAL",
+      "median_sign": "ZERO",
+      "ew_sign": "NEGATIVE",
+      "sessions": 7
+    },
+    {
+      "breadth_sign": "NEUTRAL",
+      "median_sign": "ZERO",
+      "ew_sign": "POSITIVE",
+      "sessions": 24
+    },
+    {
+      "breadth_sign": "POSITIVE",
+      "median_sign": "POSITIVE",
+      "ew_sign": "POSITIVE",
+      "sessions": 1
+    },
+    {
+      "breadth_sign": "POSITIVE",
+      "median_sign": "ZERO",
+      "ew_sign": "NEGATIVE",
+      "sessions": 2
+    },
+    {
+      "breadth_sign": "POSITIVE",
+      "median_sign": "ZERO",
+      "ew_sign": "POSITIVE",
+      "sessions": 29
+    }
+  ],
+  "no_match_blockers": {
+    "sell_fails_breadth_q25": 112,
+    "sell_fails_median_negative": 160,
+    "sell_fails_ew_negative": 69,
+    "quiet_fails_liquidity": 137
+  },
+  "independent_rolling_checks": 7000,
+  "causal_prefixes_checked": 4,
+  "missing_history_counts": {
+    "net_breadth_ma5": 16,
+    "liquidity_ma20_previous": 80,
+    "breadth_q25": 120,
+    "breadth_q75": 120,
+    "dispersion_q25": 120,
+    "dispersion_q75": 120,
+    "aar_q25": 120,
+    "aar_q75": 120
+  },
+  "sensitivity": [
+    {
+      "trial": "breadth_neutral_4",
+      "agreement_pct": 99.7,
+      "unclassified": 313,
+      "changed_labels": 3
+    },
+    {
+      "trial": "breadth_neutral_6",
+      "agreement_pct": 99.6,
+      "unclassified": 306,
+      "changed_labels": 4
+    },
+    {
+      "trial": "liquidity_075",
+      "agreement_pct": 99.1,
+      "unclassified": 319,
+      "changed_labels": 9
+    },
+    {
+      "trial": "liquidity_085",
+      "agreement_pct": 98.9,
+      "unclassified": 299,
+      "changed_labels": 11
+    },
+    {
+      "trial": "ew_neutral_008",
+      "agreement_pct": 99.7,
+      "unclassified": 307,
+      "changed_labels": 3
+    },
+    {
+      "trial": "ew_neutral_012",
+      "agreement_pct": 99.9,
+      "unclassified": 311,
+      "changed_labels": 1
+    },
+    {
+      "trial": "quantile_history_15",
+      "agreement_pct": 97.8,
+      "unclassified": 307,
+      "changed_labels": 22
+    },
+    {
+      "trial": "quantile_history_30",
+      "agreement_pct": 97.39999999999999,
+      "unclassified": 327,
+      "changed_labels": 26
+    },
+    {
+      "trial": "quantiles_0.2_0.8",
+      "agreement_pct": 98.0,
+      "unclassified": 328,
+      "changed_labels": 20
+    },
+    {
+      "trial": "quantiles_0.3_0.7",
+      "agreement_pct": 99.2,
+      "unclassified": 302,
+      "changed_labels": 8
+    }
+  ],
+  "temporal_before": [
+    {
+      "board": "ALL",
+      "switches": 38,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 2.0,
+      "p95_run_sessions": 22.300000000000004,
+      "max_run_sessions": 77
+    },
+    {
+      "board": "HNX",
+      "switches": 150,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 4.0,
+      "max_run_sessions": 18
+    },
+    {
+      "board": "HOSE",
+      "switches": 175,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 3.0,
+      "max_run_sessions": 5
+    },
+    {
+      "board": "UPCOM",
+      "switches": 124,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 5.799999999999997,
+      "max_run_sessions": 9
+    }
+  ],
+  "temporal_after": [
+    {
+      "board": "ALL",
+      "switches": 176,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 3.0,
+      "max_run_sessions": 5
+    },
+    {
+      "board": "HNX",
+      "switches": 150,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 4.0,
+      "max_run_sessions": 18
+    },
+    {
+      "board": "HOSE",
+      "switches": 175,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 3.0,
+      "max_run_sessions": 5
+    },
+    {
+      "board": "UPCOM",
+      "switches": 124,
+      "adjacent_pairs": 249,
+      "median_run_sessions": 1.0,
+      "p95_run_sessions": 5.799999999999997,
+      "max_run_sessions": 9
+    }
+  ],
+  "distribution_after": [
+    {
+      "board": "ALL",
+      "regime": "BROAD_RALLY",
+      "sessions": 21,
+      "pct": 8.4,
+      "version": "after"
+    },
+    {
+      "board": "ALL",
+      "regime": "BROAD_SELL_OFF",
+      "sessions": 31,
+      "pct": 12.4,
+      "version": "after"
+    },
+    {
+      "board": "ALL",
+      "regime": "CHOPPY",
+      "sessions": 8,
+      "pct": 3.2,
+      "version": "after"
+    },
+    {
+      "board": "ALL",
+      "regime": "NARROW_RALLY",
+      "sessions": 102,
+      "pct": 40.8,
+      "version": "after"
+    },
+    {
+      "board": "ALL",
+      "regime": "QUIET",
+      "sessions": 8,
+      "pct": 3.2,
+      "version": "after"
+    },
+    {
+      "board": "ALL",
+      "regime": "UNCLASSIFIED",
+      "sessions": 80,
+      "pct": 32.0,
+      "version": "after"
+    },
+    {
+      "board": "HNX",
+      "regime": "BROAD_RALLY",
+      "sessions": 10,
+      "pct": 4.0,
+      "version": "after"
+    },
+    {
+      "board": "HNX",
+      "regime": "BROAD_SELL_OFF",
+      "sessions": 17,
+      "pct": 6.800000000000001,
+      "version": "after"
+    },
+    {
+      "board": "HNX",
+      "regime": "CHOPPY",
+      "sessions": 6,
+      "pct": 2.4,
+      "version": "after"
+    },
+    {
+      "board": "HNX",
+      "regime": "NARROW_RALLY",
+      "sessions": 106,
+      "pct": 42.4,
+      "version": "after"
+    },
+    {
+      "board": "HNX",
+      "regime": "QUIET",
+      "sessions": 13,
+      "pct": 5.2,
+      "version": "after"
+    },
+    {
+      "board": "HNX",
+      "regime": "UNCLASSIFIED",
+      "sessions": 98,
+      "pct": 39.2,
+      "version": "after"
+    },
+    {
+      "board": "HOSE",
+      "regime": "BROAD_RALLY",
+      "sessions": 40,
+      "pct": 16.0,
+      "version": "after"
+    },
+    {
+      "board": "HOSE",
+      "regime": "BROAD_SELL_OFF",
+      "sessions": 56,
+      "pct": 22.400000000000002,
+      "version": "after"
+    },
+    {
+      "board": "HOSE",
+      "regime": "CHOPPY",
+      "sessions": 2,
+      "pct": 0.8,
+      "version": "after"
+    },
+    {
+      "board": "HOSE",
+      "regime": "NARROW_RALLY",
+      "sessions": 84,
+      "pct": 33.6,
+      "version": "after"
+    },
+    {
+      "board": "HOSE",
+      "regime": "QUIET",
+      "sessions": 6,
+      "pct": 2.4,
+      "version": "after"
+    },
+    {
+      "board": "HOSE",
+      "regime": "UNCLASSIFIED",
+      "sessions": 62,
+      "pct": 24.8,
+      "version": "after"
+    },
+    {
+      "board": "UPCOM",
+      "regime": "BROAD_RALLY",
+      "sessions": 10,
+      "pct": 4.0,
+      "version": "after"
+    },
+    {
+      "board": "UPCOM",
+      "regime": "BROAD_SELL_OFF",
+      "sessions": 3,
+      "pct": 1.2,
+      "version": "after"
+    },
+    {
+      "board": "UPCOM",
+      "regime": "CHOPPY",
+      "sessions": 12,
+      "pct": 4.8,
+      "version": "after"
+    },
+    {
+      "board": "UPCOM",
+      "regime": "NARROW_RALLY",
+      "sessions": 149,
+      "pct": 59.599999999999994,
+      "version": "after"
+    },
+    {
+      "board": "UPCOM",
+      "regime": "QUIET",
+      "sessions": 6,
+      "pct": 2.4,
+      "version": "after"
+    },
+    {
+      "board": "UPCOM",
+      "regime": "UNCLASSIFIED",
+      "sessions": 70,
+      "pct": 28.000000000000004,
+      "version": "after"
+    }
+  ],
+  "latest_states": [
+    {
+      "board": "ALL",
+      "tradingDate": "2026-11-17 00:00:00",
+      "regime": "QUIET",
+      "classification_reason": "PRIMARY_CONDITIONS_MET",
+      "contradicting_signals": "breadth_not_neutral;ew_not_neutral"
+    },
+    {
+      "board": "HNX",
+      "tradingDate": "2026-11-17 00:00:00",
+      "regime": "UNCLASSIFIED",
+      "classification_reason": "NO_RULE_MATCH",
+      "contradicting_signals": ""
+    },
+    {
+      "board": "HOSE",
+      "tradingDate": "2026-11-17 00:00:00",
+      "regime": "UNCLASSIFIED",
+      "classification_reason": "NO_RULE_MATCH",
+      "contradicting_signals": ""
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-11-17 00:00:00",
+      "regime": "NARROW_RALLY",
+      "classification_reason": "PRIMARY_CONDITIONS_MET",
+      "contradicting_signals": "ma5_positive;ad_line_rising_5"
+    }
+  ],
+  "thresholds_and_priority_changed": false,
+  "config": {
+    "history_window": 20,
+    "min_history": 20,
+    "low_quantile": 0.25,
+    "high_quantile": 0.75,
+    "min_coverage_pct": 95.0,
+    "min_valid_stocks": 2,
+    "neutral_breadth_pct": 5.0,
+    "neutral_ew_return_pct": 0.1,
+    "neutral_median_return_pct": 0.1,
+    "low_liquidity_ratio": 0.8,
+    "min_sign_changes_5": 2
+  },
+  "limitations": [
+    "No external ground-truth labels or out-of-sample predictive validation.",
+    "Quiet primary conditions do not require neutral direction; contradictory signals remain visible.",
+    "Legacy universe coverage and invalid historical BNW candle are not fixed by a benchmark-only migration."
+  ]
+}

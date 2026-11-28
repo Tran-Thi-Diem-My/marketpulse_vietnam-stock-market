@@ -1,0 +1,16 @@
+{
+  "policy_version": "EOD_QUALITY_1C_V1",
+  "approval_reference": "policy_decision.txt",
+  "sha256": "265564ab797f61f001491b1a5ad6e53dd6d84dee159300a2113e3b543e1de648",
+  "approved": [
+    "evidence_classification",
+    "coverage_sidecar",
+    "bounded_fallback_research",
+    "whole_day_quarantine_research",
+    "scoped_gate_research",
+    "separate_verified_provisional_research_layers"
+  ],
+  "production_publication_approved": false,
+  "production_quarantine_approved": false,
+  "new_indicator_denominator_approved": false
+}

@@ -1,0 +1,31 @@
+{
+  "session_date": "2026-11-20",
+  "checked_at": "2026-11-20T16:21:46.563082+07:00",
+  "state": "CLOSED",
+  "scope": "PILOT_20_STOCKS_ONLY",
+  "N": 20,
+  "status": "PARTIAL",
+  "checks": {
+    "snapshot_invariant": true,
+    "same_session_references": true,
+    "schema_clean": true,
+    "units_verified": true,
+    "all_prices_observed": true,
+    "exact_current_topics": null,
+    "checkpoint_fresh": null,
+    "volume_and_engine_alerts_resolved": false
+  },
+  "trade_count": 129526,
+  "unknown_count": 0,
+  "checkpoint_age_seconds": 4604.145919,
+  "volume_alert_count": 20,
+  "reconnect_attempts": 2,
+  "not_measured_here": [
+    "source event completeness",
+    "independent price reconciliation",
+    "live p95 lag",
+    "CPU/RSS/disk",
+    "exact subscription identities"
+  ],
+  "note": "Closed sessions do not fail freshness/current-topic checks. PASS_CHECKPOINT_ONLY is not activation approval."
+}

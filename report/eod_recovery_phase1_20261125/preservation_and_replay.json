@@ -1,0 +1,209 @@
+{
+  "active_pointer_unchanged": true,
+  "source_files": {
+    "checked": 246,
+    "changed": [
+      "src/eod_sync/collect.py"
+    ],
+    "status": "PASS"
+  },
+  "active_release": {
+    "checked": 94,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "original_raw": {
+    "entries": 3061,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "first_recovery_raw": {
+    "entries": 5650,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "final_recovery_raw": {
+    "entries": 6100,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "historical_prefix": {
+    "market_ohlcv_full.csv": {
+      "status": "PASS",
+      "historical_rows": 229914,
+      "columns_checked": [
+        "board",
+        "symbol",
+        "tradingDate",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "value",
+        "board_source"
+      ],
+      "mismatches": []
+    },
+    "securities_summary_full.csv": {
+      "status": "PASS",
+      "historical_rows": 229914,
+      "columns_checked": [
+        "board",
+        "symbol",
+        "tradingDate",
+        "priceChange",
+        "priceChangePercentage",
+        "close",
+        "totalMatch",
+        "totalMatchValue",
+        "board_source"
+      ],
+      "mismatches": []
+    },
+    "market_stock_daily.csv": {
+      "status": "PASS",
+      "historical_rows": 229914,
+      "columns_checked": [
+        "board",
+        "symbol",
+        "tradingDate",
+        "close",
+        "priceChange",
+        "priceChangePercentage",
+        "totalMatchValue",
+        "refPrice",
+        "reference_return_pct",
+        "close_reference_return_pct",
+        "close_to_close_return_pct",
+        "return_difference",
+        "close_reference_difference",
+        "close_to_close_difference",
+        "reference_source",
+        "return_validation_status",
+        "return_pct",
+        "return_source",
+        "direction"
+      ],
+      "mismatches": []
+    },
+    "market_indicators_daily.csv": {
+      "status": "PASS",
+      "historical_rows": 1000,
+      "columns_checked": [
+        "board",
+        "tradingDate",
+        "n_total",
+        "n_valid",
+        "n_up",
+        "n_down",
+        "n_flat",
+        "net_advance",
+        "net_breadth_pct",
+        "median_return_pct",
+        "ew_return_pct",
+        "ad_ratio",
+        "avg_absolute_return_pct",
+        "return_dispersion_pct",
+        "up_value",
+        "down_value",
+        "flat_value",
+        "up_down_value_ratio",
+        "net_trading_value_share",
+        "coverage_pct",
+        "value_coverage_pct",
+        "net_breadth_ma5",
+        "ad_line"
+      ],
+      "mismatches": []
+    },
+    "market_regimes_daily.csv": {
+      "status": "PASS",
+      "historical_rows": 1000,
+      "columns_checked": [
+        "board",
+        "tradingDate",
+        "n_total",
+        "n_valid",
+        "n_up",
+        "n_down",
+        "n_flat",
+        "net_advance",
+        "net_breadth_pct",
+        "median_return_pct",
+        "ew_return_pct",
+        "ad_ratio",
+        "avg_absolute_return_pct",
+        "return_dispersion_pct",
+        "up_value",
+        "down_value",
+        "flat_value",
+        "up_down_value_ratio",
+        "net_trading_value_share",
+        "coverage_pct",
+        "value_coverage_pct",
+        "net_breadth_ma5",
+        "ad_line",
+        "total_trading_value",
+        "index_return_pct",
+        "index_symbol",
+        "benchmark_board",
+        "benchmark_scope",
+        "indicator_scope",
+        "liquidity_ma20_previous",
+        "liquidity_ratio_20",
+        "ad_line_change_5",
+        "breadth_sign_changes_5",
+        "breadth_q25",
+        "breadth_q75",
+        "breadth_history_count",
+        "dispersion_q25",
+        "dispersion_q75",
+        "dispersion_history_count",
+        "aar_q25",
+        "aar_q75",
+        "aar_history_count",
+        "index_ew_gap_pct",
+        "regime",
+        "classification_reason",
+        "quality_pass",
+        "missing_core_features",
+        "unevaluable_rules",
+        "matched_rules",
+        "supporting_signals",
+        "contradicting_signals",
+        "not_supporting_signals",
+        "unavailable_confirmation_signals",
+        "confirmation_support_count",
+        "confirmation_evaluable_count",
+        "temporal_supporting_signals",
+        "choppy_temporal_confirmed",
+        "index_data_status",
+        "candidate_narrow_rally",
+        "candidate_broad_rally",
+        "candidate_broad_sell_off",
+        "candidate_choppy",
+        "candidate_quiet"
+      ],
+      "mismatches": []
+    },
+    "market_index_returns.csv": {
+      "status": "PASS",
+      "historical_rows": 750,
+      "columns_checked": [
+        "board",
+        "tradingDate",
+        "index_symbol",
+        "index_return_pct",
+        "index_points"
+      ],
+      "mismatches": []
+    }
+  },
+  "financial_formula_hashes": {
+    "src/market_indicators.py": "6a9d1ef88ad83f5ab91b011c205454873ce24e1839203a4fba393de0a3b96429",
+    "src/market_regime_classifier.py": "a52e469d66b56aa6601c477e2ba56fb6c214e7e0b8774bdff34863675dd22753"
+  },
+  "regime_config_sha256": "d97976282957090f01789e64d96fa48ea6d0a1cbf477a98bf76c79cadf8e57be",
+  "status": "PASS"
+}

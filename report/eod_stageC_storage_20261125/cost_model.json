@@ -1,0 +1,66 @@
+{
+  "provider": "AWS S3 Standard",
+  "region": "us-east-1",
+  "currency": "USD",
+  "baseline_unique_bytes": 553558668,
+  "baseline_gib": 0.5155416838824749,
+  "unique_objects": 4941,
+  "rates": {
+    "storage_gib_month": 0.023,
+    "put_request": 5e-06,
+    "get_request": 4e-07,
+    "outbound_gib": 0.09
+  },
+  "scenarios": [
+    {
+      "publications_month": 22,
+      "clean_bootstrap_restores_month": 90,
+      "payload_equivalent_reads": 182,
+      "monthly_new_snapshot_upper_gib": 11.341917045414448,
+      "end_first_month_retained_gib": 11.857458729296923,
+      "average_storage_usd": 0.1423,
+      "put_usd": 0.5682,
+      "get_usd": 0.3597,
+      "egress_usd": 8.4446,
+      "estimated_total_usd": 9.51
+    },
+    {
+      "publications_month": 44,
+      "clean_bootstrap_restores_month": 90,
+      "payload_equivalent_reads": 270,
+      "monthly_new_snapshot_upper_gib": 22.683834090828896,
+      "end_first_month_retained_gib": 23.19937577471137,
+      "average_storage_usd": 0.2727,
+      "put_usd": 1.1117,
+      "get_usd": 0.5336,
+      "egress_usd": 12.5277,
+      "estimated_total_usd": 14.45
+    },
+    {
+      "publications_month": 90,
+      "clean_bootstrap_restores_month": 90,
+      "payload_equivalent_reads": 454,
+      "monthly_new_snapshot_upper_gib": 46.39875154942274,
+      "end_first_month_retained_gib": 46.914293233305216,
+      "average_storage_usd": 0.5454,
+      "put_usd": 2.2482,
+      "get_usd": 0.8973,
+      "egress_usd": 21.065,
+      "estimated_total_usd": 24.76
+    }
+  ],
+  "assumptions": [
+    "First month; retain every release; all unique blobs change each publication",
+    "90 complete cold restores monthly, four full-payload-equivalent GET verification passes per publication plus four initial",
+    "Conservative internet egress charged for every read; no free-tier/credit assumed",
+    "Small JSON manifests and health requests excluded; payload/request rounding is approximate",
+    "No Actions/SSI/taxes/KMS/replication/transfer acceleration costs included",
+    "Subsequent months add retained snapshots; dedup is file-level, not append-level"
+  ],
+  "suggested_monthly_cost_alert_usd": 30,
+  "alert_is_hard_spend_cap": false,
+  "sources": [
+    "provider_pricing_reference.json",
+    "provider_transfer_pricing.json"
+  ]
+}

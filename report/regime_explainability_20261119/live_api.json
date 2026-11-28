@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "port": 3000,
+  "exact_session": "2026-11-17",
+  "regime": "QUIET",
+  "rules": "PASS",
+  "direction": "DOWN",
+  "contradictions": 2,
+  "independentEconomicValidation": "NOT_AVAILABLE",
+  "caseCount": 6,
+  "publishedSessionsVerified": 1000,
+  "release": "data\\eod_sync\\releases\\all_vnindex_confirmed_ea470857f4",
+  "regimeSha256": "042ea318ff65314eec3a5bde583b34bfec3ed4f5fbe552aa60acdf92fc4071f2"
+}

@@ -13,7 +13,7 @@ export function DataContext({ overview }: { overview: MarketOverviewPayload }) {
     <div className="rounded-xl border border-[#EAE0D5] bg-white p-3 text-xs text-[#6B5653] leading-relaxed">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
         <span className="inline-flex items-center rounded bg-[#9E1A1E]/10 px-2 py-0.5 text-[11px] font-bold text-[#9E1A1E]">
-          Historical Analytics · Kênh Lịch sử Đã công bố ({meta.confirmedHistoricalThrough || meta.tradingDate})
+          {meta.isPreview ? `Preview Analytics · Chưa xác nhận (${meta.tradingDate})` : `Historical Analytics · Kênh Lịch sử Đã công bố (${meta.confirmedHistoricalThrough || meta.tradingDate})`}
         </span>
         {meta.releaseId && <span className="font-mono text-[11px] text-[#6B5653]">Release: {meta.releaseId}</span>}
       </div>

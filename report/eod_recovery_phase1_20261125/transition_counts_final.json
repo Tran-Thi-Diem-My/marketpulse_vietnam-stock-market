@@ -1,0 +1,22 @@
+[
+  {
+    "result_before": "EMPTY_UNRESOLVED",
+    "result_after": "EMPTY_UNRESOLVED",
+    "count": 3248
+  },
+  {
+    "result_before": "EMPTY_UNRESOLVED",
+    "result_after": "VALID",
+    "count": 352
+  },
+  {
+    "result_before": "UNPAIRED_OR_CONFLICTING",
+    "result_after": "VALID",
+    "count": 24
+  },
+  {
+    "result_before": "VALID",
+    "result_after": "VALID",
+    "count": 3967
+  }
+]

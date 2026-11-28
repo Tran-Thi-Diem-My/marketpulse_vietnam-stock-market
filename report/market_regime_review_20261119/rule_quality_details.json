@@ -1,0 +1,26 @@
+{
+  "original_no_match_median_zero": 159,
+  "original_no_match_index_positive": 1,
+  "original_no_match_all_primary_inputs_finite": 170,
+  "original_no_match_flat_share_quantiles": {
+    "0.25": 18.226056566217654,
+    "0.5": 26.912928759894463,
+    "0.75": 30.490641711229948
+  },
+  "multiple_primary_matches": 98,
+  "classified_with_contradictions": {
+    "BROAD_RALLY": 45,
+    "BROAD_SELL_OFF": 9,
+    "CHOPPY": 1,
+    "NARROW_RALLY": 259,
+    "QUIET": 32
+  },
+  "classified_counts": {
+    "BROAD_RALLY": 81,
+    "BROAD_SELL_OFF": 107,
+    "CHOPPY": 28,
+    "NARROW_RALLY": 441,
+    "QUIET": 33
+  },
+  "priority_change_resolves_zero_match_cases": false
+}

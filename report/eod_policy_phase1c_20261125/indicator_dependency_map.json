@@ -1,0 +1,169 @@
+{
+  "net_breadth_pct": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "A+D+unchanged with finite return, not catalog size",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "median_return_pct": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Finite return observations in existing indicator engine; sidecar expected/eligible denominators stay separate",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "ew_return_pct": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Finite return observations in existing indicator engine; sidecar expected/eligible denominators stay separate",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "ad_ratio": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Decliners D; A/D undefined for D=0, not coerced to zero",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "avg_absolute_return_pct": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Finite return observations in existing indicator engine; sidecar expected/eligible denominators stay separate",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "return_dispersion_pct": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Finite return observations in existing indicator engine; sidecar expected/eligible denominators stay separate",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "up_down_value_ratio": {
+    "required_fields": [
+      "return_pct",
+      "direction",
+      "totalMatchValue"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Valid return AND finite nonnegative matched value in documented Summary basis",
+    "denominator_definition": "Down matched value, finite and positive; all observed return-value pairs complete",
+    "historical_dependency": "Current session",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "net_breadth_ma5": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Finite return observations in existing indicator engine; sidecar expected/eligible denominators stay separate",
+    "historical_dependency": "Current plus four preceding expected sessions; no compression of missing sessions",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "VERIFIED only after complete evidence and scoped readiness; otherwise observed single-day results may be PROVISIONAL"
+  },
+  "ad_line": {
+    "required_fields": [
+      "return_pct",
+      "direction"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "Finite return observations in existing indicator engine; sidecar expected/eligible denominators stay separate",
+    "historical_dependency": "Entire chain from declared origin, all prior net advances",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "BLOCKED until cumulative origin and every dependency session verified"
+  },
+  "market_regime": {
+    "required_fields": [
+      "net_breadth_pct",
+      "median_return_pct",
+      "ew_return_pct",
+      "ad_ratio",
+      "avg_absolute_return_pct",
+      "return_dispersion_pct",
+      "up_value",
+      "down_value",
+      "net_breadth_ma5",
+      "ad_line",
+      "index_return_pct",
+      "liquidity_ma20_previous",
+      "breadth_q25",
+      "breadth_q75",
+      "dispersion_q25",
+      "dispersion_q75",
+      "aar_q25",
+      "aar_q75"
+    ],
+    "optional_fields": [
+      "close (diagnostic only)"
+    ],
+    "valid_observation_criteria": "Finite official-method return and direction; no unresolved invalid stock-day exemption",
+    "denominator_definition": "No new denominator; inherited feature quality plus benchmark scope",
+    "historical_dependency": "MA5, whole A/D origin, previous 20-session liquidity MA, lagged configured quantile window and minimum count; actual expected calendar",
+    "missingness_impact": "Observed subset can bias signs, distribution and ratio; no return imputation",
+    "quarantine_impact": "Whole-day quarantine removes observation from analytical copy, never from expected ledger",
+    "publication_eligibility": "No official label unless required features, three-board ALL readiness, benchmark and historical dependencies verified"
+  }
+}

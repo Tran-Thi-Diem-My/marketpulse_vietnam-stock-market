@@ -3,10 +3,79 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 import hashlib
+import re
 from pathlib import Path
 import pandas as pd
 from src.eod_history import normalize_dates, response_records
 from src.eod_sync.core import BOARDS, KEYS, atomic_json, normalize
+
+
+def resolve_instrument_types(
+    catalog: pd.DataFrame,
+    master: pd.DataFrame,
+    old_universe: pd.DataFrame,
+    reference_catalog: pd.DataFrame | None = None,
+) -> tuple[set[str], set[str], list[str], dict[str, dict]]:
+    """Deterministic 4-tier instrument classifier preventing false UNKNOWN_INSTRUMENT_TYPES when SSI omits stockType."""
+    type_map: dict[str, tuple[str, str]] = {}
+    if reference_catalog is not None and 'stockType' in reference_catalog:
+        for r in reference_catalog.dropna(subset=['symbol', 'stockType']).itertuples(index=False):
+            sym = str(r.symbol).strip()
+            st = str(r.stockType).strip()
+            if sym and st and st != 'nan':
+                type_map[sym] = (st, 'REFERENCE_SECURITIES_CATALOG')
+    if 'stockType' in catalog:
+        for r in catalog.dropna(subset=['symbol', 'stockType']).itertuples(index=False):
+            sym = str(r.symbol).strip()
+            st = str(r.stockType).strip()
+            if sym and st and st != 'nan':
+                type_map[sym] = (st, 'CURRENT_RUN_CATALOG_STOCKTYPE')
+    if 'symbol' in old_universe:
+        for sym_raw in old_universe['symbol'].dropna().unique():
+            sym = str(sym_raw).strip()
+            if sym:
+                type_map.setdefault(sym, ('Stock', 'CONFIRMED_STOCK_UNIVERSE'))
+
+    for df, src_label in ((reference_catalog, 'REFERENCE_CATALOG_METADATA'), (catalog, 'CURRENT_CATALOG_METADATA')):
+        if df is None:
+            continue
+        for r in df.itertuples(index=False):
+            sym = str(getattr(r, 'symbol', '') or '').strip()
+            if not sym or sym in type_map:
+                continue
+            icb = str(getattr(r, 'icbCode', '') or '').strip()
+            cw = str(getattr(r, 'cwUnderlyingSymbol', '') or '').strip()
+            name_vi = str(getattr(r, 'symbolNameVi', '') or '').strip()
+            if cw and cw != 'nan':
+                type_map[sym] = ('CW Product', src_label)
+            elif icb == '8985' or name_vi.startswith(('Quỹ ETF', 'Quỹ đầu tư', 'Quỹ Đầu tư')):
+                type_map[sym] = ('ETF Product', src_label)
+            elif re.match(r'^[A-Z0-9]{3}$', sym) and icb and icb not in ('nan', '8985') and name_vi and name_vi != 'nan':
+                type_map[sym] = ('Stock', src_label)
+
+    resolutions: dict[str, dict] = {}
+    unresolved: list[str] = []
+    master_symbols = sorted(set(master['symbol'].dropna().astype(str).str.strip())) if 'symbol' in master else []
+    for sym in master_symbols:
+        if sym in type_map:
+            st, src = type_map[sym]
+            resolutions[sym] = {'stockType': st, 'resolution_source': src}
+        elif re.match(r'^(FUE[A-Z0-9]{5}|E1VF[A-Z0-9]{4})$', sym):
+            resolutions[sym] = {'stockType': 'ETF Product', 'resolution_source': 'VSD_ETF_TICKER_GRAMMAR'}
+        elif re.match(r'^C[A-Z0-9]{3}[0-9]{4}$', sym):
+            resolutions[sym] = {'stockType': 'CW Product', 'resolution_source': 'HOSE_CW_TICKER_GRAMMAR'}
+        elif re.match(r'^[A-Z0-9]{3,4}1[0-9]{4,5}$', sym):
+            resolutions[sym] = {'stockType': 'Bond', 'resolution_source': 'EXCHANGE_CORPORATE_BOND_GRAMMAR'}
+        else:
+            unresolved.append(sym)
+
+    known_stocks = {sym for sym, info in type_map.items() if info[0] == 'Stock'} | {
+        sym for sym, info in resolutions.items() if info['stockType'] == 'Stock'
+    }
+    nonstocks = {sym for sym, info in type_map.items() if info[0] != 'Stock'} | {
+        sym for sym, info in resolutions.items() if info['stockType'] != 'Stock'
+    }
+    return known_stocks, nonstocks, unresolved, resolutions
 
 
 def collect(client, root: Path, run: Path, start: str, end: str, workers: int = 4) -> list[dict]:
@@ -24,8 +93,9 @@ def collect(client, root: Path, run: Path, start: str, end: str, workers: int = 
         catalogs.append(frame)
     catalog = pd.concat(catalogs, ignore_index=True)
     catalog.to_csv(raw / 'catalog.csv', index=False, encoding='utf-8-sig')
-    known = set(catalog.loc[catalog.stockType.eq('Stock'), 'symbol']) | set(old_universe.symbol)
-    nonstocks = set(catalog.loc[catalog.stockType.notna() & ~catalog.stockType.eq('Stock'), 'symbol'])
+    ref_cat_path = root / 'data/raw/securities_universe.csv'
+    ref_catalog = pd.read_csv(ref_cat_path, dtype=str) if ref_cat_path.is_file() else None
+    known, nonstocks, unresolved_initial, _ = resolve_instrument_types(catalog, pd.DataFrame(), old_universe, ref_catalog)
     dates = {'from': start.replace('-', '/'), 'to': end.replace('-', '/')}
     master = normalize_dates(pd.DataFrame(client.pages('/api/v3/data/masterdata', dates, raw / 'master', 'master')))
     if 'exchange' in master and 'board' not in master:
@@ -33,7 +103,7 @@ def collect(client, root: Path, run: Path, start: str, end: str, workers: int = 
     master = master[master.board.isin(BOARDS)].copy()  # SSI also returns derivative/bond boards.
     master = normalize(master, ['refPrice', 'ceiling', 'floor'])
     master.to_csv(raw / 'masterdata.csv', index=False, encoding='utf-8-sig')
-    unresolved = sorted(set(master.symbol) - known - nonstocks)
+    known, nonstocks, unresolved, instrument_resolutions = resolve_instrument_types(catalog, master, old_universe, ref_catalog)
     universe = master[master.symbol.isin(known)][KEYS].drop_duplicates().copy()
     if universe.duplicated(['symbol', 'tradingDate']).any():
         raise ValueError('Ambiguous same-day stock board membership')

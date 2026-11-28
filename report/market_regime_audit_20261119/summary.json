@@ -1,0 +1,113 @@
+{
+  "source": "data\\processed",
+  "end_date": "2026-11-17",
+  "scope_sessions": 1000,
+  "stored_labels_reproduced": 1000,
+  "unclassified": 459,
+  "complete_eight": 449,
+  "complete_nine": 449,
+  "missing_eight_by_field": {
+    "net_breadth_pct": 0,
+    "net_breadth_ma5": 10,
+    "ad_ratio": 0,
+    "ad_line": 0,
+    "median_return_pct": 0,
+    "ew_return_pct": 0,
+    "avg_absolute_return_pct": 0,
+    "up_down_value_ratio": 0
+  },
+  "reasons": [
+    {
+      "board": "ALL",
+      "classification_reason": "EARLIER_RULE_NOT_EVALUABLE",
+      "count": 65
+    },
+    {
+      "board": "ALL",
+      "classification_reason": "INSUFFICIENT_FEATURES_OR_HISTORY",
+      "count": 164
+    },
+    {
+      "board": "HNX",
+      "classification_reason": "DATA_QUALITY",
+      "count": 1
+    },
+    {
+      "board": "HNX",
+      "classification_reason": "INSUFFICIENT_FEATURES_OR_HISTORY",
+      "count": 24
+    },
+    {
+      "board": "HNX",
+      "classification_reason": "NO_RULE_MATCH",
+      "count": 73
+    },
+    {
+      "board": "HOSE",
+      "classification_reason": "INSUFFICIENT_FEATURES_OR_HISTORY",
+      "count": 10
+    },
+    {
+      "board": "HOSE",
+      "classification_reason": "NO_RULE_MATCH",
+      "count": 52
+    },
+    {
+      "board": "UPCOM",
+      "classification_reason": "DATA_QUALITY",
+      "count": 1
+    },
+    {
+      "board": "UPCOM",
+      "classification_reason": "INSUFFICIENT_FEATURES_OR_HISTORY",
+      "count": 19
+    },
+    {
+      "board": "UPCOM",
+      "classification_reason": "NO_RULE_MATCH",
+      "count": 50
+    }
+  ],
+  "no_rule_match_complete_eight": 175,
+  "data_quality_rows": [
+    {
+      "board": "HNX",
+      "tradingDate": "2026-06-23",
+      "coverage_pct": 94.73684210526315,
+      "n_valid": 180.0
+    },
+    {
+      "board": "UPCOM",
+      "tradingDate": "2026-07-02",
+      "coverage_pct": 88.2183908045977,
+      "n_valid": 307.0
+    }
+  ],
+  "missing_index_by_board": {
+    "ALL": 250,
+    "HNX": 0,
+    "HOSE": 0,
+    "UPCOM": 0
+  },
+  "all_diagnostic_changed_labels": 149,
+  "all_diagnostic_remaining_unclassified": 80,
+  "latest_all_diagnostic": {
+    "tradingDate": "2026-11-17",
+    "stored_regime": "UNCLASSIFIED",
+    "stored_reason": "EARLIER_RULE_NOT_EVALUABLE",
+    "vnindex_return_pct": -0.59,
+    "diagnostic_regime": "QUIET",
+    "diagnostic_reason": "PRIMARY_CONDITIONS_MET",
+    "contradicting_signals": "breadth_not_neutral;ew_not_neutral"
+  },
+  "protected_sha256": {
+    "data\\processed\\market_regimes_daily.csv": "f05efa4098138c87e86f0b560e8846b52afd4d44de6b0a66571c146f4a73345d",
+    "data\\processed\\market_regime_features.csv": "e75f6f08a4b235839710382bd1adb3bb3e140eb212e1a1464cf628338e623e26",
+    "data\\processed\\market_indicators_daily.csv": "e3bdf82bb098f09b0c975129aba20484f494316db2e49a3086dea4ac381e9835",
+    "data\\processed\\market_index_returns.csv": "9145139b1c8e65c7b037675c831bd6c868d15fb9e1961523a6f34a18d4ae5095",
+    "src\\market_regime_classifier.py": "c781c183243bfaf4c9e961759f9757678379e1e4583c283f04fa17cf4360ec28",
+    "configs\\market_regime.json": "d97976282957090f01789e64d96fa48ea6d0a1cbf477a98bf76c79cadf8e57be"
+  },
+  "source_files_unchanged": true,
+  "note": "Diagnostic ALL VN-Index classification is not published. Rules, original CSVs and active pointer are not changed."
+}

@@ -16,8 +16,9 @@ import { DataContext } from './components/DataContext';
 import { MethodologyView } from './components/views/MethodologyView';
 import { StockTechnicalView } from './components/views/StockTechnicalView';
 import { EodSyncStatus } from './components/EodSyncStatus';
-import { EodPreviewNotice } from './components/EodPreviewNotice';
 import { ProvisionalAnalyticsPanel } from './components/ProvisionalAnalyticsPanel';
+import { AnalyticsChannelTabs, type AnalyticsChannel } from './components/AnalyticsChannelTabs';
+import { Menu, RefreshCw } from 'lucide-react';
 const RegimeExplainabilityView=lazy(()=>import('./components/views/RegimeExplainabilityView').then(module=>({default:module.RegimeExplainabilityView})));
 import type { NavSectionId, StockQuoteItem } from './types/market';
 
@@ -28,7 +29,12 @@ export default function App() {
   const [mode, setMode] = useState<'eod' | 'intraday'>('eod');
   const [board, setBoard] = useState('HOSE');
   const [date, setDate] = useState('');
-  const [preview, setPreview] = useState(false);
+  const [analyticsChannel, setAnalyticsChannel] = useState<AnalyticsChannel>('verified');
+  const [provisionalBoard, setProvisionalBoard] = useState('HOSE');
+  const [provisionalDate, setProvisionalDate] = useState('');
+  const [provisionalRefresh, setProvisionalRefresh] = useState(0);
+  const supportsAnalyticsChannels = mode === 'eod' && ['overview', 'analysis', 'stocks', 'sectors'].includes(activeSection);
+  const showingProvisional = supportsAnalyticsChannels && analyticsChannel === 'provisional';
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [selectedStock, setSelectedStock] = useState<StockQuoteItem | null>(null);
   const [technicalSelection, setTechnicalSelection] = useState({ board: 'HOSE', symbol: 'FPT' });
@@ -53,10 +59,10 @@ export default function App() {
     submitSnapshot,
     clearSnapshot,
     error,
-  } = useMarketData(mode === 'eod' && activeSection !== 'news' && activeSection !== 'technical', board, date, preview);
-  const news = useNewsData(mode === 'eod' && activeSection !== 'technical');
+  } = useMarketData(mode === 'eod' && !showingProvisional && activeSection !== 'news' && activeSection !== 'technical', board, date);
+  const news = useNewsData(mode === 'eod' && !showingProvisional && activeSection !== 'technical');
   const overviewWithNews = { ...overview, news: news.items };
-  const navigate = (section: NavSectionId) => { setMode('eod'); setActiveSection(section); setSelectedStock(null); if(section==='explainability'){setPreview(false);setDate('');} };
+  const navigate = (section: NavSectionId) => { setMode('eod'); setActiveSection(section); setAnalyticsChannel('verified'); setSelectedStock(null); if(section==='explainability'){setDate('');} };
 
   useEffect(() => {
     try {
@@ -106,13 +112,26 @@ export default function App() {
       <main className="flex-1 min-w-0 px-4 py-4 sm:px-6 sm:py-5 lg:px-7 lg:py-6 max-w-[1600px] mx-auto">
         <div className="flex flex-wrap items-center gap-3 mb-4">
           <div className="flex rounded-xl border border-[#EAE0D5] bg-white p-1">{(['eod', 'intraday'] as const).map(value => <button key={value} type="button" onClick={() => { setMode(value); setSelectedStock(null); }} className={`rounded-lg px-4 py-2 text-sm font-bold ${mode === value ? 'bg-[#9E1A1E] text-white' : 'text-[#6B5653]'}`}>{value === 'eod' ? 'EOD — Lịch sử theo phiên' : 'Intraday — SSI WebSocket'}</button>)}</div>
-          {mode === 'eod' && activeSection !== 'news' && activeSection !== 'explainability' && <label className="text-sm">Dữ liệu <select aria-label="Nguồn dữ liệu EOD" value={preview ? 'preview' : 'confirmed'} onChange={event => { setPreview(event.target.value === 'preview'); setDate(''); setSelectedStock(null); }} className="ml-2 rounded-lg border bg-white p-2"><option value="confirmed">Đã xác nhận</option><option value="preview">Xem trước 18–19/11 · Chưa xác nhận</option></select></label>}
-          {mode === 'eod' && activeSection !== 'news' && activeSection !== 'technical' && <><label className="text-sm">Phạm vi <select aria-label="Phạm vi EOD" value={board} onChange={e => { setBoard(e.target.value); setSelectedStock(null); }} className="border rounded-lg p-2 ml-2 bg-white">{['HOSE', 'HNX', 'UPCOM', 'ALL'].map(b => <option key={b}>{b}</option>)}</select></label>
+          {mode === 'eod' && !showingProvisional && activeSection !== 'news' && activeSection !== 'technical' && <><label className="text-sm">Phạm vi <select aria-label="Phạm vi EOD" value={board} onChange={e => { setBoard(e.target.value); setSelectedStock(null); }} className="border rounded-lg p-2 ml-2 bg-white">{['HOSE', 'HNX', 'UPCOM', 'ALL'].map(b => <option key={b}>{b}</option>)}</select></label>
             <label className="text-sm">Phiên <select aria-label="Phiên EOD" value={date} onChange={e => { setDate(e.target.value); setSelectedStock(null); }} className="border rounded-lg p-2 ml-2 bg-white"><option value="">Mới nhất</option>{overview.metadata?.availableDates.slice().reverse().map(d => <option key={d}>{d}</option>)}</select></label></>}
         </div>
         {mode === 'intraday' ? <IntradayView /> : <>
-        <EodSyncStatus preview={preview} />
-        {preview && activeSection !== 'news' && <EodPreviewNotice metadata={activeSection === 'technical' ? undefined : overview.metadata} />}
+        {supportsAnalyticsChannels && <AnalyticsChannelTabs value={analyticsChannel} onChange={channel => { setAnalyticsChannel(channel); setSelectedStock(null); }} />}
+        {showingProvisional && <div id="analytics-panel-verified" role="tabpanel" aria-labelledby="analytics-tab-verified" hidden />}
+        {supportsAnalyticsChannels && !showingProvisional && <div id="analytics-panel-provisional" role="tabpanel" aria-labelledby="analytics-tab-provisional" hidden />}
+        {showingProvisional ? (
+          <div id="analytics-panel-provisional" role="tabpanel" aria-labelledby="analytics-tab-provisional">
+            <header className="mb-5 flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <button type="button" aria-label="Mở menu điều hướng" onClick={() => setMobileNavOpen(true)} className="rounded-xl border border-[#EAE0D5] bg-white p-2 text-[#7F1D1D] lg:hidden"><Menu className="h-5 w-5" /></button>
+                <div><h1 className="text-xl font-extrabold text-[#7F1D1D] sm:text-2xl">Phân tích thị trường sơ bộ</h1><p className="mt-1 text-xs text-[#6B5653]">Kênh Provisional · Tập quan sát hợp lệ</p></div>
+              </div>
+              <button type="button" aria-label="Làm mới dữ liệu Provisional" onClick={() => setProvisionalRefresh(v => v + 1)} className="shrink-0 rounded-full border border-[#EAE0D5] bg-white p-3 text-[#9E1A1E]"><RefreshCw className="h-4 w-4" /></button>
+            </header>
+            <ProvisionalAnalyticsPanel board={provisionalBoard} onBoardChange={setProvisionalBoard} selectedDate={provisionalDate} onDateChange={setProvisionalDate} refreshTrigger={provisionalRefresh} />
+          </div>
+        ) : <div id="analytics-panel-verified" role={supportsAnalyticsChannels ? 'tabpanel' : undefined} aria-labelledby={supportsAnalyticsChannels ? 'analytics-tab-verified' : undefined}>
+        <EodSyncStatus />
         <HeaderBar
           activeSection={activeSection}
           overview={activeSection === 'news' ? { ...overviewWithNews, lastUpdated: news.metadata?.lastCollectedAt ? newsTime(news.metadata.lastCollectedAt) : null, sessionStatus: `RSS · ${news.metadata?.newsDate || '—'}` } : overviewWithNews}
@@ -127,10 +146,6 @@ export default function App() {
         {error && activeSection !== 'news' && activeSection !== 'technical' && <p role="alert" className="text-red-700 p-3">{error}</p>}
         {!isLoading && activeSection !== 'methodology' && activeSection !== 'news' && activeSection !== 'technical' && activeSection !== 'explainability' && (
           <>
-            <ProvisionalAnalyticsPanel
-              board={board}
-              onBoardChange={(value) => { setBoard(value); setSelectedStock(null); }}
-            />
             <DataContext overview={overview} />
           </>
         )}
@@ -146,7 +161,7 @@ export default function App() {
           />
         )}
 
-        {activeSection === 'technical' && <StockTechnicalView selection={technicalSelection} onSelectionChange={setTechnicalSelection} asOf={date} onAsOfChange={setDate} refreshVersion={technicalRefresh} preview={preview} />}
+        {activeSection === 'technical' && <StockTechnicalView selection={technicalSelection} onSelectionChange={setTechnicalSelection} asOf={date} onAsOfChange={setDate} refreshVersion={technicalRefresh} />}
 
         {activeSection === 'analysis' && (
           <MarketAnalysisView overview={overview} isLoading={isLoading} />
@@ -195,6 +210,7 @@ export default function App() {
             onClearSnapshot={clearSnapshot}
           />
         )}
+        </div>}
         </>}
       </main>
 

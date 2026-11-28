@@ -1,0 +1,84 @@
+{
+  "stage": "Giai đoạn D (Cloud-Run Full Market) & Giai đoạn E (Cloud-to-Dashboard Synchronization)",
+  "verified_at": "2026-11-27T23:19:00+07:00",
+  "overall_status": "PASS",
+  "stage_d_live_cloud_run_evidence": {
+    "run_id": "46029289868",
+    "job_id": "140608665191",
+    "run_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868",
+    "branch": "stage-d/github-actions-linux",
+    "commit_sha": "0469bdd1380fb55fe87e58fb213c6b566fd30bd0",
+    "runner_environment": "github-hosted",
+    "runner_os": "Linux",
+    "runner_platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39 (ubuntu-24.04)",
+    "python_version": "3.12.16",
+    "execution_time_seconds": 1013.26,
+    "api_request_count": 3060,
+    "expected_trading_date": "2026-11-27",
+    "latest_synced_historical_date": "2026-11-17",
+    "latest_available_trading_date": "2026-11-27",
+    "workflow_execution_success": true,
+    "provisional_publication_success": true,
+    "verified_publication_success": false,
+    "publication_status": "PROVISIONAL",
+    "release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+    "storage_bundle_sha256": "dc84abcb115ccccb675fe8125dfc7c09891d19c27cbe5255815524d326e0f9c4",
+    "producer_manifest_sha256": "60eed364503208916f45d83f530a563fc0c3cb8e6e860fe351894c5a27c384e4",
+    "cloud_revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0",
+    "retry_count": 1,
+    "retry_eligibility": "COOLDOWN_ACTIVE",
+    "availability_counts": {
+      "VALID": 6129,
+      "EMPTY_UNRESOLVED": 4499
+    },
+    "scoped_publication_counts": {
+      "PROVISIONAL": 196,
+      "BLOCKED": 84
+    },
+    "coverage_2026_11_27": {
+      "HOSE": {"eligible": 412, "valid_prices": 369, "unresolved": 43, "price_coverage_pct": 89.5631},
+      "HNX": {"eligible": 299, "valid_prices": 188, "unresolved": 111, "price_coverage_pct": 62.8763},
+      "UPCOM": {"eligible": 807, "valid_prices": 358, "unresolved": 449, "price_coverage_pct": 44.3618}
+    }
+  },
+  "stage_e_cloud_to_dashboard_sync_evidence": {
+    "consumer_script": "scripts/sync_cloud_to_dashboard.py",
+    "status": "SYNCED",
+    "connected": true,
+    "checked_at": "2026-11-27T16:17:40.272329+00:00",
+    "historical_channel": {
+      "action": "UP_TO_DATE",
+      "release_id": "all_vnindex_confirmed_ea470857f4",
+      "revision_id": "c8fec8976d2540929f68825e28e8c15a",
+      "updated": false
+    },
+    "provisional_channel": {
+      "action": "SWITCHED_TO_NEW_RELEASE",
+      "previous_release_id": "prov_C3_COVERAGE_f2bedbf9",
+      "local_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "remote_release_id": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "revision_id": "8bb36df35a5e4a1f98ba4a49258e58b0",
+      "manifest_sha256": "60eed364503208916f45d83f530a563fc0c3cb8e6e860fe351894c5a27c384e4",
+      "updated": true
+    },
+    "dashboard_payload_after_sync": {
+      "board": "HOSE",
+      "releaseId": "prov_2026-11-18_2026-11-27_a7d1838f2b_e775254f",
+      "tradingDate": "2026-11-27",
+      "availableDates": ["2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27"],
+      "publicationStatus": "PROVISIONAL",
+      "observedCoveragePct": 89.56,
+      "advancers": 218,
+      "decliners": 92,
+      "unchanged": 59,
+      "marketRegimeOfficialLabel": null,
+      "marketRegimeDisplayStatus": "INDETERMINATE"
+    },
+    "hosting_note": "EOD pipeline chạy tự động trên GitHub Actions độc lập với laptop; Dashboard local chạy trên laptop và tự động đồng bộ release mới từ Cloud khi mở máy."
+  },
+  "tests": {
+    "python_tests_on_github_linux_runner": "204/204 PASS",
+    "dashboard_node_tests": "26/26 PASS",
+    "typescript_lint": "0 errors"
+  }
+}

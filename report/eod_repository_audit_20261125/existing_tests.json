@@ -1,0 +1,14 @@
+{
+  "tests_run": 81,
+  "errors": 0,
+  "failures": 0,
+  "status": "PASS",
+  "modules": [
+    "tests.test_daily_ohlcv_sync",
+    "tests.test_eod_history",
+    "tests.test_eod_preview",
+    "tests.test_market_regime",
+    "tests.test_dashboard_data",
+    "tests.test_react_dashboard_data"
+  ]
+}

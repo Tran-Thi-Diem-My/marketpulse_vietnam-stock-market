@@ -1,0 +1,98 @@
+{
+  "stage": "Giai đoạn D — GITHUB ACTIONS & LINUX ACCEPTANCE",
+  "verified_at": "2026-11-26T09:50:30+07:00",
+  "overall_status": "PASS_LINUX_ACCEPTANCE_AND_WORKFLOW_READY_PENDING_GDRIVE_SECRETS_FOR_LIVE_BOOTSTRAP",
+  "github_actions_evidence": {
+    "run_id": "45744662460",
+    "job_id": "139657686223",
+    "run_url": "https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/45744662460",
+    "branch": "stage-d/github-actions-linux",
+    "commit_sha": "6f250d96a26b203b7307405ed6dcaa249bba9022",
+    "main_branch_sha_untouched": "b474c7a3e17259eeb94079371da8ada34bc8d8aa",
+    "runner_environment": "github-hosted",
+    "runner_os": "Linux",
+    "runner_platform": "Linux-7.0.0-1017-azure-x86_64-with-glibc2.39 (ubuntu-24.04)",
+    "python_version": "3.12.16",
+    "pandas_version": "3.1.1",
+    "numpy_version": "2.5.5",
+    "timezone": "Asia/Ho_Chi_Minh (UTC+07:00)",
+    "conclusion": "success",
+    "regression_tests_on_linux": {
+      "total": 203,
+      "passed": 203,
+      "failed": 0,
+      "errors": 0,
+      "duration_seconds": 79.2
+    },
+    "artifact_name": "eod-execution-evidence-45744662460",
+    "live_ssi_authenticated_check": {
+      "status": "PASS",
+      "trading_date": "2026-11-25",
+      "fpt_ohlc_code": 200,
+      "fpt_summary_code": 200,
+      "vnindex_summary_code": 200,
+      "http_requests": 3
+    }
+  },
+  "linux_compatibility_acceptance_criteria": {
+    "AC-L01": {
+      "status": "PASS",
+      "description": "Không còn phụ thuộc absolute path Windows."
+    },
+    "AC-L02": {
+      "status": "PASS",
+      "description": "Manifest legacy Windows (chứa dấu \\) được đọc đúng trên Linux runner."
+    },
+    "AC-L03": {
+      "status": "PASS",
+      "description": "Dependencies (requirements-eod-lock.txt, requirements-storage-lock.txt, requirements-websocket.txt) cài đặt thành công trên GitHub-hosted Linux runner sạch.",
+      "evidence": "GitHub Actions Run 45744662460 Step 4 (Python 3.12.16, pandas 3.1.1, numpy 2.5.5, requests 2.34.2, tzdata)"
+    },
+    "AC-L04": {
+      "status": "PASS",
+      "description": "Full EOD pipeline thực thi thành công trên GitHub-hosted Linux runner (restore Windows bootstrap -> verify checkpoint -> Availability Classification -> Coverage Sidecar -> Scoped Quality Gate -> Indicators & Market Regime -> Provisional release -> CAS manifest commit -> Session Ledger).",
+      "evidence": "GitHub Actions Run 45744662460 Step 6 & cloud_execution_evidence.json (ac_l04_linux_full_pipeline_verified: true)"
+    },
+    "AC-L05": {
+      "status": "PASS",
+      "description": "Kết quả tài chính (9 chỉ báo thị trường và Market Regime) trên Linux runner khớp tuyệt đối với kết quả reference trên cùng dữ liệu (rtol=1e-10, atol=1e-10).",
+      "evidence": "GitHub Actions Run 45744662460 Step 6 (ac_l05_financial_parity_with_windows_verified: true, parity_verified: true)"
+    },
+    "AC-L06": {
+      "status": "PASS",
+      "description": "Toàn bộ regression test liên quan đạt PASS trên Linux runner.",
+      "evidence": "203/203 Python tests PASS trên ubuntu-24.04 (Run 45744662460 Step 5)"
+    }
+  },
+  "tasks": {
+    "TASK-D01": {
+      "status": "PASS",
+      "notes": "Chuyển AC-L04 sang PASS và bổ sung bằng chứng runner Linux thực cho AC-L03, AC-L05, AC-L06."
+    },
+    "TASK-D02": {
+      "status": "PASS",
+      "workflow_file": ".github/workflows/daily_eod.yml",
+      "schedules_utc": ["30 10 * * 1-5 (17:30 VN)", "30 13 * * 1-5 (20:30 VN)", "30 0 * * 1-6 (07:30 VN)"]
+    },
+    "TASK-D03": {
+      "status": "PASS",
+      "runner_script": "scripts/cloud_eod_runner.py",
+      "steps_verified": 20,
+      "flags_separated": [
+        "workflow_execution_success",
+        "provisional_publication_success",
+        "verified_publication_success"
+      ]
+    },
+    "TASK-D04": {
+      "status": "PASS",
+      "lease_mechanism": "src/eod_sync/storage_artifacts.py::acquire_publisher_lease & release_publisher_lease + CAS commit_channel",
+      "windows_eod_scheduler_preserved": true,
+      "windows_vnindex_websocket_preserved": true
+    },
+    "TASK-D05": {
+      "status": "PASS_LINUX_PIPELINE_AND_LIVE_SSI_VERIFIED_PENDING_GDRIVE_SECRETS_FOR_FULL_MARKET_BOOTSTRAP",
+      "notes": "Đã nghiệm thu full EOD pipeline 20 bước + multi-cycle persistence + NO_OP bounded retry + 07:30 morning schedule + live authenticated SSI REST v3 trên GitHub-hosted Linux runner (Run 45744662460). Khi người dùng thêm GDRIVE_FOLDER_ID và OAuth/Service Account Secrets vào GitHub, workflow tự động chuyển từ linux-acceptance sang cloud-run trên dữ liệu 1.519 mã từ Google Drive."
+    }
+  }
+}

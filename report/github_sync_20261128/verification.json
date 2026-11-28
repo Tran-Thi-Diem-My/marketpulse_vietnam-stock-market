@@ -1,0 +1,19 @@
+{
+  "phase": "pre-push validation",
+  "status": "PASS",
+  "target_branch": "main",
+  "base_remote_commit": "390db20bd80ce2b2a7f22710d64c14fcc6a01973",
+  "python_unique_tests": 413,
+  "node_tests": 30,
+  "typescript": "PASS",
+  "production_build": "PASS",
+  "credential_scan": "PASS",
+  "raw_copy_policy": "Keep report replay_copy/restart_copy folders local; retain original files and audit reports.",
+  "raw_copy_excluded_directories": [
+    "report/stock_pipeline_hardening_20261123/replay_copy",
+    "report/stock_trial20_close_check_20261120/restart_copy",
+    "report/stock_trial20_readiness_20261125/restart_copy"
+  ],
+  "github_history_strategy": "Fast-forward local HEAD to existing main with unchanged index, then append a new commit; no force push.",
+  "scope": "All pending tracked/nonignored source, configuration, documentation and reports."
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "node_tests_passed": 30,
+  "typescript": "PASS",
+  "build": "PASS",
+  "browser_intraday_and_sector": {
+    "startTime": "2026-11-28T04:25:22.933Z",
+    "duration": 24849.510000000002,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "browser_final_touch_and_ssi_time": {
+    "startTime": "2026-11-28T04:27:31.723Z",
+    "duration": 20398.156000000003,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "protected_source_or_pointer_changes": []
+}

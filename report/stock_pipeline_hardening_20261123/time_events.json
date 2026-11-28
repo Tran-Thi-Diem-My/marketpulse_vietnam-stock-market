@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Id":  35,
+        "utc":  "2026-11-23T09:48:47.7236586Z",
+        "Message":  "The time service is now synchronizing the system time with the time source time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123-\u003e20.189.79.72:123) with reference id 1213185300. Current local stratum number is 5."
+    },
+    {
+        "Id":  37,
+        "utc":  "2026-11-23T09:48:51.4988976Z",
+        "Message":  "The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123-\u003e20.189.79.72:123)."
+    },
+    {
+        "Id":  37,
+        "utc":  "2026-11-23T09:48:51.2332837Z",
+        "Message":  "The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123-\u003e20.189.79.72:123)."
+    },
+    {
+        "Id":  158,
+        "utc":  "2026-11-23T09:48:51.1941376Z",
+        "Message":  "The time provider \u0027VMICTimeProvider\u0027 has indicated that the current hardware and operating environment is not supported and has stopped. This behavior is expected for VMICTimeProvider on non-HyperV-guest environments. This may be the expected behavior for the current provider in the current operating environment as well."
+    }
+]

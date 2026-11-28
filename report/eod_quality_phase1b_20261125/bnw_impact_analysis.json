@@ -1,0 +1,162 @@
+{
+  "scenario_status": "RESEARCH_ONLY_NOT_FOR_PUBLICATION",
+  "production_data_modified": false,
+  "stock_day": {
+    "board": "UPCOM",
+    "symbol": "BNW",
+    "tradingDate": "2026-04-14"
+  },
+  "ohlcv": {
+    "board": "UPCOM",
+    "symbol": "BNW",
+    "tradingDate": "2026-04-14",
+    "open": 17295.6,
+    "high": 17089.862,
+    "low": 16705.82,
+    "close": 16897.841,
+    "volume": 200.0,
+    "value": 3379568.2,
+    "board_source": "SSI_MASTERDATA_SAME_DATE"
+  },
+  "summary": {
+    "board": "UPCOM",
+    "symbol": "BNW",
+    "tradingDate": "2026-04-14",
+    "priceChange": 400.0,
+    "priceChangePercentage": 2.3,
+    "close": 16897.841,
+    "totalMatch": 200.0,
+    "totalMatchValue": 3520000.0,
+    "board_source": "SSI_MASTERDATA_SAME_DATE"
+  },
+  "master": {
+    "board": "UPCOM",
+    "symbol": "BNW",
+    "tradingDate": "2026-04-14",
+    "ceiling": 20000.0,
+    "floor": 14800.0,
+    "refPrice": 17400.0
+  },
+  "open_above_high": true,
+  "cross_endpoint_checks": {
+    "close_matches": true,
+    "volume_matches": true,
+    "trading_values_match": false,
+    "summary_change_over_reference_pct": 2.2988505747126435,
+    "ssi_return_pct": 2.3,
+    "close_over_reference_diagnostic_pct": -2.885971264367815,
+    "independent_vendor_confirmation": false,
+    "note": "Same-provider cross-endpoint/file consistency is not independent exchange verification."
+  },
+  "field_withholding_experiment": {
+    "fields": [
+      "open",
+      "high"
+    ],
+    "panel_identical": true,
+    "reason": "Current indicator panel consumes close/summary/reference, not open/high.",
+    "ohlc_gate_still_invalid": true,
+    "field_level_quarantine_approved": false
+  },
+  "whole_day_omission_sensitivity": {
+    "metric_differences": 346,
+    "affected_board_dates": 310,
+    "regime_label_changes": 0,
+    "classification_reason_changes": 0,
+    "changed_metrics": [
+      "ad_line",
+      "ad_ratio",
+      "avg_absolute_return_pct",
+      "coverage_pct",
+      "ew_return_pct",
+      "n_total",
+      "n_up",
+      "n_valid",
+      "net_advance",
+      "net_breadth_ma5",
+      "net_breadth_pct",
+      "net_trading_value_share",
+      "return_dispersion_pct",
+      "up_down_value_ratio",
+      "up_value"
+    ],
+    "direction_of_removed_observation": "UP"
+  },
+  "recommendation": "A preferred: corrected/confirmed adjusted data. B whole-day quarantine is a research proposal pending approval; C not justified by same-provider agreement alone; D uniform basis migration requires separate approval.",
+  "candle_usage": "Open/high cannot support a valid candlestick. Official candle remains blocked; no guessed repair.",
+  "formula_sha256": {
+    "src/market_indicators.py": "6a9d1ef88ad83f5ab91b011c205454873ce24e1839203a4fba393de0a3b96429",
+    "src/market_regime_classifier.py": "a52e469d66b56aa6601c477e2ba56fb6c214e7e0b8774bdff34863675dd22753",
+    "configs/market_regime.json": "d97976282957090f01789e64d96fa48ea6d0a1cbf477a98bf76c79cadf8e57be"
+  },
+  "fresh_exact_day_evidence": {
+    "ohlcv": {
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\108_BNW_ohlcv_bnw_exact_legacy_timestamp\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\108_BNW_ohlcv_bnw_exact_legacy_timestamp\\BNW_page1.json": "5a007cebf94384d1ab16235b705d96d3e2b3a98079f5eee25fb3da024929ba64"
+      },
+      "records": [
+        {
+          "symbol": "BNW",
+          "tradingDate": "2026/04/14",
+          "open": "17295.6",
+          "high": "17089.862",
+          "low": "16705.82",
+          "close": "16897.841",
+          "volume": "200",
+          "value": "3379568.2"
+        }
+      ],
+      "matches_retained_fields": true
+    },
+    "summary": {
+      "source_paths": [
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\078_BNW_summary_bnw_exact\\BNW_page1.json"
+      ],
+      "source_sha256": {
+        "data\\eod_sync\\evidence\\phase1b_20261125\\20261125T104231Z\\078_BNW_summary_bnw_exact\\BNW_page1.json": "5258316ec80739feb55834256ddf6dc3292a0d075230f405d1de5e43694fd3a7"
+      },
+      "records": [
+        {
+          "symbol": "BNW",
+          "tradingDate": "2026/04/14",
+          "priceChange": "400",
+          "priceChangePercentage": "2.30",
+          "open": "17295.6",
+          "high": "17089.862",
+          "low": "16705.82",
+          "close": "16897.841",
+          "average": "16897.841",
+          "totalMatch": "200",
+          "totalMatchValue": "3520000",
+          "totalBuy": "11",
+          "totalTradeBuy": "1096",
+          "totalSell": "5",
+          "totalTradeSell": "917",
+          "totalForeignBuy": null,
+          "totalForeignBuyValue": null,
+          "totalForeignSell": null,
+          "totalForeignSellValue": null,
+          "remainForeignRoom": null,
+          "totalForeignRoom": null,
+          "totalDeal": null,
+          "totalDealValue": null,
+          "openInterest": null,
+          "settlementPrice": null
+        }
+      ],
+      "matches_retained_fields": true
+    }
+  },
+  "independent_field_assessment": {
+    "open_high": "Invalid adjusted OHLC; REST and SSI adjusted file agree on invalid envelope.",
+    "close": "Positive, inside retained low/high; matches Summary and adjusted file, but only same-provider evidence.",
+    "price_change_return_reference": "400 / 17400 * 100 = 2.2988506%, consistent with reported +2.3% rounding; adjusted close/reference implies -2.8859713%, so do not infer return from that pair.",
+    "volume": "200 matches OHLC, Summary and official SSI file quantity; not independent exchange confirmation.",
+    "trading_value": "OHLC 3379568.2 matches adjusted average*quantity; Summary 3520000 matches file unadjusted total. Do not substitute either field into the other basis.",
+    "whole_stock_day_valid": false,
+    "allowed_official_use": "No new exemption; keep current historical quality blocker."
+  }
+}

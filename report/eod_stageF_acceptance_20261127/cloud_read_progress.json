@@ -1,0 +1,18 @@
+{
+  "phase": "HYDRATE_CHANNEL_ARTIFACTS",
+  "missing_before": {
+    "historical": [
+      "processed\\dispersion_research\\aar_dispersion_scatter.png",
+      "processed\\dispersion_research\\distributions.png",
+      "processed\\dispersion_research\\distributions.svg",
+      "processed\\dispersion_research\\time_series.png",
+      "processed\\dispersion_research\\250_sessions\\aar_dispersion_scatter.png",
+      "processed\\dispersion_research\\250_sessions\\distributions.png",
+      "processed\\dispersion_research\\250_sessions\\distributions.svg",
+      "processed\\dispersion_research\\250_sessions\\time_series.png",
+      "processed\\industry_icb11\\20261118_icb11_validated_pending_source\\heatmap_net_breadth.html",
+      "processed\\industry_icb11\\20261118_pending_verified_source\\heatmap_net_breadth.html"
+    ],
+    "provisional": []
+  }
+}

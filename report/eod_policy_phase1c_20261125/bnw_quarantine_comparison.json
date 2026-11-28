@@ -1,0 +1,59 @@
+{
+  "research_only": true,
+  "general_quarantine_events": [
+    {
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "trading_date": "2026-04-14",
+      "quarantine_scope": "STOCK_DAY",
+      "affected_fields": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "value",
+        "volume"
+      ],
+      "original_values": {
+        "open": 17295.6,
+        "high": 17089.862,
+        "low": 16705.82,
+        "close": 16897.841,
+        "volume": 200.0,
+        "value": 3379568.2
+      },
+      "evidence_reference": "data\\eod_sync\\research\\phase1c_20261125\\C2_ALT\\processed\\market_ohlcv_full.csv",
+      "source_sha256": "8b1d9b5721662fc86d6a85857932773d713939ed7de6baea2e9bd2153f81f087",
+      "violated_rule": "INVALID_OHLC_ENVELOPE",
+      "allowed_indicator_usage": [],
+      "prohibited_indicator_usage": [
+        "net_breadth_pct",
+        "median_return_pct",
+        "ew_return_pct",
+        "ad_ratio",
+        "avg_absolute_return_pct",
+        "return_dispersion_pct",
+        "up_down_value_ratio",
+        "net_breadth_ma5",
+        "ad_line",
+        "market_regime",
+        "OHLC_CANDLE"
+      ],
+      "policy_version": "EOD_QUALITY_1C_V1",
+      "approval_status": "RESEARCH_APPROVED",
+      "resolution_status": "OPEN",
+      "detected_at": "2026-11-25T11:16:30.331500+00:00",
+      "last_verified_at": "2026-11-25T11:16:30.331500+00:00",
+      "reason_code": "SOURCE_VALIDATION_FAILURE",
+      "scope_of_impact": "Stock-day, board+ALL, downstream historical dependencies",
+      "supersedes": null,
+      "quarantine_id": "a3924c68bb404d0b5db02a39"
+    }
+  ],
+  "C4B_vs_C2_metric_changes": 346,
+  "reproduces_1B_346_metric_changes": true,
+  "C4B_vs_C2_regime_label_changes": 0,
+  "C4A_vs_C2_numeric_outputs_identical": true,
+  "C4B_keeps_source_and_completeness_ledger": true,
+  "production_quarantine_applied": false
+}

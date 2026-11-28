@@ -1,0 +1,505 @@
+{
+  "session_date": "2026-11-20",
+  "overall": "PARTIAL",
+  "expansion_allowed": false,
+  "decision": "HOLD_AT_20",
+  "report_checkpoint": "2026-11-20T15:05:02.417163+07:00",
+  "session_closed": true,
+  "trades": 129526,
+  "quotes": 263098,
+  "market_messages": 0,
+  "references": 20,
+  "units_empirically_verified": 20,
+  "unknown_count": 0,
+  "breadth_counts": {
+    "N": 20,
+    "A": 7,
+    "D": 9,
+    "U": 4,
+    "UNKNOWN": 0
+  },
+  "snapshot_checks": {
+    "count": 371,
+    "all_pass": true
+  },
+  "source_comparison": {
+    "kind": "Independent post-session VNDIRECT displayed last price, not exchange-certified closing file",
+    "source_url": "https://banggia.vndirect.com.vn/chung-khoan/vn100",
+    "retrieved_at": "2026-11-20T08:28:09.913Z",
+    "mapping": "DOM stock-row cells[12] matched price and cells[2] reference; x1000 VND per VNDIRECT table legend captured at report/vn100_vndirect_20261120/page_text.txt",
+    "matches": 20,
+    "rows": [
+      {
+        "symbol": "FPT",
+        "ssi_raw_line": 390385,
+        "ssi_raw_id": "8ed71f66670248dcb5050174c4927268",
+        "ssi_price_vnd": "45000",
+        "vndirect_last_price_vnd": "45000.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "HPG",
+        "ssi_raw_line": 390990,
+        "ssi_raw_id": "a6cbf754f901444fb4356b38b0ef5fc9",
+        "ssi_price_vnd": "20450",
+        "vndirect_last_price_vnd": "20450.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "SSI",
+        "ssi_raw_line": 393188,
+        "ssi_raw_id": "9fc6855d5fe349b799d0845a95887b7f",
+        "ssi_price_vnd": "20000",
+        "vndirect_last_price_vnd": "20000.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "TCB",
+        "ssi_raw_line": 393599,
+        "ssi_raw_id": "73752bb6e36741dc9c861c5489cc31a5",
+        "ssi_price_vnd": "21200",
+        "vndirect_last_price_vnd": "21200.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "VNM",
+        "ssi_raw_line": 394695,
+        "ssi_raw_id": "14f817e8427c4f0385fedefc52de7e29",
+        "ssi_price_vnd": "51400",
+        "vndirect_last_price_vnd": "51400.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "ACB",
+        "ssi_raw_line": 389707,
+        "ssi_raw_id": "245e8743ad1d4b4f9eed8d31a2c8c874",
+        "ssi_price_vnd": "19600",
+        "vndirect_last_price_vnd": "19600.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "BID",
+        "ssi_raw_line": 389839,
+        "ssi_raw_id": "80116aa5f7544215ac8c55dbf99e0da7",
+        "ssi_price_vnd": "30050",
+        "vndirect_last_price_vnd": "30050.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "CTG",
+        "ssi_raw_line": 390215,
+        "ssi_raw_id": "47c4ba4fea57408a9ff88e408e83d3ea",
+        "ssi_price_vnd": "30100",
+        "vndirect_last_price_vnd": "30100.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "MBB",
+        "ssi_raw_line": 392247,
+        "ssi_raw_id": "e9bfb269b83f4c45870890b9b902a6ed",
+        "ssi_price_vnd": "18250",
+        "vndirect_last_price_vnd": "18250.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "VPB",
+        "ssi_raw_line": 394485,
+        "ssi_raw_id": "a6ac023790c1416388df8cebbf9a18c6",
+        "ssi_price_vnd": "20500",
+        "vndirect_last_price_vnd": "20500.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "VCB",
+        "ssi_raw_line": 394250,
+        "ssi_raw_id": "d0f0535f433b471b8a64feba9417776e",
+        "ssi_price_vnd": "50200",
+        "vndirect_last_price_vnd": "50200.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "VHM",
+        "ssi_raw_line": 394309,
+        "ssi_raw_id": "8f06a47c26d64dba9829959da202664f",
+        "ssi_price_vnd": "60400",
+        "vndirect_last_price_vnd": "60400.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "VIC",
+        "ssi_raw_line": 393840,
+        "ssi_raw_id": "d3a84c4224da43a8a81731fcc3c07604",
+        "ssi_price_vnd": "241900",
+        "vndirect_last_price_vnd": "241900.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "MWG",
+        "ssi_raw_line": 391204,
+        "ssi_raw_id": "402c7c834740418aa5807cb63e21a296",
+        "ssi_price_vnd": "71700",
+        "vndirect_last_price_vnd": "71700.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "MSN",
+        "ssi_raw_line": 391117,
+        "ssi_raw_id": "0d6fc9ae14db45c99f7897b5ea15f68b",
+        "ssi_price_vnd": "69900",
+        "vndirect_last_price_vnd": "69900.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "HDB",
+        "ssi_raw_line": 390714,
+        "ssi_raw_id": "38503e8eaa0d47c6ae8d05523bac369f",
+        "ssi_price_vnd": "21800",
+        "vndirect_last_price_vnd": "21800.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "STB",
+        "ssi_raw_line": 392716,
+        "ssi_raw_id": "302e4a183ecd41e99e3d589e9842f756",
+        "ssi_price_vnd": "70800",
+        "vndirect_last_price_vnd": "70800.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "VRE",
+        "ssi_raw_line": 394613,
+        "ssi_raw_id": "738d5ce59bf1440d8c67e8265ef21263",
+        "ssi_price_vnd": "23500",
+        "vndirect_last_price_vnd": "23500.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "GAS",
+        "ssi_raw_line": 390523,
+        "ssi_raw_id": "f1c621326e8f4535be5eb89b30bebdd6",
+        "ssi_price_vnd": "70500",
+        "vndirect_last_price_vnd": "70500.00",
+        "price_match": true,
+        "reference_match": true
+      },
+      {
+        "symbol": "PLX",
+        "ssi_raw_line": 391730,
+        "ssi_raw_id": "d1ad386c06854791b7113971fceecb5f",
+        "ssi_price_vnd": "30950",
+        "vndirect_last_price_vnd": "30950.00",
+        "price_match": true,
+        "reference_match": true
+      }
+    ]
+  },
+  "incremental_recompute_checks": 129526,
+  "gap_count": 20,
+  "gaps": [
+    {
+      "raw_line": 389090,
+      "raw_id": "e6fbd7a687e642aaa248dd44c0d83f89",
+      "symbol": "ACB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:05.810387+07:00",
+      "q": "100",
+      "v": "7363700",
+      "previous_v": "7257300",
+      "delta_v": 106400,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 389709,
+      "raw_id": "be89a56109864ce6ab2d52ec84647ee2",
+      "symbol": "BID",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:10.320397+07:00",
+      "q": "300",
+      "v": "3649700",
+      "previous_v": "3480600",
+      "delta_v": 169100,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 389841,
+      "raw_id": "969544390a43498fa6a8a3ff398e9ef9",
+      "symbol": "FPT",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:11.141752+07:00",
+      "q": "100",
+      "v": "15244100",
+      "previous_v": "15153300",
+      "delta_v": 90800,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 389940,
+      "raw_id": "abc35baadba94f2fb34ca72fc1d8b69d",
+      "symbol": "CTG",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:11.661649+07:00",
+      "q": "100",
+      "v": "6831100",
+      "previous_v": "6798300",
+      "delta_v": 32800,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 390386,
+      "raw_id": "fcf6fcba269f4040870f3dd861bceb3b",
+      "symbol": "GAS",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:14.097591+07:00",
+      "q": "300",
+      "v": "1020900",
+      "previous_v": "1012100",
+      "delta_v": 8800,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 390525,
+      "raw_id": "bb142626215b427d9d7ef47d77f9f512",
+      "symbol": "HDB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:15.040675+07:00",
+      "q": "200",
+      "v": "18343900",
+      "previous_v": "17777500",
+      "delta_v": 566400,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 390716,
+      "raw_id": "bfa84e0c25c042bd8a7780065225cea2",
+      "symbol": "HPG",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:16.014445+07:00",
+      "q": "1500",
+      "v": "14664400",
+      "previous_v": "14362500",
+      "delta_v": 301900,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 390738,
+      "raw_id": "599c241576a64fc4876e83c6f393cc90",
+      "symbol": "MSN",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:16.156568+07:00",
+      "q": "100",
+      "v": "3431300",
+      "previous_v": "3380800",
+      "delta_v": 50500,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 391094,
+      "raw_id": "35acf68b9189429e9aa812f614f7f592",
+      "symbol": "MWG",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:18.858393+07:00",
+      "q": "100",
+      "v": "2972900",
+      "previous_v": "2928000",
+      "delta_v": 44900,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 391206,
+      "raw_id": "2506bbac32624cb9bff7e20fe35269ec",
+      "symbol": "MBB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:19.744372+07:00",
+      "q": "100",
+      "v": "11675800",
+      "previous_v": "11470200",
+      "delta_v": 205600,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 391672,
+      "raw_id": "ea42229c949d48279770d0d0e99bf36f",
+      "symbol": "PLX",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:23.667681+07:00",
+      "q": "100",
+      "v": "873400",
+      "previous_v": "870300",
+      "delta_v": 3100,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 392249,
+      "raw_id": "498b6fb13d234c1585680cf3b9b956c4",
+      "symbol": "SSI",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:26.999918+07:00",
+      "q": "1000",
+      "v": "21757000",
+      "previous_v": "21468200",
+      "delta_v": 288800,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 392607,
+      "raw_id": "df1ecd78971b4150857656eec7d2e98a",
+      "symbol": "STB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:28.614212+07:00",
+      "q": "100",
+      "v": "4737700",
+      "previous_v": "4682400",
+      "delta_v": 55300,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 393191,
+      "raw_id": "a631743ea88e4573a21043dbd9476dc0",
+      "symbol": "TCB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:29.911070+07:00",
+      "q": "28000",
+      "v": "10692300",
+      "previous_v": "10566600",
+      "delta_v": 125700,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 393601,
+      "raw_id": "78d3e133222a40a2910ca2f28e4e2fd5",
+      "symbol": "VIC",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:31.295604+07:00",
+      "q": "100",
+      "v": "850900",
+      "previous_v": "822100",
+      "delta_v": 28800,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 393688,
+      "raw_id": "b235e5492ef84545905716572cec95e3",
+      "symbol": "VHM",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:31.935689+07:00",
+      "q": "100",
+      "v": "5518100",
+      "previous_v": "5460100",
+      "delta_v": 58000,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 394038,
+      "raw_id": "e90fb2a6a859469a95f26024f59007f7",
+      "symbol": "VCB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:33.484644+07:00",
+      "q": "200",
+      "v": "3735000",
+      "previous_v": "3661800",
+      "delta_v": 73200,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 394310,
+      "raw_id": "79c854205f0143e084d6b27b9adba518",
+      "symbol": "VPB",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:34.459255+07:00",
+      "q": "500",
+      "v": "15101300",
+      "previous_v": "14959900",
+      "delta_v": 141400,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 394486,
+      "raw_id": "bc445115b6cb46efa40a83bb3b5ac61f",
+      "symbol": "VRE",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:35.748277+07:00",
+      "q": "1000",
+      "v": "2604800",
+      "previous_v": "2572000",
+      "delta_v": 32800,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    },
+    {
+      "raw_line": 394615,
+      "raw_id": "e10bf797cce1419c81eadcba8c552667",
+      "symbol": "VNM",
+      "source_at": "2026/11/20 14:45:00.024",
+      "received_at": "2026-11-20T14:45:36.812363+07:00",
+      "q": "1000",
+      "v": "1862700",
+      "previous_v": "1811400",
+      "delta_v": 51300,
+      "status": "UNRESOLVED_SOURCE_SEMANTICS_OR_MISSING_UPDATES",
+      "note": "Shared source time across all 20 suggests auction batch semantics; this is not proof of message loss or successful recovery."
+    }
+  ],
+  "disconnect_window": {
+    "from": "2026-11-20T14:31:33.736701+07:00",
+    "resubscribed_at": "2026-11-20T14:31:57.964906+07:00",
+    "seconds": 24.228205,
+    "exact_topics_after_reconnect": 60,
+    "lossless_recovery_proven": false
+  },
+  "blockers": [
+    "20 unexplained volume deltas at source 14:45:00.024 require SSI auction/event semantics or independent trade-level reconciliation; not automatically message loss.",
+    "No evidence establishing upstream event completeness/recovery across disconnect.",
+    "Additional 30 VN100 candidates not yet validated against current SSI securities/reference data."
+  ],
+  "subscriptions_changed": false,
+  "collector_restarted": false,
+  "restart_replay": {
+    "final_snapshot_match": true,
+    "minute_snapshots_match": true,
+    "minute_snapshot_count": 370,
+    "recomputed_raw_lines": 394812,
+    "source_unchanged": true
+  },
+  "restart_evidence": "restart_evidence.json",
+  "prior_automated_tests": {
+    "artifact": "report/stock_trial20_recheck_20261120_124033/audit.json",
+    "tests_passed": 52,
+    "note": "Earlier same-day run; no code changes during this audit."
+  }
+}
