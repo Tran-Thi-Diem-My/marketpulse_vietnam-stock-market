@@ -58,7 +58,10 @@ test('actual project EOD data, board/date controls, legacy ICB and independent i
   await page.screenshot({ path: 'test-results/eod-overview.png', fullPage: true });
   await page.getByLabel('Phạm vi EOD').selectOption('ALL');
   await expect(page.getByText(/EOD · .* · ALL · ICB cũ/)).toBeVisible({ timeout: 90000 });
-  await expect(page.getByText(/ALL không có chỉ số đại diện/)).toBeVisible();
+  const all = (await (await request.get('/api/market/overview?board=ALL')).json()).data;
+  expect(all.metadata.benchmarkBoard).toBe('HOSE');
+  expect(all.metadata.indicatorBoards).toEqual(['HOSE', 'HNX', 'UPCOM']);
+  await expect(page.getByText(`${all.metadata.benchmarkLabel} và Net Breadth`, { exact: true })).toBeVisible();
   await page.getByLabel('Phạm vi EOD').selectOption('HNX');
   await expect(page.getByText('HNX-Index và Net Breadth', { exact: true })).toBeVisible({ timeout: 90000 });
   const historicalDate = result.data.metadata.availableDates[0];

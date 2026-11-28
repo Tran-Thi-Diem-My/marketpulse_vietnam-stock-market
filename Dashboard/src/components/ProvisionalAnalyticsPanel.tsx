@@ -73,7 +73,7 @@ export function ProvisionalAnalyticsPanel({
     <section
       aria-label="Latest Market Analytics — Provisional"
       data-testid="provisional-analytics-section"
-      className="my-4 rounded-2xl border-2 border-amber-500/80 bg-[#FFFDF9] p-4 sm:p-5 shadow-xs space-y-4"
+      className="my-4 min-w-0 [overflow-wrap:anywhere] rounded-2xl border-2 border-amber-500/80 bg-[#FFFDF9] p-4 sm:p-5 shadow-xs space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200 pb-3">
         <div>
@@ -148,7 +148,7 @@ export function ProvisionalAnalyticsPanel({
       {payload && (
         <>
           {/* Coverage & Provenance Metadata Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs [&>div]:min-w-0">
             <div className="rounded-xl border border-[#EAE0D5] bg-white p-3">
               <p className="text-[#6B5653]">Observed Coverage</p>
               <p className="mt-1 text-base font-mono font-bold text-[#9E1A1E]" data-testid="provisional-observed-coverage">
@@ -248,7 +248,7 @@ export function ProvisionalAnalyticsPanel({
                 <span className="font-bold text-[#7F1D1D]">
                   Phân loại Market Regime ({payload.board} · {payload.tradingDate})
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="rounded bg-stone-200 px-2 py-0.5 font-mono text-[11px] font-bold text-stone-800">
                     Official label: null
                   </span>

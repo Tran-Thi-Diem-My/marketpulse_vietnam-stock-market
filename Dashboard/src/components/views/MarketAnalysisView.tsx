@@ -135,14 +135,16 @@ export const MarketAnalysisView: React.FC<MarketAnalysisViewProps> = ({
       {/* Detailed charts 2x3 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <CardShell title={`${overview.metadata?.benchmarkLabel || 'Chỉ số đại diện'} và Net Breadth (%)`}>
-          {!isLoading && overview.metadata?.board === 'ALL' && !overview.metadata.benchmarkLabel ? <BenchmarkUnavailable /> : <IndexVsBreadthChart
+          {overview.metadata?.comparisonScopeNote && <p className="mb-2 text-xs text-[#6B5653]">{overview.metadata.comparisonScopeNote}</p>}
+          {!isLoading && overview.metadata?.board === 'ALL' && overview.charts.indexVsBreadth.length === 0 ? <BenchmarkUnavailable /> : <IndexVsBreadthChart
             indexLabel={overview.metadata?.benchmarkLabel || 'Chỉ số'}
             data={sliceTail(overview.charts.indexVsBreadth)}
             isLoading={isLoading}
           />}
         </CardShell>
         <CardShell title={`Equal-Weighted Return vs. ${overview.metadata?.benchmarkLabel || 'Chỉ số đại diện'}`}>
-          {!isLoading && overview.metadata?.board === 'ALL' && !overview.metadata.benchmarkLabel ? <BenchmarkUnavailable /> : <EqualWeightVsIndexChart
+          {overview.metadata?.comparisonScopeNote && <p className="mb-2 text-xs text-[#6B5653]">{overview.metadata.comparisonScopeNote}</p>}
+          {!isLoading && overview.metadata?.board === 'ALL' && overview.charts.equalWeightVsIndex.length === 0 ? <BenchmarkUnavailable /> : <EqualWeightVsIndexChart
             indexLabel={overview.metadata?.benchmarkLabel || 'Chỉ số'}
             data={sliceTail(overview.charts.equalWeightVsIndex)}
             isLoading={isLoading}

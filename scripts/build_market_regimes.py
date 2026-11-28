@@ -35,7 +35,7 @@ def main():
                 "priority": ["NARROW_RALLY", "BROAD_RALLY", "BROAD_SELL_OFF", "CHOPPY", "QUIET"],
                 "index_rows_available": int(result.index_return_pct.notna().sum()),
                 "missing_index_policy": "Narrow candidate NOT_EVALUABLE; do not silently treat as false",
-                "ALL_benchmark": "none unless explicitly supplied as board ALL in index input",
+                "ALL_benchmark": "Same-date VNINDEX return from HOSE; reference only, not a three-board composite; ALL indicators retain HOSE+HNX+UPCOM",
                 "neutral_thresholds": "project implementation defaults, not specified numerically by source document",
                 "confirmation": "counts and named signals, never probabilities"}
     (folder / "market_regime_methodology.json").write_text(

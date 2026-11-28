@@ -150,6 +150,7 @@ def eod_payload(root, board="HOSE", trading_date=None):
     day = latest.tradingDate
     preview = preview_metadata(root, board, day)
     if preview['isPreview']:
+        dates = sorted(set(dates) | set(preview['availablePreviewDates']))
         history = history.copy()
         pending = history.tradingDate.gt(preview['confirmedThrough'])
         history.loc[pending, 'regime'] = 'UNCLASSIFIED'

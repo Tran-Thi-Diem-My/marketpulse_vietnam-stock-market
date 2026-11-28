@@ -13,12 +13,13 @@ test('opt-in 18–19 November preview shows real prices, UNKNOWN gaps, and resto
   const earlier = await (await request.get('/api/market/preview?board=HOSE&date=2026-11-18')).json();
   expect(earlier.data.metadata.validPriceStocks).toBe(385);
   expect(earlier.data.charts.indexVsBreadth.every((row: any) => row.date <= '2026-11-18')).toBe(true);
-  const missing = await (await request.get('/api/market/technical/history?board=HOSE&symbol=ABR&dataset=preview')).json();
+  const missing = await (await request.get('/api/market/technical/history?board=HOSE&symbol=ABR&dataset=preview&date=2026-11-19')).json();
   expect(missing.data.bars.at(-1)).toMatchObject({ date: '2026-11-19', reason: 'UNKNOWN', close: null, volume: null, ma20: null });
   expect((await request.get('/api/market/technical/history?dataset=../../data')).status()).toBe(400);
   await page.goto('/');
   await page.getByLabel('Nguồn dữ liệu EOD').selectOption('preview');
   await expect(page.getByLabel('Phiên EOD')).toContainText('2026-11-19', { timeout: 60000 });
+  await page.getByLabel('Phiên EOD').selectOption('2026-11-19');
   const notice = page.getByRole('region', { name: 'Dữ liệu xem trước chưa xác nhận' });
   await expect(notice).toContainText('379/410');
   await page.getByLabel('Phiên EOD').selectOption('2026-11-18');

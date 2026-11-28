@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from src.intraday.protocol import VN
 from src.intraday.stock_breadth_engine import StockBreadthEngine
-from src.intraday.stock_breadth_protocol import parse_trade, validate_symbols
+from src.intraday.stock_breadth_protocol import parse_trade, validate_symbols, SYMBOLS as PILOT_SYMBOLS
 from src.intraday.stock_trial import StockTrialCollector, StockTrialStore, load_trial_config
 from tests.test_stock_breadth_engine import DAY, envelope, reference_document
 from tests.test_stock_pilot_collector import FakeSocket
@@ -168,11 +168,17 @@ class StockTrialTests(unittest.TestCase):
 
     def test_all_eight_acceptance_criteria_are_required(self):
         universe = json.loads((ROOT / CONFIG['universe_file']).read_text(encoding='utf-8'))
-        accepted = json.loads((ROOT / CONFIG['acceptance_gate']).read_text(encoding='utf-8'))
-        accepted['criteria'][3]['status'] = 'PARTIAL'
-        with patch('src.intraday.stock_trial.read_json', side_effect=[CONFIG.copy(), universe, accepted]):
-            with self.assertRaisesRegex(ValueError, 'all eight'):
-                load_trial_config(ROOT)
+        # Test the gate contract without requiring a private local collection journal.
+        for index in range(8):
+            with self.subTest(criterion=f'AC-{index + 1:02d}'):
+                accepted = {'overall': 'PASS', 'symbols': list(PILOT_SYMBOLS),
+                            'criteria': [{'id': f'AC-{i:02d}', 'status': 'PASS'} for i in range(1, 9)]}
+                accepted['criteria'][index]['status'] = 'PARTIAL'
+                with patch('src.intraday.stock_trial.read_json',
+                           side_effect=[CONFIG.copy(), universe, accepted]) as reader:
+                    with self.assertRaisesRegex(ValueError, 'all eight'):
+                        load_trial_config(ROOT)
+                    self.assertEqual(reader.call_count, 3)
 
     def test_sixty_topics_and_partial_subscription_reconnect(self):
         with TemporaryDirectory() as tmp:

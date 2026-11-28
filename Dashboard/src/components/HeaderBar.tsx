@@ -31,6 +31,7 @@ interface HeaderBarProps {
 const SECTION_TITLES: Record<NavSectionId, string> = {
   overview: 'Tổng quan thị trường',
   analysis: 'Phân tích thị trường',
+  explainability: 'Giải thích & Kiểm chứng Market Regime',
   stocks: 'Cổ phiếu',
   technical: 'Biểu đồ kỹ thuật',
   sectors: 'Ngành & Dòng tiền',

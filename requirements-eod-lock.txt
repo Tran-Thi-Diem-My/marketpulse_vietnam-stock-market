@@ -1,4 +1,6 @@
 # Reproducible EOD & Market Regime dependency constraints for Windows & Linux runners (Python >=3.11)
+# Stage F: versions retained after regression; see report/eod_stageF_acceptance_20261127/report.md.
+# This is a constraints list: dotenv/tzdata remain ranges, not a fully hash-locked environment.
 requests==2.34.2
 python-dotenv>=1.0.0,<2.0.0
 pandas==3.1.1

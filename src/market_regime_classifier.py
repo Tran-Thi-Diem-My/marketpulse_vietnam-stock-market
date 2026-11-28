@@ -57,7 +57,8 @@ def prepare_regime_features(indicators, stock_data, index_returns=None, config=N
 
     liquidity MA20 excludes today. Five-session sign changes compare four
     adjacent pairs; a zero does not count as a sign reversal or bridge a gap.
-    ALL has no automatically chosen benchmark index.
+    ALL retains three-board indicators and uses same-session VNINDEX from HOSE
+    as a reference benchmark, not as a composite index of the three boards.
     """
     cfg = config or RegimeConfig()
     daily = normalize(indicators)
@@ -87,8 +88,28 @@ def prepare_regime_features(indicators, stock_data, index_returns=None, config=N
         unique(index, "index_returns")
         if "index_symbol" not in index:
             index["index_symbol"] = pd.NA
+        if daily.board.eq('ALL').any():
+            hose = index[index.board.eq('HOSE')].copy()
+            wrong = hose.index_symbol.notna() & hose.index_symbol.ne('VNINDEX')
+            if wrong.any():
+                raise ValueError('ALL reference requires HOSE VNINDEX, not another index')
+            reference = hose[hose.index_symbol.eq('VNINDEX').fillna(False)].copy()
+            reference['board'] = 'ALL'
+            explicit = index[index.board.eq('ALL')]
+            if not explicit.empty:
+                check = explicit.merge(reference[KEYS + ['index_return_pct']], on=KEYS, how='left',
+                                       suffixes=('_provided', '_reference'), indicator=True)
+                same = (check.index_return_pct_provided.eq(check.index_return_pct_reference)
+                        | (check.index_return_pct_provided.isna() & check.index_return_pct_reference.isna()))
+                if (not check._merge.eq('both').all() or not same.all()
+                        or not explicit.index_symbol.eq('VNINDEX').fillna(False).all()):
+                    raise ValueError('Conflicting ALL reference: must match same-date HOSE VNINDEX')
+            index = pd.concat([index[~index.board.eq('ALL')], reference], ignore_index=True)
         daily = daily.merge(index[KEYS + ["index_return_pct", "index_symbol"]],
                             on=KEYS, how="left", validate="one_to_one")
+    daily['benchmark_board'] = daily.board.where(daily.board.ne('ALL'), 'HOSE')
+    daily['benchmark_scope'] = np.where(daily.board.eq('ALL'), 'HOSE_REFERENCE_NOT_THREE_BOARD_INDEX', 'OWN_BOARD_INDEX')
+    daily['indicator_scope'] = np.where(daily.board.eq('ALL'), 'HOSE+HNX+UPCOM', daily.board)
     numeric = ["net_breadth_pct", "median_return_pct", "ew_return_pct", "ad_ratio",
                "avg_absolute_return_pct", "return_dispersion_pct", "up_value", "down_value",
                "net_breadth_ma5", "ad_line", "coverage_pct", "n_valid", "index_return_pct"]
@@ -134,6 +155,42 @@ def _or(*items):
     return None if any(x is None for x in items) else False
 
 
+def primary_rule_evidence(row, config=None):
+    """Single source for primary predicates, tri-state results and numeric evidence."""
+    cfg = config or RegimeConfig()
+    def value(key):
+        v = row.get(key, np.nan)
+        return float(v) if pd.notna(v) and np.isfinite(float(v)) else None
+    def compare(left, right, operator):
+        a, b = value(left), value(right) if isinstance(right, str) else right
+        state = None if a is None or b is None else bool({'GT': lambda: a > b, 'LT': lambda: a < b,
+            'LE': lambda: a <= b, 'ABS_LE': lambda: abs(a) <= b}[operator]())
+        return {'field': left, 'thresholdField': right if isinstance(right, str) else None,
+                'operator': operator, 'left': a, 'right': b, 'value': state}
+    def combine(operator, *children):
+        return {'operator': operator, 'children': list(children),
+                'value': (_and if operator == 'AND' else _or)(*(child['value'] for child in children))}
+    signs = []
+    for field, eps in [('net_breadth_pct', cfg.neutral_breadth_pct), ('median_return_pct', cfg.neutral_median_return_pct), ('ew_return_pct', cfg.neutral_ew_return_pct)]:
+        v = value(field)
+        if v is not None and abs(v) > eps: signs.append(int(np.sign(v)))
+    conflict = (min(signs) < 0 < max(signs)) if signs else False
+    if len(signs) < 2 and any(value(field) is None for field in ['net_breadth_pct','median_return_pct','ew_return_pct']): conflict = None
+    gt = lambda a, b: compare(a, b, 'GT')
+    lt = lambda a, b: compare(a, b, 'LT')
+    le = lambda a, b: compare(a, b, 'LE')
+    near = lambda a, b: compare(a, b, 'ABS_LE')
+    return {
+        'NARROW_RALLY': combine('AND', gt('index_return_pct',0), combine('OR',le('net_breadth_pct',cfg.neutral_breadth_pct),le('median_return_pct',0))),
+        'BROAD_RALLY': combine('AND',gt('net_breadth_pct','breadth_q75'),gt('net_breadth_pct',0),gt('median_return_pct',0),gt('ew_return_pct',0)),
+        'BROAD_SELL_OFF': combine('AND',lt('net_breadth_pct','breadth_q25'),lt('net_breadth_pct',0),lt('median_return_pct',0),lt('ew_return_pct',0)),
+        'CHOPPY': combine('AND',gt('return_dispersion_pct','dispersion_q75'),combine('OR',near('net_breadth_pct',cfg.neutral_breadth_pct),
+            {'field':'direction_conflict','operator':'DIRECTION_CONFLICT','value':conflict,'inputs':{k:value(k) for k in ['net_breadth_pct','median_return_pct','ew_return_pct']},
+             'neutralBounds':{'net_breadth_pct':cfg.neutral_breadth_pct,'median_return_pct':cfg.neutral_median_return_pct,'ew_return_pct':cfg.neutral_ew_return_pct}})),
+        'QUIET': combine('AND',lt('avg_absolute_return_pct','aar_q25'),lt('return_dispersion_pct','dispersion_q25'),lt('liquidity_ratio_20',cfg.low_liquidity_ratio)),
+    }
+
+
 def classify_one(row, config=None):
     """Return explicit tri-state candidates, reasons, confirmations and conflicts."""
     cfg = config or RegimeConfig()
@@ -152,30 +209,7 @@ def classify_one(row, config=None):
     def near(a, bound): return compare(a, bound, lambda x, y: abs(x) <= y)
 
     signals = {}
-    direction_signs = []
-    for name, eps in (("net_breadth_pct", cfg.neutral_breadth_pct),
-                      ("median_return_pct", cfg.neutral_median_return_pct),
-                      ("ew_return_pct", cfg.neutral_ew_return_pct)):
-        v = value(name)
-        if v is not None and abs(v) > eps:
-            direction_signs.append(int(np.sign(v)))
-    conflict = (min(direction_signs) < 0 < max(direction_signs)) if direction_signs else False
-    if len(direction_signs) < 2 and any(value(x) is None for x in
-                                       ("net_breadth_pct", "median_return_pct", "ew_return_pct")):
-        conflict = None
-    candidates = {
-        "NARROW_RALLY": _and(gt("index_return_pct", 0),
-                             _or(le("net_breadth_pct", cfg.neutral_breadth_pct), le("median_return_pct", 0))),
-        "BROAD_RALLY": _and(gt("net_breadth_pct", "breadth_q75"), gt("net_breadth_pct", 0),
-                            gt("median_return_pct", 0), gt("ew_return_pct", 0)),
-        "BROAD_SELL_OFF": _and(lt("net_breadth_pct", "breadth_q25"), lt("net_breadth_pct", 0),
-                               lt("median_return_pct", 0), lt("ew_return_pct", 0)),
-        "CHOPPY": _and(gt("return_dispersion_pct", "dispersion_q75"),
-                       _or(near("net_breadth_pct", cfg.neutral_breadth_pct), conflict)),
-        "QUIET": _and(lt("avg_absolute_return_pct", "aar_q25"),
-                      lt("return_dispersion_pct", "dispersion_q25"),
-                      lt("liquidity_ratio_20", cfg.low_liquidity_ratio)),
-    }
+    candidates = {label: evidence['value'] for label, evidence in primary_rule_evidence(row, cfg).items()}
     required = ("coverage_pct", "n_valid", "net_breadth_pct", "median_return_pct", "ew_return_pct")
     missing = [col for col in required if value(col) is None]
     quality = not missing and cfg.min_coverage_pct <= value("coverage_pct") <= 100 and value("n_valid") >= cfg.min_valid_stocks

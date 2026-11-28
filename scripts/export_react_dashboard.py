@@ -24,6 +24,6 @@ if __name__ == "__main__":
     else:
         from src.react_dashboard_data import eod_payload, intraday_payload
         from src.eod_preview import preview_source
-        with preview_source(ROOT, args.preview and args.mode == 'eod'):
+        with preview_source(ROOT, args.preview and args.mode == 'eod', args.date):
             result = eod_payload(ROOT, args.board, args.date) if args.mode == "eod" else intraday_payload(ROOT, args.date)
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))

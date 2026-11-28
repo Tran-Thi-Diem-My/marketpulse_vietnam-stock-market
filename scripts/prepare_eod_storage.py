@@ -12,7 +12,7 @@ sys.path.insert(0,str(ROOT))
 from src.eod_sync.core import atomic_json,normalize_posix_ref,posix_relpath,resolve_manifest_path
 
 OUT=ROOT/'report/eod_stageC_storage_20261125'
-ALLOWED_SUFFIXES={'.csv','.json','.jsonl','.parquet','.txt'}
+ALLOWED_SUFFIXES={'.csv','.json','.jsonl','.parquet','.txt','.png','.svg','.html'}
 
 
 def sha(path):

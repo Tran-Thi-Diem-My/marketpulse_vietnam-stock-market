@@ -2,7 +2,7 @@ import { EmptyDataState } from './ui/CardShell';
 
 export function BenchmarkUnavailable() {
   return <EmptyDataState
-    label="ALL chưa cấu hình chỉ số đại diện"
-    hint="Dữ liệu Net Breadth và EW Return vẫn có. Chọn HOSE, HNX hoặc UPCOM để so sánh với chỉ số cùng sàn; xem giá trị ALL trong mục 9 chỉ báo thị trường."
+    label="Thiếu dữ liệu VN-Index cùng phiên để so sánh"
+    hint="ALL dùng VN-Index (HOSE) làm benchmark; các chỉ báo vẫn tính trên cả ba sàn. Giá trị Net Breadth và EW Return xem trong mục 9 chỉ báo thị trường."
   />;
 }

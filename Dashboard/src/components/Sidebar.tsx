@@ -26,6 +26,7 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'overview', label: 'Tổng quan thị trường', icon: Home },
   { id: 'analysis', label: 'Phân tích thị trường', icon: BarChart3 },
+  { id: 'explainability', label: 'Giải thích & Kiểm chứng', icon: BookOpen },
   { id: 'stocks', label: 'Cổ phiếu', icon: TrendingUp },
   { id: 'technical', label: 'Biểu đồ kỹ thuật', icon: ChartCandlestick },
   { id: 'sectors', label: 'Ngành & Dòng tiền', icon: Layers },

@@ -1,6 +1,8 @@
 # Hướng dẫn Vận hành GitHub Actions Daily EOD & Kết nối Google Drive Cloud Storage
 
-Tài liệu này mô tả luồng vận hành 20 bước của workflow [`.github/workflows/daily_eod.yml`](file:///d:/CKy%20GPM1/marketpulse_vietnam-stock-market/.github/workflows/daily_eod.yml), cơ chế kiểm soát publisher (`TASK-D04`), và hướng dẫn thiết lập Google Drive API cho GitHub-hosted Linux runner.
+Tài liệu này mô tả luồng vận hành 20 bước của workflow [`.github/workflows/daily_eod.yml`](../.github/workflows/daily_eod.yml), cơ chế kiểm soát publisher (`TASK-D04`), và hướng dẫn thiết lập Google Drive API cho GitHub-hosted Linux runner.
+
+Đã nghiệm thu cloud thực ở Giai đoạn E: [run 46029289868](https://github.com/Tran-Thi-Diem-My/marketpulse_vietnam-stock-market/actions/runs/46029289868), Provisional đến 27/11, Historical giữ 17/11. Workflow đã hiện diện trên nhánh mặc định `main` khi kiểm tra chỉ đọc ở Giai đoạn F. Các sửa lỗi F hiện nằm ở workspace, chưa được đẩy lên GitHub. [Bằng chứng và giới hạn](../report/eod_stageF_acceptance_20261127/report.md).
 
 ---
 
@@ -17,7 +19,7 @@ Workflow `Daily EOD Market Analytics Pipeline` chạy trên `ubuntu-24.04` với
 
 ## 2. Luồng vận hành 20 bước (`TASK-D03`)
 
-Script [`scripts/cloud_eod_runner.py`](file:///d:/CKy%20GPM1/marketpulse_vietnam-stock-market/scripts/cloud_eod_runner.py) thực thi tuần tự 20 bước và ghi log chi tiết từng bước:
+Script [`scripts/cloud_eod_runner.py`](../scripts/cloud_eod_runner.py) thực thi tuần tự 20 bước và ghi log chi tiết từng bước:
 1. Checkout source đã kiểm soát.
 2. Cài đặt và xác minh dependencies (`requirements-eod-lock.txt`) + timezone `Asia/Ho_Chi_Minh`.
 3. Restore bootstrap vào thư mục runtime sạch.
@@ -46,8 +48,8 @@ Script [`scripts/cloud_eod_runner.py`](file:///d:/CKy%20GPM1/marketpulse_vietnam
 
 ## 3. Kiểm soát Publisher giữa Windows và Cloud (`TASK-D04`)
 
-- **Cơ chế khóa phân tán và CAS:** Trước khi thực thi, runner gọi `acquire_publisher_lease(store, holder_id, ttl_seconds=1800)` ghi nhận lease bằng CAS vào `status/publisher_lease.json`, đồng thời bước 17 sử dụng ETag CAS (`commit_channel(..., expected_etag=...)`) để chặn tuyệt đối việc hai tiến trình ghi đè active manifest của nhau.
-- **Không tắt sớm Windows Scheduler:** Giữ nguyên Windows Task `MarketPulse-DailyOHLCV-Sync` và `MarketPulseVietnam_GoogleDrive_Backup` cho đến khi người dùng hoàn tất thiết lập Google Drive API Secrets trên GitHub và nghiệm thu chế độ `cloud-run`.
+- **Cơ chế khóa phân tán và CAS:** Cloud runner dùng lease `ttl_seconds=3600` (job timeout 45 phút), bước 17 dùng ETag CAS `commit_channel(..., expected_etag=...)`. Chưa có heartbeat hay giao dịch nguyên tử xuyên hai kênh; kiểm thử tranh chấp dùng store cô lập, chưa có stress test nhiều publisher thật trên Drive.
+- **Windows Scheduler:** Giai đoạn F giữ nguyên lịch thu thập và backup. Việc chuyển quyền publisher cần điều phối riêng; không suy ra rằng backup ZIP là publisher EOD.
 - **Bảo toàn tuyệt đối WebSocket VN-Index:** Tuyệt đối không thay đổi hoặc can thiệp bộ thu thập WebSocket VN-Index intraday trên máy local.
 
 ---
@@ -78,7 +80,7 @@ Script [`scripts/cloud_eod_runner.py`](file:///d:/CKy%20GPM1/marketpulse_vietnam
 
 #### Cách B — Dùng Service Account JSON
 1. Trong Google Cloud Console → `IAM & Admin` → `Service Accounts` → `Create Service Account` → tab `Keys` → `Add Key` → `Create new key` (`JSON`).
-2. Mở thư mục `MarketPulseVietnam_Backup` trên Google Drive → bấm **Share (Chia sẻ)** cho địa chỉ email của Service Account (`...@...iam.gserviceaccount.com`) với quyền **Editor**.
+2. Dùng **Shared Drive** hoặc danh tính người dùng được ủy quyền phù hợp. Chỉ chia sẻ thư mục My Drive cá nhân với quyền Editor không cấp quota lưu trữ cho service account. Tài khoản cá nhân 400 GB nên dùng OAuth ở Cách A. [Giới hạn quota chính thức](https://developers.google.com/workspace/drive/api/guides/handle-errors#storagequotaexceeded).
 3. Thêm 2 Repository Secrets trên GitHub:
    - `GDRIVE_FOLDER_ID`
    - `GDRIVE_SERVICE_ACCOUNT_JSON` (dán toàn bộ nội dung file JSON).
