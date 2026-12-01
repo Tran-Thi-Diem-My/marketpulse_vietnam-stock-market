@@ -1,5 +1,6 @@
 
 # Secrets
+.vercel/
 .env
 .env.*
 !.env.example

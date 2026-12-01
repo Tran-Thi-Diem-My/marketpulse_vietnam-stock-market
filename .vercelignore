@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.env.*
+**/node_modules
+**/__pycache__
+**/*.pyc
+.tmp
+data
+report
+logs
+tests
+Dashboard/tests
+Dashboard/test-results
+Dashboard/dist
+marketpulse_grading_data.zip

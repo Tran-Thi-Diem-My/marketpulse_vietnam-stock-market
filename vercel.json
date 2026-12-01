@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm --prefix Dashboard run build",
+  "installCommand": "npm --prefix Dashboard ci",
+  "outputDirectory": "Dashboard/dist",
+  "regions": ["sin1"],
+  "functions": {
+    "api/market.py": { "maxDuration": 300, "includeFiles": "src/**", "excludeFiles": "{data,report,logs,.venv,Dashboard/node_modules,Dashboard/tests,tests}/**" }
+  },
+  "rewrites": [
+    { "source": "/api/market/:route*", "destination": "/api/market?route=:route*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

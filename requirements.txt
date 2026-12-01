@@ -1,5 +1,7 @@
 requests>=2.31.0,<3.0.0
 python-dotenv>=1.0.0,<2.0.0
+# Hosted dashboard API shares the verified Python data adapters.
+-r api/requirements.txt
 pandas>=2.2.0,<4.0.0
 numpy>=1.26.0,<3.0.0
 matplotlib>=3.8.0,<4.0.0
