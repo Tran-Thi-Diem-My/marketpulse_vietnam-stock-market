@@ -25,7 +25,9 @@ export function DataContext({ overview }: { overview: MarketOverviewPayload }) {
       {meta.comparisonScopeNote && <p className="font-semibold">{meta.comparisonScopeNote}</p>}
       {meta.warnings.map(w => <p key={w}>{w}</p>)}
       <p className="text-[11px] text-[#6B5653] mt-1">
-        Giới hạn chất lượng dữ liệu legacy: Nến BNW ngày 14/04/2026 (UPCOM) được giữ nguyên trong Quarantine Registry (chưa áp quarantine vào lịch sử chính thức); chuỗi lịch sử xác nhận dừng ở {meta.confirmedHistoricalThrough || '2026-11-17'}, tách biệt hoàn toàn với kênh Provisional.
+        {(meta.confirmedHistoricalThrough || '2026-11-17') > '2026-11-17'
+          ? `Chính sách chất lượng đã phê duyệt: Nến BNW ngày 14/04/2026 (UPCOM) đã được cách ly có phê duyệt khỏi bản phân tích (raw gốc vẫn bảo toàn); chuỗi lịch sử xác nhận đã cập nhật đến ${meta.confirmedHistoricalThrough}.`
+          : `Giới hạn chất lượng dữ liệu legacy: Nến BNW ngày 14/04/2026 (UPCOM) được giữ nguyên trong Quarantine Registry (chưa áp quarantine vào lịch sử chính thức); chuỗi lịch sử xác nhận dừng ở ${meta.confirmedHistoricalThrough || '2026-11-17'}, tách biệt hoàn toàn với kênh Provisional.`}
       </p>
     </div>
     <details className="rounded-xl border border-[#EAE0D5] bg-white p-3"><summary className="cursor-pointer text-sm font-semibold text-[#7F1D1D]">9 chỉ báo thị trường · {meta.board}</summary>

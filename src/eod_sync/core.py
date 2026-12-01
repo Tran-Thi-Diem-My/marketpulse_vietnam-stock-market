@@ -1251,6 +1251,13 @@ def build_update_plan(
     actionable: list[str] = []
 
     use_retry_gate = bool(enforce_retry_policy) if enforce_retry_policy is not None else (config is not None or scheduled)
+    rem_policy = None
+    if latest_evidence_at is None:
+        from src.eod_sync.scoped_quality import load_approved_remediation_policy
+        rem_policy = load_approved_remediation_policy(root)
+        if rem_policy and rem_policy.get('approved_at'):
+            latest_evidence_at = str(rem_policy['approved_at'])
+    has_approved_quarantine = bool(rem_policy and rem_policy.get('approved_quarantine_events'))
     eff_cfg = config if config is not None else (
         json.loads((root / 'configs/daily_ohlcv_sync.json').read_text(encoding='utf-8'))
         if (root / 'configs/daily_ohlcv_sync.json').is_file() else {}
@@ -1266,8 +1273,21 @@ def build_update_plan(
         st = info['session_status']
         if st == 'PUBLISHED':
             continue
-        if 'INVALID_RETAINED_HISTORY_REQUIRES_REFRESH' in info.get('error_summary', []) and all(
-            info['boards'][b]['completed_sources'] == EXPECTED_SOURCES for b in BOARDS
+        remediated_after_attempt = False
+        if (
+            has_approved_quarantine
+            and latest_evidence_at
+            and info.get('last_attempt_at')
+            and (not latest_pub or day > latest_pub)
+        ):
+            try:
+                remediated_after_attempt = pd.Timestamp(latest_evidence_at) > pd.Timestamp(info['last_attempt_at'])
+            except Exception:
+                remediated_after_attempt = False
+        if (
+            not remediated_after_attempt
+            and 'INVALID_RETAINED_HISTORY_REQUIRES_REFRESH' in info.get('error_summary', [])
+            and all(info['boards'][b]['completed_sources'] == EXPECTED_SOURCES for b in BOARDS)
         ):
             invalid_retained.append(day)
             continue
