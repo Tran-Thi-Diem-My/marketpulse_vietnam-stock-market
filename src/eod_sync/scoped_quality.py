@@ -355,6 +355,45 @@ def stage_analytics_layers(root,candidate,gate,daily,coverage):
     return manifests
 
 
+def load_approved_remediation_policy(root: Path | str) -> dict | None:
+    """Load optional user-approved production remediation policy from configs/approved_remediation_policy.json."""
+    path = Path(root).resolve() / 'configs/approved_remediation_policy.json'
+    if not path.is_file():
+        return None
+    try:
+        policy = json.loads(path.read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(policy, dict) or policy.get('enabled') is not True:
+        return None
+    return policy
+
+
+def matching_lifecycle_rule(policy: dict | None, board: str, symbol: str, day: str) -> dict | None:
+    if not policy:
+        return None
+    for rule in policy.get('verified_exchange_lifecycle_rules', []):
+        if (
+            rule.get('board') == board
+            and rule.get('symbol') == symbol
+            and str(rule.get('effective_from', ''))[:10] <= day <= str(rule.get('effective_to', '9999-12-31'))[:10]
+        ):
+            return rule
+    return None
+
+
+def approved_quarantine_key_set(policy: dict | None) -> set[tuple[str, str, str]]:
+    if not policy:
+        return set()
+    return {
+        (str(ev['board']), str(ev['symbol']), str(ev['trading_date'])[:10])
+        for ev in policy.get('approved_quarantine_events', [])
+        if ev.get('approval_status') == 'USER_APPROVED'
+        and ev.get('resolution_status', 'OPEN') == 'OPEN'
+        and ev.get('quarantine_scope') == 'STOCK_DAY'
+    }
+
+
 def load_verified_events(root: Path, run: Path | None = None) -> list[dict]:
     """Load optional verified lifecycle/no-trade evidence events if present."""
     events: list[dict] = []
@@ -408,6 +447,8 @@ def build_pipeline_quality_artifacts(
     regimes: pd.DataFrame,
     raw_integrity: bool = True,
     as_of: str | None = None,
+    remediation_policy: dict | None = None,
+    quarantined_rows: pd.DataFrame | None = None,
 ) -> dict:
     """Generate Availability Classification, Coverage Sidecar, Quarantine Registry, and Scoped Quality Gate artifacts."""
     from src.eod_sync.quality_audit import verified_historical_pairs
@@ -417,6 +458,11 @@ def build_pipeline_quality_artifacts(
     candidate = Path(candidate).resolve()
     as_of_ts = as_of or datetime.now(timezone.utc).isoformat()
     ev_list = load_verified_events(root, run)
+    policy = load_approved_remediation_policy(root) if remediation_policy is None else remediation_policy
+    dual_no_trade_enabled = bool(
+        policy and policy.get('dual_endpoint_no_trade_verification', {}).get('enabled') is True
+    )
+    approved_q_keys = approved_quarantine_key_set(policy)
 
     raw_manifest_path = run / 'raw_manifest.json'
     raw_ref = posix_relpath(raw_manifest_path, root) if raw_manifest_path.is_file() and raw_manifest_path.is_relative_to(root) else 'raw_manifest.json'
@@ -497,20 +543,70 @@ def build_pipeline_quality_artifacts(
                 'supersession': '',
             })
     full_resolution = pd.DataFrame(res_rows)
+
+    # Apply approved dual-endpoint no-trade & verified exchange lifecycle rules when enabled in production policy
+    if dual_no_trade_enabled:
+        m_ref = m_norm.copy()
+        m_ref['refPrice_num'] = pd.to_numeric(m_ref.get('refPrice'), errors='coerce')
+        valid_master_keys = set(
+            m_ref.loc[m_ref['refPrice_num'].gt(0), KEYS].itertuples(index=False, name=None)
+        )
+        full_resolution.loc[full_resolution['availability_status'].eq('VALID'), 'eligibility_status'] = 'ELIGIBLE'
+        for rule in policy.get('verified_exchange_lifecycle_rules', []):
+            r_mask = (
+                full_resolution['board'].eq(rule['board'])
+                & full_resolution['symbol'].eq(rule['symbol'])
+                & full_resolution['tradingDate'].ge(str(rule['effective_from'])[:10])
+                & full_resolution['tradingDate'].le(str(rule['effective_to'])[:10])
+                & full_resolution['availability_status'].eq('EMPTY_UNRESOLVED')
+            )
+            if r_mask.any():
+                full_resolution.loc[r_mask, 'availability_status'] = 'INELIGIBLE'
+                full_resolution.loc[r_mask, 'eligibility_status'] = 'INELIGIBLE'
+                full_resolution.loc[r_mask, 'evidence_source'] = rule.get('evidence_source', 'OFFICIAL_EXCHANGE_DOCUMENT')
+                full_resolution.loc[r_mask, 'reason_code'] = rule.get('reason_code', 'VERIFIED_LIFECYCLE_INTERVAL')
+
+        empty_mask = full_resolution['availability_status'].eq('EMPTY_UNRESOLVED')
+        if empty_mask.any():
+            in_master = np.array(
+                [(r.board, r.symbol, r.tradingDate) in valid_master_keys for r in full_resolution.loc[empty_mask, KEYS].itertuples(index=False)],
+                dtype=bool,
+            )
+            empty_idx = full_resolution.index[empty_mask]
+            no_trade_idx = empty_idx[in_master]
+            absent_idx = empty_idx[~in_master]
+            if len(no_trade_idx):
+                full_resolution.loc[no_trade_idx, 'availability_status'] = 'VERIFIED_NO_TRADE'
+                full_resolution.loc[no_trade_idx, 'eligibility_status'] = 'ELIGIBLE'
+                full_resolution.loc[no_trade_idx, 'evidence_source'] = 'DUAL_ENDPOINT_OHLC_SUMMARY_ZERO_MATCH_PLUS_MASTERDATA'
+                full_resolution.loc[no_trade_idx, 'reason_code'] = 'DUAL_ENDPOINT_CONFIRMED_ZERO_MATCH_NO_RETURN_IMPUTED'
+            if len(absent_idx):
+                full_resolution.loc[absent_idx, 'availability_status'] = 'INELIGIBLE'
+                full_resolution.loc[absent_idx, 'eligibility_status'] = 'INELIGIBLE'
+                full_resolution.loc[absent_idx, 'evidence_source'] = 'ABSENT_SAME_DATE_MASTERDATA_AND_DUAL_ENDPOINT_EMPTY'
+                full_resolution.loc[absent_idx, 'reason_code'] = 'NOT_LISTED_IN_SAME_DATE_MASTERDATA'
+
     target_days = sorted(audit_norm['tradingDate'].unique().tolist())
     target_resolution = full_resolution[full_resolution.tradingDate.isin(target_days)].copy()
     full_resolution.to_csv(candidate / 'stock_day_resolution.csv', index=False, encoding='utf-8-sig')
     target_resolution.to_csv(run / 'stock_day_resolution.csv', index=False, encoding='utf-8-sig')
 
-    # 2. Quarantine Registry for invalid candles (production_approved=False, never auto-exempted)
+    # 2. Quarantine Registry for invalid candles (apply approved events only when policy explicitly authorizes)
     ohlc_cols = ['open', 'high', 'low', 'close', 'volume', 'value']
     bad_rows = o_norm[invalid_ohlcv(o_norm)]
+    if quarantined_rows is not None and len(quarantined_rows):
+        q_norm = quarantined_rows.copy()
+        if pd.api.types.is_datetime64_any_dtype(q_norm['tradingDate']):
+            q_norm['tradingDate'] = q_norm['tradingDate'].dt.strftime('%Y-%m-%d')
+        else:
+            q_norm['tradingDate'] = q_norm['tradingDate'].astype(str).str.slice(0, 10)
+        bad_rows = pd.concat([bad_rows, q_norm], ignore_index=True).drop_duplicates(KEYS)
     ohlcv_csv_path = candidate / 'processed/market_ohlcv_full.csv'
     ohlcv_ref = posix_relpath(ohlcv_csv_path, root) if ohlcv_csv_path.is_file() and ohlcv_csv_path.is_relative_to(root) else 'processed/market_ohlcv_full.csv'
     ohlcv_sha = digest(ohlcv_csv_path) if ohlcv_csv_path.is_file() else ''
-    whole_events, field_events = [], []
+    whole_events, field_events, approved_events = [], [], []
     for row in bad_rows.to_dict('records'):
-        identity = {'board': row['board'], 'symbol': row['symbol'], 'trading_date': str(row['tradingDate'])[:10]}
+        identity = {'board': str(row['board']), 'symbol': str(row['symbol']), 'trading_date': str(row['tradingDate'])[:10]}
         disputed = []
         if row['open'] > row['high']:
             disputed += ['open', 'high']
@@ -523,14 +619,33 @@ def build_pipeline_quality_artifacts(
         if not disputed:
             disputed = list(ohlc_cols)
         orig_vals = {k: row[k] for k in ohlc_cols}
-        whole_events.append(registry_event(identity, 'STOCK_DAY', ohlc_cols, orig_vals, ohlcv_ref, ohlcv_sha, 'INVALID_OHLC_ENVELOPE', as_of_ts))
-        field_events.append(registry_event(identity, 'FIELDS', sorted(set(disputed)), orig_vals, ohlcv_ref, ohlcv_sha, 'INVALID_OHLC_ENVELOPE', as_of_ts))
+        w_ev = registry_event(identity, 'STOCK_DAY', ohlc_cols, orig_vals, ohlcv_ref, ohlcv_sha, 'INVALID_OHLC_ENVELOPE', as_of_ts)
+        f_ev = registry_event(identity, 'FIELDS', sorted(set(disputed)), orig_vals, ohlcv_ref, ohlcv_sha, 'INVALID_OHLC_ENVELOPE', as_of_ts)
+        if (identity['board'], identity['symbol'], identity['trading_date']) in approved_q_keys:
+            w_ev['approval_status'] = 'USER_APPROVED'
+            w_ev['approved_by'] = policy.get('approved_by', 'USER_APPROVED')
+            approved_events.append(w_ev)
+            q_res_mask = (
+                full_resolution['board'].eq(identity['board'])
+                & full_resolution['symbol'].eq(identity['symbol'])
+                & full_resolution['tradingDate'].eq(identity['trading_date'])
+            )
+            full_resolution.loc[q_res_mask, 'availability_status'] = 'INVALID_DATA'
+            full_resolution.loc[q_res_mask, 'eligibility_status'] = 'ELIGIBLE'
+            full_resolution.loc[q_res_mask, 'reason_code'] = 'QUARANTINED_WHOLE_STOCK_DAY_USER_APPROVED'
+        whole_events.append(w_ev)
+        field_events.append(f_ev)
+
+    if approved_events:
+        full_resolution.to_csv(candidate / 'stock_day_resolution.csv', index=False, encoding='utf-8-sig')
+        target_resolution = full_resolution[full_resolution.tradingDate.isin(target_days)].copy()
+        target_resolution.to_csv(run / 'stock_day_resolution.csv', index=False, encoding='utf-8-sig')
 
     q_registry = {
         'policy_version': POLICY_VERSION,
-        'scope': 'OBSERVED_INVALID_CANDLE_REGISTRY',
-        'production_approved': False,
-        'events': [],
+        'scope': 'USER_APPROVED_PRODUCTION_QUARANTINE' if approved_events else 'OBSERVED_INVALID_CANDLE_REGISTRY',
+        'production_approved': bool(approved_events and len(approved_events) == len(whole_events)),
+        'events': approved_events,
         'whole_stock_day_events': whole_events,
         'field_experiment_events': field_events,
     }
@@ -541,9 +656,13 @@ def build_pipeline_quality_artifacts(
     atomic_json(candidate / 'indicator_dependency_map.json', dependency_map())
     panel = pd.read_csv(candidate / 'processed/market_stock_daily.csv')
     panel['tradingDate'] = panel['tradingDate'].astype(str).str.slice(0, 10)
-    # Note: in unapproved production mode, events=() so invalid candles are not waived;
-    # we pass whole_events only to mark quarantined/invalid counts accurately without removing rows from panel.
-    sidecar = coverage_sidecar(full_resolution, panel, events=(), provenance=raw_ref, listed_verified=False)
+    sidecar = coverage_sidecar(
+        full_resolution,
+        panel,
+        events=approved_events,
+        provenance=raw_ref,
+        listed_verified=bool(dual_no_trade_enabled),
+    )
     sidecar.to_csv(candidate / 'coverage_sidecar.csv', index=False, encoding='utf-8-sig')
     target_sidecar = sidecar[sidecar.tradingDate.isin(target_days)].copy()
     target_sidecar.to_csv(run / 'coverage_sidecar.csv', index=False, encoding='utf-8-sig')
@@ -563,7 +682,14 @@ def build_pipeline_quality_artifacts(
     regimes_norm = regimes.copy()
     regimes_norm['tradingDate'] = pd.to_datetime(regimes_norm['tradingDate']).dt.strftime('%Y-%m-%d')
 
-    gates = scoped_gates(sidecar, daily_norm, regimes_norm, raw_integrity=raw_integrity, expected_sessions=expected_cal)
+    gates = scoped_gates(
+        sidecar,
+        daily_norm,
+        regimes_norm,
+        raw_integrity=raw_integrity,
+        expected_sessions=expected_cal,
+        allow_approved_quarantine=bool(approved_events),
+    )
     gates.to_csv(candidate / 'scoped_readiness.csv', index=False, encoding='utf-8-sig')
     target_gates = gates[gates.tradingDate.isin(target_days)].copy()
     target_gates.to_csv(run / 'scoped_readiness.csv', index=False, encoding='utf-8-sig')

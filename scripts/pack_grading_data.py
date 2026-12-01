@@ -127,11 +127,22 @@ def collect_bundle_paths(root: Path) -> tuple[list[Path], dict]:
             if p.is_file():
                 files.add(p.resolve())
 
-    # 3. Active Provisional Release (pack full manifest closure so verify_candidate_manifest passes 100%)
+    # 3. Active Provisional Release + verified previous_release (pack full manifest closure so verify_candidate_manifest passes 100%)
+    prov_ptr_path = root / 'data/eod_sync/provisional_active.json'
+    prov_dirs: list[Path] = []
     prov_dir = read_pointer_release(root, 'data/eod_sync/provisional_active.json')
     if prov_dir is not None:
         meta['provisional_release'] = prov_dir.relative_to(root).as_posix()
-        prov_manifest_path = prov_dir / 'manifest.json'
+        prov_dirs.append(prov_dir)
+    if prov_ptr_path.is_file():
+        prev_rel = str(json.loads(prov_ptr_path.read_text(encoding='utf-8-sig')).get('previous_release', '')).replace('\\', '/').strip()
+        if prev_rel:
+            prev_dir = (root / prev_rel).resolve()
+            if prev_dir.is_relative_to(root.resolve()) and prev_dir.is_dir() and prev_dir not in prov_dirs:
+                meta['previous_provisional_release'] = prev_dir.relative_to(root).as_posix()
+                prov_dirs.append(prev_dir)
+    for pdir in prov_dirs:
+        prov_manifest_path = pdir / 'manifest.json'
         if prov_manifest_path.is_file():
             files.add(prov_manifest_path.resolve())
             prov_manifest = json.loads(prov_manifest_path.read_text(encoding='utf-8-sig'))
@@ -140,8 +151,8 @@ def collect_bundle_paths(root: Path) -> tuple[list[Path], dict]:
             )
             for rel in sorted(declared | set(PROVISIONAL_FILES)):
                 rel_norm = rel.replace('\\', '/')
-                p = (prov_dir / rel_norm).resolve()
-                if p.is_relative_to(prov_dir.resolve()) and p.is_file():
+                p = (pdir / rel_norm).resolve()
+                if p.is_relative_to(pdir.resolve()) and p.is_file():
                     files.add(p)
 
     # 4. Priority 1-6 Remediation & Parallel Eligible Universe

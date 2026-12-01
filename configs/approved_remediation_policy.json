@@ -1,0 +1,45 @@
+{
+  "policy_version": "EOD_QUALITY_1C_V1",
+  "enabled": true,
+  "approved_by": "USER_EXPLICIT_PRODUCTION_ACTIVATION_2026-12-01",
+  "approved_at": "2026-12-01T04:05:00+00:00",
+  "approved_quarantine_events": [
+    {
+      "board": "UPCOM",
+      "symbol": "BNW",
+      "trading_date": "2026-04-14",
+      "quarantine_scope": "STOCK_DAY",
+      "violated_rule": "INVALID_OHLC_ENVELOPE",
+      "approval_status": "USER_APPROVED",
+      "resolution_status": "OPEN",
+      "price_basis": "SSI_ADJUSTED",
+      "reason": "User-approved whole-stock-day quarantine of SSI invalid candle (open 17295.6 > high 17089.862); raw history preserved and 0 regime labels changed."
+    }
+  ],
+  "dual_endpoint_no_trade_verification": {
+    "enabled": true,
+    "require_same_date_masterdata_ref_price_gt_zero": true,
+    "require_both_endpoints_empty_without_error": true,
+    "zero_return_imputation": false
+  },
+  "verified_exchange_lifecycle_rules": [
+    {
+      "board": "HOSE",
+      "symbol": "DRH",
+      "kind": "INELIGIBLE",
+      "effective_from": "2026-10-12",
+      "effective_to": "2099-12-31",
+      "evidence_source": "OFFICIAL_EXCHANGE_DOCUMENT_HOSE_QD762",
+      "reason_code": "VERIFIED_LIFECYCLE_SUSPENSION_HOSE_QD762"
+    },
+    {
+      "board": "HOSE",
+      "symbol": "AMY",
+      "kind": "INELIGIBLE",
+      "effective_from": "1900-01-01",
+      "effective_to": "2026-11-19",
+      "evidence_source": "OFFICIAL_ISSUER_NOTICE_HOSE_TB2216",
+      "reason_code": "VERIFIED_BEFORE_FIRST_TRADING_DATE_2026_11_20"
+    }
+  ]
+}

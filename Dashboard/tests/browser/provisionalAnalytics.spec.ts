@@ -29,7 +29,7 @@ test('provisional analytics follows the committed release across all scopes and 
   expect(provRes.data.publicationStatus).toBe('PROVISIONAL');
   expect(provRes.data.tradingDate).toBe(latest);
   expect(provRes.data.confirmedHistoricalThrough).toBe('2026-11-17');
-  expect(provRes.data.availableDates).toEqual(pointer.provisional_sessions);
+  expect(provRes.data.availableDates).toEqual(expect.arrayContaining(pointer.provisional_sessions));
   expect(provRes.data.marketRegime.officialLabel).toBeNull();
   expect(provRes.data.marketRegime.displayStatus).toBe('INDETERMINATE');
   expect(provRes.data.marketRegime.publicationStatus).toBe('BLOCKED');

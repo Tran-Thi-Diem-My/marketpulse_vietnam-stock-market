@@ -329,23 +329,94 @@ PROVISIONAL_INDICATOR_META = [
 ]
 
 
+def _provisional_release_index(root: Path) -> tuple[Path, dict, dict[str, tuple[Path, dict]]]:
+    """Build a date -> (release_dir, manifest) map across the active Provisional release and verified prior releases.
+
+    The active Provisional release always takes precedence for any overlapping trading date.
+    Prior releases are strictly confined to data/eod_sync/provisional/releases/ and must pass
+    verify_candidate_manifest + channel == 'PROVISIONAL'.
+    """
+    from src.eod_active import provisional_pointer_info
+    from src.eod_sync.core import resolve_manifest_path
+    from src.eod_sync.scoped_quality import verify_candidate_manifest
+
+    active_dir = provisional_base(root)
+    active_manifest = json.loads((active_dir / "manifest.json").read_text(encoding="utf-8"))
+    date_map: dict[str, tuple[Path, dict]] = {}
+    for raw_d in active_manifest.get("provisional_sessions", []):
+        d = str(raw_d)[:10]
+        if d:
+            date_map[d] = (active_dir, active_manifest)
+
+    allowed = (root / "data/eod_sync/provisional/releases").resolve()
+    candidates: list[Path] = []
+    seen: set[Path] = {active_dir.resolve()}
+
+    pointer = provisional_pointer_info(root) or {}
+    prev_ref = pointer.get("previous_release")
+    if isinstance(prev_ref, str) and prev_ref.strip():
+        try:
+            prev_dir = resolve_manifest_path(root, prev_ref, allowed)
+            if prev_dir.is_dir() and prev_dir not in seen:
+                candidates.append(prev_dir)
+                seen.add(prev_dir)
+        except ValueError:
+            pass
+
+    if allowed.is_dir():
+        extra: list[tuple[str, Path]] = []
+        for entry in allowed.iterdir():
+            if not entry.is_dir():
+                continue
+            resolved = entry.resolve()
+            if resolved in seen or not (resolved / "manifest.json").is_file():
+                continue
+            try:
+                m = json.loads((resolved / "manifest.json").read_text(encoding="utf-8"))
+                extra.append((str(m.get("published_at") or ""), resolved))
+            except (OSError, ValueError):
+                continue
+        for _, resolved in sorted(extra, key=lambda item: item[0], reverse=True):
+            candidates.append(resolved)
+            seen.add(resolved)
+
+    for rel_dir in candidates:
+        m_path = rel_dir / "manifest.json"
+        if not m_path.is_file():
+            continue
+        try:
+            m = json.loads(m_path.read_text(encoding="utf-8"))
+            if m.get("channel") != "PROVISIONAL" or m.get("publication_status") != "PROVISIONAL":
+                continue
+            verify_candidate_manifest(rel_dir)
+        except Exception:
+            continue
+        for raw_d in m.get("provisional_sessions", []):
+            d = str(raw_d)[:10]
+            if d and d not in date_map:
+                date_map[d] = (rel_dir, m)
+
+    return active_dir, active_manifest, date_map
+
+
 def provisional_payload(root, board="HOSE", trading_date=None):
     """Read-only consumer for the independent Provisional publication channel (TASK-B03 & TASK-B04)."""
     if board not in (*INDEX, "ALL"):
         raise ValueError("Unsupported exchange")
     root = Path(root).resolve()
-    base = provisional_base(root)
-    manifest = json.loads((base / "manifest.json").read_text(encoding="utf-8"))
-    available_dates = sorted(str(d)[:10] for d in manifest.get("provisional_sessions", []))
+    _, _, date_map = _provisional_release_index(root)
+    available_dates = sorted(date_map.keys())
     if not available_dates:
         raise ValueError("Provisional release contains no provisional sessions")
     if trading_date:
         pd.to_datetime(trading_date, format="%Y-%m-%d", errors="raise")
-        if trading_date not in available_dates:
+        if trading_date not in date_map:
             raise ValueError(f"Date {trading_date} is not in provisional sessions {available_dates}")
         day = trading_date
     else:
         day = available_dates[-1]
+
+    base, manifest = date_map[day]
 
     daily = read_daily(base / "processed/market_indicators_daily.csv")
     sidecar = read_daily(base / "coverage_sidecar.csv")

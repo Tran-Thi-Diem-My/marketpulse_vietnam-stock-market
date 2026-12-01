@@ -1,4 +1,5 @@
 """Unit & integration tests for Priorities 1-6 (BNW Quarantine, Instrument Types, No-Trade Verification, Quality Gate Retest, Laptop-off, and Parallel Eligible Universe)."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -182,6 +183,128 @@ class PriorityRemediationTests(unittest.TestCase):
         self.assertEqual(upcom_last['active_eligible_universe_count'], 2)
         self.assertEqual(upcom_last['frozen_illiquid_excluded_count'], 1)
         self.assertGreater(upcom_last['eligible_universe_coverage_pct'], upcom_last['full_market_observed_coverage_pct'])
+
+    def test_auto_activated_validate_and_build_promotes_verified_and_keeps_fail_closed(self):
+        from src.eod_sync.pipeline import validate_and_build
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Minimal valid historical release containing the approved BNW 2026-04-14 invalid candle
+            rel = root / 'data/eod_sync/releases/hist_base'
+            (rel / 'processed').mkdir(parents=True)
+            (rel / 'raw').mkdir(parents=True)
+            (root / 'configs').mkdir(parents=True)
+
+            # Copy production market_regime.json and approved_remediation_policy.json
+            repo_root = Path(__file__).resolve().parents[1]
+            (root / 'configs/market_regime.json').write_text(
+                (repo_root / 'configs/market_regime.json').read_text(encoding='utf-8'), encoding='utf-8'
+            )
+            (root / 'configs/approved_remediation_policy.json').write_text(
+                (repo_root / 'configs/approved_remediation_policy.json').read_text(encoding='utf-8'), encoding='utf-8'
+            )
+
+            day0, day1 = '2026-04-14', '2026-11-30'
+            base_ohlcv = pd.DataFrame([
+                {'board': 'HOSE', 'symbol': 'FPT', 'tradingDate': day0, 'open': 100.0, 'high': 102.0, 'low': 99.0, 'close': 101.0, 'volume': 1000.0, 'value': 101000.0, 'board_source': 'SSI'},
+                {'board': 'HNX', 'symbol': 'SHS', 'tradingDate': day0, 'open': 15.0, 'high': 16.0, 'low': 14.5, 'close': 15.5, 'volume': 500.0, 'value': 7750.0, 'board_source': 'SSI'},
+                {'board': 'UPCOM', 'symbol': 'ACV', 'tradingDate': day0, 'open': 80.0, 'high': 82.0, 'low': 79.0, 'close': 81.0, 'volume': 300.0, 'value': 24300.0, 'board_source': 'SSI'},
+                # Invalid BNW candle approved for quarantine
+                {'board': 'UPCOM', 'symbol': 'BNW', 'tradingDate': day0, 'open': 17295.6, 'high': 17089.862, 'low': 16705.82, 'close': 16897.841, 'volume': 200.0, 'value': 3379568.2, 'board_source': 'SSI'},
+            ])
+            base_summary = pd.DataFrame([
+                {'board': 'HOSE', 'symbol': 'FPT', 'tradingDate': day0, 'close': 101.0, 'priceChange': 1.0, 'priceChangePercentage': 1.0, 'totalMatch': 1000.0, 'totalMatchValue': 101000.0, 'board_source': 'SSI'},
+                {'board': 'HNX', 'symbol': 'SHS', 'tradingDate': day0, 'close': 15.5, 'priceChange': 0.5, 'priceChangePercentage': 3.3, 'totalMatch': 500.0, 'totalMatchValue': 7750.0, 'board_source': 'SSI'},
+                {'board': 'UPCOM', 'symbol': 'ACV', 'tradingDate': day0, 'close': 81.0, 'priceChange': 1.0, 'priceChangePercentage': 1.25, 'totalMatch': 300.0, 'totalMatchValue': 24300.0, 'board_source': 'SSI'},
+                {'board': 'UPCOM', 'symbol': 'BNW', 'tradingDate': day0, 'close': 16897.841, 'priceChange': 400.0, 'priceChangePercentage': 2.3, 'totalMatch': 200.0, 'totalMatchValue': 3520000.0, 'board_source': 'SSI'},
+            ])
+            base_master = pd.DataFrame([
+                {'board': 'HOSE', 'symbol': 'FPT', 'tradingDate': day0, 'refPrice': 100.0, 'ceiling': 107.0, 'floor': 93.0},
+                {'board': 'HNX', 'symbol': 'SHS', 'tradingDate': day0, 'refPrice': 15.0, 'ceiling': 16.5, 'floor': 13.5},
+                {'board': 'UPCOM', 'symbol': 'ACV', 'tradingDate': day0, 'refPrice': 80.0, 'ceiling': 92.0, 'floor': 68.0},
+                {'board': 'UPCOM', 'symbol': 'BNW', 'tradingDate': day0, 'refPrice': 17400.0, 'ceiling': 20000.0, 'floor': 14800.0},
+            ])
+            base_idx = pd.DataFrame([
+                {'board': 'HOSE', 'tradingDate': day0, 'index_symbol': 'VNINDEX', 'index_points': 1700.0, 'index_return_pct': 0.5},
+                {'board': 'HNX', 'tradingDate': day0, 'index_symbol': 'HNXINDEX', 'index_points': 250.0, 'index_return_pct': 0.4},
+                {'board': 'UPCOM', 'tradingDate': day0, 'index_symbol': 'UPCOMINDEX', 'index_points': 120.0, 'index_return_pct': 0.2},
+            ])
+            base_levels = base_idx[['board', 'tradingDate', 'index_symbol', 'index_points']].assign(source='SSI', source_file='init.json')
+            base_uni = pd.DataFrame([
+                {'board': 'HOSE', 'symbol': 'FPT', 'stockType': 'Stock'},
+                {'board': 'HOSE', 'symbol': 'DRH', 'stockType': 'Stock'},
+                {'board': 'HNX', 'symbol': 'SHS', 'stockType': 'Stock'},
+                {'board': 'UPCOM', 'symbol': 'ACV', 'stockType': 'Stock'},
+                {'board': 'UPCOM', 'symbol': 'NOTRADE', 'stockType': 'Stock'},
+            ])
+            base_ohlcv.to_csv(rel / 'processed/market_ohlcv_full.csv', index=False)
+            base_summary.to_csv(rel / 'processed/securities_summary_full.csv', index=False)
+            base_master.to_csv(rel / 'raw/masterdata.csv', index=False)
+            base_idx.to_csv(rel / 'processed/market_index_returns.csv', index=False)
+            base_levels.to_csv(rel / 'processed/market_index_levels_daily.csv', index=False)
+            base_uni.to_csv(rel / 'processed/stock_universe.csv', index=False)
+            atomic_json(rel / 'manifest.json', {'status': 'PASS', 'output_sha256': {}})
+            atomic_json(root / 'data/eod_sync/active.json', {'release': 'data/eod_sync/releases/hist_base', 'latest_synced_trading_date': day0})
+
+            # Build run for day1: FPT, SHS, ACV trade validly; NOTRADE has 0 trades (dual-endpoint empty + MasterData); DRH is suspended
+            run = root / 'data/eod_sync/runs/run_day1'
+            for sub in ('raw/ohlcv', 'raw/summary', 'raw/indices'):
+                (run / sub).mkdir(parents=True)
+            base_uni.to_csv(run / 'raw/catalog.csv', index=False)
+            pd.DataFrame([
+                {'board': 'HOSE', 'symbol': 'FPT', 'tradingDate': day1, 'refPrice': 101.0, 'ceiling': 108.0, 'floor': 94.0},
+                {'board': 'HOSE', 'symbol': 'DRH', 'tradingDate': day1, 'refPrice': 2.1, 'ceiling': 2.24, 'floor': 1.96},
+                {'board': 'HNX', 'symbol': 'SHS', 'tradingDate': day1, 'refPrice': 15.5, 'ceiling': 17.0, 'floor': 14.0},
+                {'board': 'UPCOM', 'symbol': 'ACV', 'tradingDate': day1, 'refPrice': 81.0, 'ceiling': 93.0, 'floor': 69.0},
+                {'board': 'UPCOM', 'symbol': 'NOTRADE', 'tradingDate': day1, 'refPrice': 10.0, 'ceiling': 11.5, 'floor': 8.5},
+            ]).to_csv(run / 'raw/masterdata.csv', index=False)
+            pd.DataFrame([
+                {'board': 'HOSE', 'symbol': 'FPT', 'tradingDate': day1},
+                {'board': 'HOSE', 'symbol': 'DRH', 'tradingDate': day1},
+                {'board': 'HNX', 'symbol': 'SHS', 'tradingDate': day1},
+                {'board': 'UPCOM', 'symbol': 'ACV', 'tradingDate': day1},
+                {'board': 'UPCOM', 'symbol': 'NOTRADE', 'tradingDate': day1},
+            ]).to_csv(run / 'universe_daily.csv', index=False)
+            atomic_json(run / 'universe_audit.json', {'unresolved_instrument_types': []})
+
+            for sym, price, vol in [('FPT', 102.0, 1200.0), ('SHS', 16.0, 600.0), ('ACV', 82.0, 400.0)]:
+                atomic_json(run / f'raw/ohlcv/{sym}_page1.json', {'params': {'symbol': sym}, 'response': {'data': [
+                    {'symbol': sym, 'tradingDate': day1.replace('-', '/'), 'open': price, 'high': price + 1, 'low': price - 1, 'close': price, 'volume': vol, 'value': price * vol}
+                ]}})
+                atomic_json(run / f'raw/summary/{sym}_page1.json', {'params': {'symbol': sym}, 'response': {'data': [
+                    {'symbol': sym, 'tradingDate': day1.replace('-', '/'), 'close': price, 'priceChange': 1.0, 'priceChangePercentage': 1.0, 'totalMatch': vol, 'totalMatchValue': price * vol}
+                ]}})
+            for sym in ('DRH', 'NOTRADE'):
+                atomic_json(run / f'raw/ohlcv/{sym}_page1.json', {'params': {'symbol': sym}, 'response': {'data': []}})
+                atomic_json(run / f'raw/summary/{sym}_page1.json', {'params': {'symbol': sym}, 'response': {'data': []}})
+            for board, code in [('HOSE', 'VNINDEX'), ('HNX', 'HNXINDEX'), ('UPCOM', 'UPCOMINDEX')]:
+                atomic_json(run / f'raw/indices/{board}_page1.json', {'params': {'index': code}, 'response': {'data': [
+                    {'symbol': code, 'tradingDate': day1.replace('-', '/'), 'close': 1000.0, 'priceChangePercentage': 0.5}
+                ]}})
+
+            # Case 1: With approved remediation policy -> automatically promotes to Historical/Verified!
+            res = validate_and_build(root, run)
+            self.assertEqual(res['status'], 'UP_TO_DATE')
+            self.assertEqual(res['publication_status'], 'VERIFIED')
+            self.assertEqual(res['latest_synced_trading_date'], day1)
+            new_active = json.loads((root / 'data/eod_sync/active.json').read_text(encoding='utf-8'))
+            self.assertEqual(new_active['latest_synced_trading_date'], day1)
+            new_ohlcv = pd.read_csv(root / new_active['release'] / 'processed/market_ohlcv_full.csv')
+            # BNW 2026-04-14 removed from analytical copy, NOTRADE never fabricated
+            self.assertFalse(((new_ohlcv['symbol'] == 'BNW') & (new_ohlcv['tradingDate'] == day0)).any())
+            self.assertFalse((new_ohlcv['symbol'] == 'NOTRADE').any())
+
+            # Case 2: Fail-closed preserved when an UNAPPROVED invalid candle exists in history
+            bad_ohlcv = pd.read_csv(root / new_active['release'] / 'processed/market_ohlcv_full.csv')
+            bad_ohlcv.loc[0, 'open'] = 999999.0  # Unapproved invalid candle on FPT
+            bad_ohlcv.to_csv(root / new_active['release'] / 'processed/market_ohlcv_full.csv', index=False)
+            run2 = root / 'data/eod_sync/runs/run_fail_closed'
+            import shutil
+            shutil.copytree(run, run2)
+            (run2 / 'raw_manifest.json').unlink(missing_ok=True)
+            res2 = validate_and_build(root, run2)
+            self.assertEqual(res2['status'], 'PARTIAL')
+            self.assertIn('INVALID_RETAINED_HISTORY_REQUIRES_REFRESH', res2['reasons'])
 
 
 if __name__ == '__main__':

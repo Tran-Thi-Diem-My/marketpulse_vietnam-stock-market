@@ -26,8 +26,11 @@ from src.eod_sync.core import (
 )
 from src.eod_sync.scoped_quality import (
     POLICY_VERSION,
+    approved_quarantine_key_set,
     build_pipeline_quality_artifacts,
     classify_audit_frame,
+    load_approved_remediation_policy,
+    matching_lifecycle_rule,
 )
 from src.market_indicators import prepare_market_data, calculate_market_indicators
 from src.market_regime_classifier import RegimeConfig, prepare_regime_features, classify_market_regimes
@@ -166,19 +169,52 @@ def validate_and_build(root: Path | str, run: Path | str, allow_refresh: bool = 
     atomic_json(raw_manifest, raw_hashes)
     universe, master_new, audit, output = observations(run)
     audit.to_csv(run / 'stock_day_audit.csv', index=False, encoding='utf-8-sig')
+    remediation_policy = load_approved_remediation_policy(root)
+    dual_no_trade_enabled = bool(
+        remediation_policy and remediation_policy.get('dual_endpoint_no_trade_verification', {}).get('enabled') is True
+    )
+    approved_q_keys = approved_quarantine_key_set(remediation_policy)
     reasons = []
-    unresolved = audit[~audit.result.isin(['VALID', 'EXPLICIT_NO_TRADE'])]
+    if dual_no_trade_enabled:
+        m_valid = master_new.copy()
+        m_valid['tradingDate_str'] = pd.to_datetime(m_valid['tradingDate']).dt.strftime('%Y-%m-%d')
+        m_valid['refPrice_num'] = pd.to_numeric(m_valid.get('refPrice'), errors='coerce')
+        valid_master_keys = set(
+            m_valid.loc[m_valid['refPrice_num'].gt(0), ['board', 'symbol', 'tradingDate_str']].itertuples(index=False, name=None)
+        )
+        effective_statuses = []
+        for row in audit.itertuples(index=False):
+            day_s = str(row.tradingDate)[:10]
+            if row.result in ('VALID', 'EXPLICIT_NO_TRADE'):
+                effective_statuses.append(row.result)
+            elif row.result == 'EMPTY_UNRESOLVED':
+                if matching_lifecycle_rule(remediation_policy, str(row.board), str(row.symbol), day_s) is not None:
+                    effective_statuses.append('INELIGIBLE')
+                elif (str(row.board), str(row.symbol), day_s) in valid_master_keys:
+                    effective_statuses.append('VERIFIED_NO_TRADE')
+                else:
+                    effective_statuses.append('EMPTY_UNRESOLVED')
+            else:
+                effective_statuses.append(row.result)
+        audit_effective = audit.assign(effective_result=effective_statuses)
+        unresolved = audit_effective[~audit_effective.effective_result.isin(['VALID', 'EXPLICIT_NO_TRADE', 'VERIFIED_NO_TRADE', 'INELIGIBLE'])]
+    else:
+        audit_effective = audit.assign(effective_result=audit.result)
+        unresolved = audit[~audit.result.isin(['VALID', 'EXPLICIT_NO_TRADE'])]
     if len(unresolved):
         reasons.append('UNRESOLVED_STOCK_DAYS')
     instrument_audit = json.loads((run / 'universe_audit.json').read_text(encoding='utf-8'))
     if instrument_audit['unresolved_instrument_types']:
         reasons.append('UNKNOWN_INSTRUMENT_TYPES')
     coverage = []
-    for (board, day), group in audit.groupby(['board', 'tradingDate']):
-        count = group.result.value_counts()
+    for (board, day), group in audit_effective.groupby(['board', 'tradingDate']):
+        count = group.effective_result.value_counts()
+        resolved_set = {'VALID', 'EXPLICIT_NO_TRADE', 'VERIFIED_NO_TRADE', 'INELIGIBLE'} if dual_no_trade_enabled else {'VALID', 'EXPLICIT_NO_TRADE'}
         coverage.append({'board': board, 'trading_date': day, 'eligible': len(group),
-            'valid_prices': int(count.get('VALID', 0)), 'explicit_no_trade': int(count.get('EXPLICIT_NO_TRADE', 0)),
-            'unresolved': int((~group.result.isin(['VALID', 'EXPLICIT_NO_TRADE'])).sum()),
+            'valid_prices': int(count.get('VALID', 0)),
+            'explicit_no_trade': int(count.get('EXPLICIT_NO_TRADE', 0) + count.get('VERIFIED_NO_TRADE', 0)),
+            'ineligible': int(count.get('INELIGIBLE', 0)),
+            'unresolved': int((~group.effective_result.isin(resolved_set)).sum()),
             'price_coverage_pct': round(count.get('VALID', 0) / len(group) * 100, 4)})
     atomic_json(run / 'coverage.json', coverage)
     if not output['ohlcv']:
@@ -214,8 +250,32 @@ def validate_and_build(root: Path | str, run: Path | str, allow_refresh: bool = 
     summary, summary_revisions = upsert(old_summary, new_summary[KEYS + SUMMARY + ['board_source']], SUMMARY, allow_refresh)
     bad_history = ohlcv[invalid_ohlcv(ohlcv)]
     bad_history.to_csv(run / 'invalid_history.csv', index=False, encoding='utf-8-sig')
+    quarantined_rows = bad_history.iloc[:0].copy()
     if len(bad_history):
-        reasons.append('INVALID_RETAINED_HISTORY_REQUIRES_REFRESH')
+        if approved_q_keys:
+            bad_keys = [
+                (str(r.board), str(r.symbol), r.tradingDate.strftime('%Y-%m-%d'))
+                for r in bad_history.itertuples(index=False)
+            ]
+            approved_mask = np.array([k in approved_q_keys for k in bad_keys], dtype=bool)
+            quarantined_rows = bad_history.loc[approved_mask].copy()
+            unapproved_bad = bad_history.loc[~approved_mask]
+            if len(quarantined_rows):
+                q_key_set = set(bad_keys[i] for i, ok in enumerate(approved_mask) if ok)
+                o_mask = np.array([
+                    (str(r.board), str(r.symbol), r.tradingDate.strftime('%Y-%m-%d')) in q_key_set
+                    for r in ohlcv[KEYS].itertuples(index=False)
+                ], dtype=bool)
+                s_mask = np.array([
+                    (str(r.board), str(r.symbol), r.tradingDate.strftime('%Y-%m-%d')) in q_key_set
+                    for r in summary[KEYS].itertuples(index=False)
+                ], dtype=bool)
+                ohlcv = ohlcv.loc[~o_mask].copy()
+                summary = summary.loc[~s_mask].copy()
+            if len(unapproved_bad):
+                reasons.append('INVALID_RETAINED_HISTORY_REQUIRES_REFRESH')
+        else:
+            reasons.append('INVALID_RETAINED_HISTORY_REQUIRES_REFRESH')
     master_all = normalize_dates(pd.read_csv(base / 'raw/masterdata.csv'))
     master_old = normalize(master_all[master_all.board.isin(BOARDS)], ['refPrice', 'ceiling', 'floor'])
     master, _ = upsert(master_old, master_new, ['refPrice', 'ceiling', 'floor'], allow_refresh)
@@ -281,7 +341,19 @@ def validate_and_build(root: Path | str, run: Path | str, allow_refresh: bool = 
     recent = daily[daily.tradingDate.isin(universe.tradingDate)]
     if recent.coverage_pct.lt(95).any(): reasons.append('RETURN_COVERAGE_BELOW_EXISTING_THRESHOLD')
     quality_info = build_pipeline_quality_artifacts(
-        root, run, candidate, audit, ohlcv, summary, master, indices, daily, regimes, raw_integrity=True
+        root,
+        run,
+        candidate,
+        audit,
+        ohlcv,
+        summary,
+        master,
+        indices,
+        daily,
+        regimes,
+        raw_integrity=True,
+        remediation_policy=remediation_policy,
+        quarantined_rows=quarantined_rows,
     )
     available = str(ohlcv.tradingDate.max().date())
     candidate_rel = posix_relpath(candidate, root)

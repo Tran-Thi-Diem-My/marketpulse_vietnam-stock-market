@@ -220,6 +220,7 @@ def run_cloud_workflow(
     holder_id: str | None = None,
     reference_candidate: Path | None = None,
     client_factory=None,
+    overlay_remediation_policy: bool = False,
 ) -> dict:
     """Execute the 20-step Cloud EOD operational flow (TASK-D03 & TASK-D04)."""
     t0 = time.monotonic()
@@ -258,6 +259,13 @@ def run_cloud_workflow(
             boot_ptr = json.loads(store.get('bootstrap/active.json').body)
             bootstrap_ref = boot_ptr['bootstrap_bundle']
         restored = restore_bundle(store, bootstrap_ref, runtime_root)
+        # Overlay version-controlled approved remediation policy from Git checkout in production cloud-run mode
+        if overlay_remediation_policy:
+            src_policy = ROOT / 'configs/approved_remediation_policy.json'
+            if src_policy.is_file():
+                dst_policy = runtime_root / 'configs/approved_remediation_policy.json'
+                dst_policy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_policy, dst_policy)
         # Overlay latest committed Historical and Provisional channel releases if present in store
         hist_active = current_channel(store, 'historical')
         hist_etag = hist_active.etag if hist_active else None
@@ -667,6 +675,7 @@ def main():
         scheduled=args.scheduled,
         publish_provisional=True,
         allow_live_ssi=args.allow_live_ssi,
+        overlay_remediation_policy=True,
     )
     atomic_json(args.output, res)
     print(json.dumps(res, ensure_ascii=True), flush=True)

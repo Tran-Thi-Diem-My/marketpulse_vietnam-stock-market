@@ -197,6 +197,65 @@ class ReactDashboardDataTests(unittest.TestCase):
         self.assertIsNone(row["turnoverSharePct"])
         self.assertAlmostEqual(row["observedTradingValueBillion"], 1000. / 1e9)
 
+    def test_provisional_payload_combines_active_and_verified_previous_provisional_releases(self):
+        from tempfile import TemporaryDirectory
+        from src.eod_sync.core import atomic_json, digest
+        from src.react_dashboard_data import provisional_payload
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def make_prov_release(rel_dir: Path, rel_id: str, day: str, net_breadth: float, published_at: str):
+                (rel_dir / "processed").mkdir(parents=True, exist_ok=True)
+                pd.DataFrame([{
+                    "board": "HOSE", "tradingDate": day, "n_up": 200, "n_down": 100, "n_flat": 50,
+                    "net_breadth_pct": net_breadth, "median_return_pct": 0.2, "ew_return_pct": 0.3,
+                    "ad_ratio": 2.0, "avg_absolute_return_pct": 1.1, "up_down_value_ratio": 2.5,
+                    "return_dispersion_pct": 1.8, "net_breadth_ma5": np.nan, "ad_line": np.nan,
+                }]).to_csv(rel_dir / "processed/market_indicators_daily.csv", index=False)
+                pd.DataFrame([{
+                    "board": "HOSE", "tradingDate": day, "indicator": "net_breadth_pct",
+                    "expected_count": 400, "eligible_count": np.nan, "valid_count": 350,
+                    "observed_count": 350, "unresolved_count": 50, "verified_no_trade_count": 0,
+                    "invalid_count": 0, "quarantined_count": 0, "indicator_valid_count": 350,
+                    "observed_coverage": 0.875, "indicator_specific_coverage": 0.875,
+                    "coverage_denominator_type": "EXPECTED_MASTERDATA",
+                }]).to_csv(rel_dir / "coverage_sidecar.csv", index=False)
+                pd.DataFrame([
+                    {"board": "HOSE", "tradingDate": day, "indicator": "net_breadth_pct", "publication_status": "PROVISIONAL", "result_status": "PROVISIONAL", "reason_code": "OBSERVED_SUBSET_ONLY", "official_regime_label": np.nan},
+                    {"board": "HOSE", "tradingDate": day, "indicator": "market_regime", "publication_status": "BLOCKED", "result_status": "INDETERMINATE", "reason_code": "HISTORY_BLOCKED", "official_regime_label": np.nan},
+                ]).to_csv(rel_dir / "scoped_readiness.csv", index=False)
+                out_files = ["processed/market_indicators_daily.csv", "coverage_sidecar.csv", "scoped_readiness.csv"]
+                atomic_json(rel_dir / "manifest.json", {
+                    "channel": "PROVISIONAL", "publication_status": "PROVISIONAL", "release_id": rel_id,
+                    "release": rel_dir.relative_to(root).as_posix(),
+                    "confirmed_historical_through": "2026-11-17",
+                    "provisional_sessions": [day], "published_at": published_at,
+                    "output_sha256": {name: digest(rel_dir / name) for name in out_files},
+                })
+
+            prev_dir = root / "data/eod_sync/provisional/releases/prov_prev_2026-11-27"
+            curr_dir = root / "data/eod_sync/provisional/releases/prov_curr_2026-11-30"
+            make_prov_release(prev_dir, "prov_prev_2026-11-27", "2026-11-27", 28.5, "2026-11-27T16:00:00+00:00")
+            make_prov_release(curr_dir, "prov_curr_2026-11-30", "2026-11-30", 13.6, "2026-11-30T23:51:00+00:00")
+            atomic_json(root / "data/eod_sync/provisional_active.json", {
+                "channel": "PROVISIONAL", "release_id": "prov_curr_2026-11-30",
+                "release": "data/eod_sync/provisional/releases/prov_curr_2026-11-30",
+                "previous_release": "data/eod_sync/provisional/releases/prov_prev_2026-11-27",
+                "latest_provisional_trading_date": "2026-11-30",
+                "provisional_sessions": ["2026-11-30"],
+            })
+
+            latest = provisional_payload(root, "HOSE")
+            self.assertEqual(latest["tradingDate"], "2026-11-30")
+            self.assertEqual(latest["availableDates"], ["2026-11-27", "2026-11-30"])
+            self.assertEqual(latest["releaseId"], "prov_curr_2026-11-30")
+
+            earlier = provisional_payload(root, "HOSE", "2026-11-27")
+            self.assertEqual(earlier["tradingDate"], "2026-11-27")
+            self.assertEqual(earlier["releaseId"], "prov_prev_2026-11-27")
+            self.assertAlmostEqual(earlier["indicatorValues"]["net_breadth_pct"], 28.5)
+            self.assertEqual(earlier["availableDates"], ["2026-11-27", "2026-11-30"])
+
 
 if __name__ == "__main__":
     unittest.main()
