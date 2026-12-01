@@ -34,3 +34,6 @@ configs/vnindex_task_preview.xml
 # Replay/restart journals are local test artifacts; originals are backed up to Drive.
 report/**/restart_copy/
 report/**/replay_copy/
+
+# Grading data bundle (attach to GitHub Release or thesis submission, not git history)
+marketpulse_grading_data.zip
