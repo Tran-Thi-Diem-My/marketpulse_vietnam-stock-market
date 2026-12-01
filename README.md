@@ -68,7 +68,7 @@ Cấu hình quy tắc Market Regime nằm tại `configs/market_regime.json`, l�
 
 ### 4.1. Chạy React Dashboard để chấm bài (Offline — 2 bước sau khi cài đặt)
 
-Vì thư mục `data/` không đẩy trực tiếp vào lịch sử Git, dự án cung cấp gói dữ liệu đã xử lý **`marketpulse_grading_data.zip`** (~55 MB, không chứa secret hay raw JSON thô) đính kèm tại phần nộp bài / GitHub Releases:
+Vì thư mục `data/` không đẩy trực tiếp vào lịch sử Git, dự án cung cấp gói dữ liệu đã xử lý **`marketpulse_grading_data.zip`** (~55 MB, không chứa secret hay raw JSON thô) đính kèm tại GitHub Releases:
 
 ```powershell
 # Bước 1: Đặt file marketpulse_grading_data.zip vào thư mục gốc dự án rồi giải nén & kiểm tra SHA-256
